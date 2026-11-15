@@ -7,6 +7,8 @@ established until then.
 
 **No file listed here is committed.** Source documents live in git-ignored `data/raw/`.
 
+Source texts are stored only in the private database: the Supabase public API is disabled for every `public`-schema table (RLS on, `anon` and `authenticated` revoked, migration `0010`), and `tests/test_public_api_locked.py` fails if that stops being true.
+
 | # | Source | Publisher | Used for | Retrieved | Status |
 |---|--------|-----------|----------|-----------|--------|
 | 1 | [Singapore Energy Statistics 2025, Ch. 2](https://www.ema.gov.sg/resources/singapore-energy-statistics/chapter2) | EMA | Scope 2 grid emission factor | 2026-10-15 | **verified from primary** |
