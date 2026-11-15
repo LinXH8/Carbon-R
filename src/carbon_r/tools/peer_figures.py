@@ -257,8 +257,8 @@ def _resolve(
             f"- {f.row_label} [{f.column_header}]: {f.figure_printed} {f.unit} "
             f"({f.citation}; verified {f.verified_on.isoformat()})"
             + (
-                f"\n  {caveat_phrase(f.caveat_kind)} Printed with this figure "
-                f'({f.caveat_citation.removeprefix(f.report + ", ")}): "{f.caveat_printed}"'
+                f"\n  {caveat_phrase(f.caveat_kind)} {f.caveat_printed} "
+                f"({f.caveat_citation.removeprefix(f.report + ', ')})"
                 if f.caveat_printed and f.caveat_citation
                 else ""
             )

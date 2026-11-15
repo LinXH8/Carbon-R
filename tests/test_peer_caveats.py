@@ -56,6 +56,7 @@ def test_a_caveat_names_its_kind_and_one_place_it_is_printed():
         {"cell": "Scope of Reporting!B12"},
         {"printed": "  "},
         {"printed": "Location-based Scope 2 was 3,456 tCO2e."},
+        {"printed": "word " * 41},  # a pasted footnote is not a one-sentence paraphrase
     ):
         with pytest.raises(ValidationError):
             Caveat(**({"printed": ESTIMATE, "kind": "estimate", "pdf_page": 37, "cell": None}
@@ -111,7 +112,7 @@ def test_the_caveats_of_this_turns_figures_are_attached_once_each():
     ]
     (line,) = attached_caveats(payloads)
     assert line.startswith("Example Engineering, Scope 1 [2025¹]: partly estimated")
-    assert ESTIMATE in line and "PDF p. 37" in line
+    assert ESTIMATE in line and "PDF p. 37" in line and "paraphrased" in line
     assert attached_caveats([]) == []
 
 
@@ -136,8 +137,9 @@ def test_the_lookup_shows_a_caveat_with_its_figure():
     assert result.status == "ok"
     (figure,) = result.data["figures"]
     assert figure["caveat_kind"] == "estimate" and figure["caveat_printed"] == ESTIMATE
-    assert f'Printed with this figure (PDF p. 37): "{ESTIMATE}"' in result.message
-    assert "partly estimated" in result.message
+    # Shown as the author's paraphrase, labelled as such and not in quotation marks.
+    assert f"(paraphrased): {ESTIMATE} (PDF p. 37)" in result.message
+    assert f'"{ESTIMATE}"' not in result.message
 
 
 def test_the_loop_attaches_the_caveat_in_code(session):

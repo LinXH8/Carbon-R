@@ -2,10 +2,12 @@
 
 A footnote can qualify a figure: ST Engineering's 2025 environmental data are actual for nine
 months and best estimates for the last three. Rule 7 asks for an estimated reading to be
-flagged, so the footnote enters the verified rows it qualifies as a caveat: the text as
-printed, its kind, and where it is printed (a PDF page, or a workbook cell).
+flagged, so the footnote enters the verified rows it qualifies as a caveat: a one-sentence
+paraphrase of what the row needs from it, its kind, and where the footnote is printed (a PDF
+page, or a workbook cell). The footnote's own words are not stored: a report's licence may
+not let them be redistributed, and the page citation is how a reader finds them.
 
-- The author transcribes the caveat from the page into a git-ignored CSV
+- The author paraphrases the caveat from the page into a git-ignored CSV
   (`scripts/verify_peer_disclosures.py caveat-sheet`), one line per verified row, blank where
   none applies. `plan_caveats` turns it into updates of the caveat columns ONLY, on rows
   already verified; a line for no verified row stops everything. An identical caveat is left
@@ -26,6 +28,10 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 
 CaveatKind = Literal["estimate", "restated", "boundary", "method", "other"]
+
+# One sentence of paraphrase. A longer text is a quotation in the making, and a report's own
+# sentences are not ours to publish (docs/SOURCES.md); the cap keeps a pasted footnote out.
+MAX_CAVEAT_WORDS = 40
 
 _CELL = r"^.+![A-Z]{1,3}[1-9][0-9]*$"
 _NUMBER = re.compile(r"(?<![\w.,/])(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?(?![\w])")
@@ -52,7 +58,9 @@ def has_emissions_figure(text: str) -> bool:
 
 
 class Caveat(BaseModel):
-    """A caveat as stored: the text as printed, its kind, and one place it is printed."""
+    """A caveat as stored: a paraphrase of the footnote, its kind, and the one place the
+    footnote is printed. The field keeps the name `printed` (migration 0009's column is
+    `caveat_printed`), but its content is the author's words, never the report's."""
 
     model_config = ConfigDict(frozen=True, extra="forbid")
 
@@ -64,7 +72,12 @@ class Caveat(BaseModel):
     @model_validator(mode="after")
     def _whole(self) -> Caveat:
         if not self.printed.strip():
-            raise ValueError("a caveat needs its printed text")
+            raise ValueError("a caveat needs its text")
+        if len(self.printed.split()) > MAX_CAVEAT_WORDS:
+            raise ValueError(
+                f"a caveat is a one-sentence paraphrase, at most {MAX_CAVEAT_WORDS} words; "
+                "the footnote's own words are not stored"
+            )
         if (self.pdf_page is None) == (self.cell is None):
             raise ValueError("a caveat is printed on one PDF page or in one workbook cell")
         if has_emissions_figure(self.printed):
@@ -232,8 +245,8 @@ where id = %(id)s and verified_at is not null and caveat_printed is null
 
 
 def caveat_phrase(kind: str | None) -> str:
-    return "partly estimated, as the report states:" if kind == "estimate" else (
-        f"{kind} note printed with the figure:")  # fmt: skip
+    return "partly estimated, per the report's footnote (paraphrased):" if kind == "estimate" else (
+        f"{kind} note in the report (paraphrased):")  # fmt: skip
 
 
 def attached_caveats(turn_payloads: list[dict]) -> list[str]:
@@ -248,7 +261,7 @@ def attached_caveats(turn_payloads: list[dict]) -> list[str]:
                 continue
             line = (
                 f"{figure['company']}, {figure['row_label']} [{figure['column_header']}]: "
-                f'{caveat_phrase(figure.get("caveat_kind"))} "{figure["caveat_printed"]}" '
+                f"{caveat_phrase(figure.get('caveat_kind'))} {figure['caveat_printed']} "
                 f"({figure.get('caveat_citation')})."
             )
             if line not in lines:

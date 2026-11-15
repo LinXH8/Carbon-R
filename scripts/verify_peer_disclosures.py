@@ -24,10 +24,11 @@ Caveats (migration 0009) come after verification:
     uv run python scripts/verify_peer_disclosures.py caveat SOURCE_ID --by "NAME"
 
 `caveat-sheet` writes `<source_id>.caveats.csv` beside the worksheets, one line per verified
-row, the caveat columns blank. The author transcribes a footnote that qualifies a figure onto
-each line it applies to (text as printed, kind, and the PDF page or "Sheet!A1" it is printed
-in), leaving the rest blank. `caveat` sets the caveat columns only, on verified rows only, in
-one transaction or not at all (`peer_caveat.plan_caveats`); a second run updates 0.
+row, the caveat columns blank. The author paraphrases a footnote that qualifies a figure onto
+each line it applies to (one sentence in their own words, kind, and the PDF page or
+"Sheet!A1" it is printed in), leaving the rest blank. `caveat` sets the caveat columns only,
+on verified rows only, in one transaction or not at all (`peer_caveat.plan_caveats`); a
+second run updates 0.
 
 `worksheet` writes `data/generated/peer_verification/<source_id>.csv` (git-ignored) with one
 line per unverified draft, blind-sample figures masked as [blind]. It never overwrites a
@@ -358,7 +359,8 @@ def caveat_sheet(source_id: str) -> int:
                  t.column_header, t.method or "", verified_label, "", "", "", ""]
             )  # fmt: skip
     print(f"{path.relative_to(PROJECT_ROOT)}: {len(targets)} verified rows, caveat columns blank")
-    print("  for each row a footnote qualifies: caveat_printed (as printed, without its marker),")
+    print("  for each row a footnote qualifies: caveat_printed (a one-sentence paraphrase in your")
+    print("  own words, not the footnote's),")
     print("  caveat_kind (estimate, restated, boundary, method, other), and caveat_pdf_page or")
     print("  caveat_cell (Sheet!A1) where it is printed. Leave other rows blank. No figures.")
     return 0
@@ -406,7 +408,7 @@ def main() -> int:
     sub.add_parser("caveat-sheet").add_argument("source_id")
     c = sub.add_parser("caveat")
     c.add_argument("source_id")
-    c.add_argument("--by", required=True, help="who transcribed the caveats from the page")
+    c.add_argument("--by", required=True, help="who paraphrased the caveats from the page")
     args = parser.parse_args()
     try:
         if args.command == "inventory":

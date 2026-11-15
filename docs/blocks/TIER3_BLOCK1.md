@@ -315,7 +315,7 @@ eval, and the next measurement would not be independent.
 
 A footnote that qualifies a figure enters the rows it qualifies, as the proposal described:
 
-- **Migration 0009** adds the caveat columns: the text as printed, its kind (`estimate`,
+- **Migration 0009** adds the caveat columns: the caveat text, its kind (`estimate`,
   `restated`, `boundary`, `method`, `other`), where it is printed (a PDF page, or `Sheet!A1`
   for a workbook), and who added it and when. A caveat is whole or absent, and only ever on
   a verified row.
@@ -345,6 +345,16 @@ by Lin Xiang Hong: set on 7 rows; a second run set 0 and left 7 unchanged. Two e
 byte-identical, the file diff only adds the 7 caveats, and `make seed-peer` gave 0
 inserted. The lookup for ST Engineering Scope 1 returns the figure with "partly estimated,
 as the report states" and the footnote, cited to PDF p. 37.
+
+**Amended 2026-11-15: the caveat is a paraphrase, not the footnote.** The 7 rows first
+carried the footnote in full (about 100 words each, 7 times), and ST Engineering's report is
+copyright of the issuer, for local use only. The rows now carry one sentence in the author's
+words ("Nine months of this 2025 figure are actual data and the last three months are the
+company's estimate."), with kind and PDF p. 37 unchanged. `Caveat` rejects more than 40
+words, the lookup and the reply show the text unquoted and labelled "paraphrased", and
+`tests/test_verified_file_licence.py` fails if any string in the verified file shares a run
+of more than 15 words with a stored report chunk. The recorded agent runs above were scored
+against the earlier wording; the caveat's presence and the figure checks do not depend on it.
 
 ## Agent cases v3: 4 cases x 3 runs
 

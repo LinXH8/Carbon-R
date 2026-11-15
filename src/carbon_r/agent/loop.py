@@ -259,7 +259,7 @@ def run_agent(
         # attached in code like the caveat above (migration 0009).
         caveats = attached_caveats(turn_payloads)
         if caveats:
-            reply = "\n".join([reply, "", "Printed with these figures:", *caveats])
+            reply = "\n".join([reply, "", "Report notes on these figures:", *caveats])
     return AgentRun(
         session_id=session.session_id,
         reply=reply,

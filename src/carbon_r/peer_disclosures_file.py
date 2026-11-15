@@ -18,8 +18,9 @@ Each row keeps what was checked and how:
 - `draft`: what the model (or the workbook reader) read, labelled as such - including a value
   the author corrected;
 - `blind`: whether the row was in the blind sample, and the author's blind reading;
-- `caveat`, when there is one: a footnote printed with the figure, as printed, added by the
-  author after verification (migration 0009).
+- `caveat`, when there is one: a footnote that qualifies the figure, as a one-sentence
+  paraphrase with the page it is printed on (the footnote's own words are not stored), added
+  by the author after verification (migration 0009).
 
 Figures are as self-reported by each company, checked against the cited page on the stated
 date, and not independently assured. Rows are ordered by (source, PDF page, drafted row
