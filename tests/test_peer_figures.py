@@ -31,6 +31,7 @@ from carbon_r.tools.peer_figures import (
     DISCLOSURE,
     PeerQuery,
     _resolve,
+    differing_periods_note,
     lookup_peer_disclosure,
     sectioned_scope3_note,
 )
@@ -141,6 +142,38 @@ def test_one_heading_or_ungrouped_rows_get_no_note():
 def test_a_grouped_scope_other_than_3_gets_no_note():
     rows = [db_row(row_label=f"{r} > Scope 2") for r in ("Region A", "Region B")]
     assert "headings" not in _resolve(query(), rows, [], []).message
+
+
+def lookup_payload(company, period, status="ok"):
+    return {
+        "tool": "lookup_peer_disclosure",
+        "status": status,
+        "data": {"figures": [{"company": company, "period": period}]},
+    }
+
+
+CALENDAR = "1 Jan 2025 to 31 Dec 2025"
+APRIL = "1 Apr 2025 to 31 Mar 2026, a financial year ending 31 March"
+
+
+def test_two_companies_with_different_periods_are_said_to_differ():
+    note = differing_periods_note(
+        [lookup_payload("Example A", APRIL), lookup_payload("Example B", CALENDAR)]
+    )
+    assert "Reporting periods differ" in note
+    assert f"Example A: {APRIL}" in note and f"Example B: {CALENDAR}" in note
+
+
+def test_matching_periods_one_company_or_failed_lookups_get_no_note():
+    same = [lookup_payload("Example A", CALENDAR), lookup_payload("Example B", CALENDAR)]
+    assert differing_periods_note(same) == ""
+    assert differing_periods_note([lookup_payload("Example A", APRIL)]) == ""
+    # a company's own two periods are not a mismatch between companies
+    own = [lookup_payload("Example A", APRIL), lookup_payload("Example A", CALENDAR)]
+    assert differing_periods_note(own) == ""
+    miss = [lookup_payload("Example A", APRIL), lookup_payload("Example B", CALENDAR, "no_results")]
+    assert differing_periods_note(miss) == ""
+    assert differing_periods_note([]) == ""
 
 
 # --- no_results: absence is not evidence ----------------------------------------------------

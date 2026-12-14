@@ -47,6 +47,7 @@ from carbon_r.config import get_settings
 from carbon_r.llm import openai_client
 from carbon_r.models.peer_caveat import attached_caveats
 from carbon_r.tools.peer import PEER_CAVEAT
+from carbon_r.tools.peer_figures import differing_periods_note
 
 # One line per tool call, keyed by the run, so a reply on screen can be matched to the calls
 # that produced it in the server log. The same id is the trace id if tracing is enabled.
@@ -260,6 +261,10 @@ def run_agent(
         caveats = attached_caveats(turn_payloads)
         if caveats:
             reply = "\n".join([reply, "", "Report notes on these figures:", *caveats])
+        # Two companies whose reporting periods differ, said in code: the model states each
+        # period but, in the v4 agent cases, never that they differ.
+        if periods := differing_periods_note(turn_payloads):
+            reply = f"{reply}\n\n{periods}"
     return AgentRun(
         session_id=session.session_id,
         reply=reply,

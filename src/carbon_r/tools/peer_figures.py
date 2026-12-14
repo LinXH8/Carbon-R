@@ -61,6 +61,37 @@ _YEAR_CONVENTION = (
     "1 April 2025 to 31 March 2026 is report_year 2026."
 )
 
+
+def differing_periods_note(turn_payloads: Sequence[dict[str, Any]]) -> str:
+    """A line for the loop to attach when this turn's lookups cover different reporting periods
+    for different companies (Tier 3 Block 1, follow-up 9).
+
+    The model is asked to say when two companies' years do not match, and in the v4 agent
+    cases it stated each period but never said they differ. The lookups are one call per
+    company, so this reads the whole turn. The periods are the ones the rows were verified
+    against; nothing is computed from the figures. Empty for one company, or when every
+    company reports the same period."""
+    periods: dict[str, list[str]] = {}
+    for payload in turn_payloads:
+        if payload.get("tool") != "lookup_peer_disclosure" or payload.get("status") != "ok":
+            continue
+        for figure in (payload.get("data") or {}).get("figures", []):
+            company, period = figure.get("company"), figure.get("period")
+            if not company or not period:
+                continue
+            seen = periods.setdefault(company, [])
+            if period not in seen:
+                seen.append(period)
+    if len(periods) < 2 or len({p for seen in periods.values() for p in seen}) < 2:
+        return ""
+    return (
+        "Reporting periods differ between these companies, so the figures cover different "
+        "periods and are not like-for-like: "
+        + "; ".join(f"{company}: {' and '.join(seen)}" for company, seen in periods.items())
+        + "."
+    )
+
+
 # Every filter is optional except company and scope; a null parameter matches every row.
 _ROWS_SQL = """
 select d.source_id, s.title, d.company, d.period_start, d.period_end, d.scope,
@@ -399,6 +430,7 @@ __all__ = [
     "PeerFigure",
     "PeerQuery",
     "citation_text",
+    "differing_periods_note",
     "lookup_peer_disclosure",
     "sectioned_scope3_note",
     "year_named_in",
