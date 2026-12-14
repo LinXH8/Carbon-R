@@ -90,6 +90,36 @@ order by report_year, scope, method nulls first, scope3_category nulls first
 
 _COMPANIES_SQL = "select distinct company from peer_disclosures_verified order by company"
 
+_SECTION_SEPARATOR = " > "
+
+
+def sectioned_scope3_note(figures: Sequence[PeerFigure]) -> str:
+    """A note for Scope 3 rows grouped under two or more headings (Tier 3 Block 1, follow-up 8).
+
+    A workbook can print Scope 3 per region, each region with its own "Total" row and no
+    group row. In the v4 agent cases the model took one
+    region's Total as the company's, in every run read by hand. Nothing is summed here
+    (rule 1): the note says the rows are parts, so the
+    reply states that the report gives Scope 3 by section and names each section's total.
+    Empty when the rows are not grouped, or are not Scope 3."""
+    sections = list(
+        dict.fromkeys(
+            f.row_label.split(_SECTION_SEPARATOR)[0]
+            for f in figures
+            if f.scope == "3" and _SECTION_SEPARATOR in f.row_label
+        )
+    )
+    if len(sections) < 2:
+        return ""
+    return (
+        f"\nThese Scope 3 rows are grouped under {len(sections)} headings ("
+        + "; ".join(sections)
+        + "), and each heading's 'Total' covers that heading only. Unless a row is labelled "
+        "as the company's or group's own total, the report gives Scope 3 by heading and "
+        "Carbon R holds no company-wide figure: say so, give each heading's total with its "
+        "label, and do not present any one of them as the company's Scope 3."
+    )
+
 
 class PeerQuery(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
@@ -273,7 +303,7 @@ def _resolve(
             "its Scope 2 method where it has one (say 'method not stated' where it has none). "
             "Where several rows match, they are different rows of the report (parts and a "
             "total, or separate tables): name each by its label; never sum them or pick one "
-            "as 'the' figure. " + DISCLOSURE,
+            "as 'the' figure." + sectioned_scope3_note(figures) + " " + DISCLOSURE,
         )
 
     if held:
@@ -370,5 +400,6 @@ __all__ = [
     "PeerQuery",
     "citation_text",
     "lookup_peer_disclosure",
+    "sectioned_scope3_note",
     "year_named_in",
 ]

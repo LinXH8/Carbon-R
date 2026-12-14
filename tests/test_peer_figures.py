@@ -32,6 +32,7 @@ from carbon_r.tools.peer_figures import (
     PeerQuery,
     _resolve,
     lookup_peer_disclosure,
+    sectioned_scope3_note,
 )
 
 
@@ -111,6 +112,35 @@ def test_nothing_is_summed():
             db_row(figure_printed="2,000", figure=Decimal("2000"))]  # fmt: skip
     result = _resolve(query(), rows, [], [])
     assert "3,000" not in result.message and "3000" not in str(result.data)
+
+
+def region_rows():
+    return [
+        db_row(scope="3", method=None, row_label=f"{region} > Total (ktCO2e)",
+               figure_printed=printed, figure=Decimal(printed.replace(",", "")))
+        for region, printed in [("Region A", "11"), ("Region B", "22"), ("Region C", "33")]
+    ]  # fmt: skip
+
+
+def test_scope3_rows_grouped_by_heading_say_there_is_no_company_wide_total():
+    result = _resolve(query(scope="3"), region_rows(), [], [])
+    assert result.status == "ok"
+    assert "3 headings (Region A; Region B; Region C)" in result.message
+    assert "holds no company-wide figure" in result.message
+    assert "66" not in result.message  # the parts are not summed (rule 1)
+
+
+def test_one_heading_or_ungrouped_rows_get_no_note():
+    assert sectioned_scope3_note([]) == ""
+    one = _resolve(query(scope="3"), region_rows()[:1], [], [])
+    assert "headings" not in one.message
+    plain = _resolve(query(), [db_row(), db_row()], [], [])
+    assert "headings" not in plain.message
+
+
+def test_a_grouped_scope_other_than_3_gets_no_note():
+    rows = [db_row(row_label=f"{r} > Scope 2") for r in ("Region A", "Region B")]
+    assert "headings" not in _resolve(query(), rows, [], []).message
 
 
 # --- no_results: absence is not evidence ----------------------------------------------------
