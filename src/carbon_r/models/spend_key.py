@@ -41,7 +41,7 @@ class SpendItem(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
 
     id: str = Field(pattern=r"^spend_\d{3}$")
-    split: Literal["dev", "test"]
+    split: Literal["dev", "test", "holdout"]
     description: str = Field(min_length=1)
     amount: Decimal = Field(gt=0)
     currency: Literal["SGD", "USD"]
@@ -54,6 +54,9 @@ class SpendItem(BaseModel):
     # The author flagged the label as uncertain. Carried so a result can say how many of the
     # items it was scored on were ones the author was unsure of.
     review: bool = False
+    # Set for items labelled after the key's own date, so it is on record that a split was
+    # labelled after an earlier split's results existed.
+    labelled_on: date | None = None
 
     @property
     def categorisable(self) -> bool:
@@ -96,7 +99,9 @@ class SpendKey(BaseModel):
         return self
 
     def split(self, name: str) -> list[SpendItem]:
-        return [i for i in self.items if i.split == name]
+        """One split, or `pool`: dev and test together, the tuning set once test has been seen."""
+        wanted = ("dev", "test") if name == "pool" else (name,)
+        return [i for i in self.items if i.split in wanted]
 
     def by_id(self) -> dict[str, SpendItem]:
         return {i.id: i for i in self.items}

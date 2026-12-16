@@ -55,6 +55,28 @@ RETRIEVAL_FLOOR = 0.30
 # The judge's own confidence (0-1) below which its pick is not used.
 CONFIDENCE_THRESHOLD = 0.90
 THRESHOLDS_FROZEN = True
+# The splits the values above were chosen on. A split listed here is not held out: results on
+# it are tuning results. Once `test` has been seen (it was, 2026-12-16: 10 of 23 exact against
+# dev's 15) it can only join the tuning pool, and a fresh `holdout` split is the held-out one.
+TUNED_ON: tuple[str, ...] = ("dev",)
+
+
+def split_gate(split: str) -> str | None:
+    """Why an eval may not run on `split` now, or None. Shared by the spend evals.
+
+    `holdout` is the one split that must stay unseen: it refuses to run until a retune has
+    been done on the pool (dev and the spent test split), and refuses again once it has itself
+    been used to choose anything.
+    """
+    if split == "holdout":
+        if "holdout" in TUNED_ON:
+            return (
+                "The thresholds were chosen using the holdout split, so it is no longer held out."
+            )
+        if not {"dev", "test"} <= set(TUNED_ON):
+            return "Retune on the pool (dev + test) and freeze it before running the holdout."
+    return None
+
 
 # The factor year the EPA rows are published for: the year of the GHG data and of the
 # dollar. It is the factor's own year, not the spend's; the mismatch is disclosed instead.

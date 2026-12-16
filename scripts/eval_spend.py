@@ -1,7 +1,9 @@
 """The spend-matching eval: does a purchase description reach the right EPA category?
 
     uv run python scripts/eval_spend.py --split dev            (or: make eval-spend)
-    uv run python scripts/eval_spend.py --split test             once, after freezing
+    uv run python scripts/eval_spend.py --split test             once, after freezing (spent)
+    uv run python scripts/eval_spend.py --split pool             dev + test, the tuning set
+    uv run python scripts/eval_spend.py --split holdout          once, after the retune is frozen
 
 Scored against the hand-labelled key `data/evals/spend_items.json` (rule 4: labelled by the
 author from the EPA titles, never from model output). Each item is run through the real chain
@@ -168,19 +170,41 @@ def retrieval_summary(rows: list[dict]) -> dict:
     }
 
 
+# The author's weighting for the retune (docs/blocks/TIER3_BLOCK2.md, "The retune: selection
+# rule"): a wrong match, or a vague item matched, is five times as bad as a categorisable item
+# put back.
+WRONG_COST = 5
+
+
+def cost(s: dict) -> int:
+    """The retune's cost of a summary: 5 per bad match, 1 per categorisable item put back."""
+    return WRONG_COST * (s["wrong"] + s["non_matched"]) + s["put_back"]
+
+
+def baseline_cost(s: dict) -> int:
+    """Putting back every categorisable item: the cost to beat."""
+    return s["categorisable"]
+
+
+def pick(sweep: list[dict], floor: float) -> dict:
+    """The pre-registered choice: lowest cost at the fixed floor, a tie to the higher confidence."""
+    candidates = [s for s in sweep if s["floor"] == floor]
+    return min(candidates, key=lambda s: (cost(s), -s["confidence"]))
+
+
 def line(s: dict) -> str:
     c, n = s["categorisable"], s["not_categorisable"]
     return (
         f"floor {s['floor']:.2f} conf {s['confidence']:.2f} | categorisable: exact "
         f"{n_of(s['exact'], c):7} acceptable {s['acceptable']:2} wrong {s['wrong']:2} "
         f"put back {s['put_back']:2} | not categorisable: put back {n_of(s['non_put_back'], n)}"
-        f", wrongly matched {s['non_matched']}"
+        f", wrongly matched {s['non_matched']} | cost {cost(s)}"
     )
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--split", choices=("dev", "test"), required=True)
+    parser.add_argument("--split", choices=("dev", "test", "holdout", "pool"), required=True)
     parser.add_argument("--no-cache", action="store_true")
     parser.add_argument(
         "--top-k",
@@ -190,9 +214,13 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
 
-    if args.split == "test" and not factor_match.THRESHOLDS_FROZEN:
+    if args.split in ("test", "holdout") and not factor_match.THRESHOLDS_FROZEN:
         print("The thresholds are still provisional. Freeze them from the dev split first.")
         return 1
+    if reason := factor_match.split_gate(args.split):
+        print(reason)
+        return 1
+    held_out = args.split not in factor_match.TUNED_ON and args.split != "pool"
 
     key = load_spend_key()
     items = key.split(args.split)
@@ -231,11 +259,19 @@ def main(argv: list[str] | None = None) -> int:
     shipped = summarise(rows, floor, conf)
     print(f"\nat the shipped thresholds:\n  {line(shipped)}")
     sweep = None
-    if args.split == "dev":
+    if args.split in ("dev", "pool"):
         sweep = [summarise(rows, f, c) for f, c in product(FLOORS, CONFIDENCES)]
-        print("\nsweep (dev only; the choice is recorded in the block record):")
+        print(f"\nsweep ({args.split}; the choice is recorded in the block record):")
         for s in sweep:
             print("  " + line(s))
+        chosen = pick(sweep, factor_match.RETRIEVAL_FLOOR)
+        base = baseline_cost(chosen)
+        print(
+            f"\npre-registered rule (wrong = {WRONG_COST}, put back = 1), floor "
+            f"{factor_match.RETRIEVAL_FLOOR}: lowest cost {cost(chosen)} at confidence "
+            f"{chosen['confidence']}; baseline (put back every categorisable item) {base}; "
+            f"adequate (at least 25% below baseline): {cost(chosen) <= 0.75 * base}"
+        )
         print("\nitem by item at the shipped thresholds:")
         for row in rows:
             d = decide(row, floor, conf)
@@ -249,6 +285,9 @@ def main(argv: list[str] | None = None) -> int:
     out = {
         "eval": "spend_matching",
         "split": args.split,
+        # False when the thresholds were chosen on this split: then it is a tuning result.
+        "held_out": held_out,
+        "tuned_on": list(factor_match.TUNED_ON),
         "run_at": datetime.now(UTC).isoformat(),
         "git": git,
         "key_sha256": file_sha256(SPEND_KEY_PATH),
@@ -263,6 +302,8 @@ def main(argv: list[str] | None = None) -> int:
         },
         "retrieval": r,
         "at_shipped_thresholds": shipped,
+        "cost_at_shipped": cost(shipped),
+        "wrong_cost": WRONG_COST,
         "sweep": sweep,
         "rows": rows,
         "usage": usage,

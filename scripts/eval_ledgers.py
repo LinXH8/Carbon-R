@@ -341,12 +341,16 @@ def e2e(ledgers: list[PurchaseLedger], readings: dict[str, ToolResult], tools) -
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--split", choices=("dev", "test"), required=True)
+    parser.add_argument("--split", choices=("dev", "test", "holdout"), required=True)
     parser.add_argument("--no-cache", action="store_true")
     args = parser.parse_args(argv)
 
     if not factor_match.THRESHOLDS_FROZEN:
         print("The matching thresholds are still provisional. Freeze them from dev first.")
+        return 1
+
+    if reason := factor_match.split_gate(args.split):
+        print(reason)
         return 1
 
     ledgers = [

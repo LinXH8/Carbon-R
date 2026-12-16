@@ -128,8 +128,9 @@ def test_ledger_rows_carry_the_keys_inputs_unchanged():
             )
 
 
-def test_six_ledgers_of_nine_rows_over_both_layouts():
-    assert len(LEDGERS) == 6
+def test_ledgers_of_nine_rows_over_both_layouts():
+    """Dev and test make six ledgers; a held-out set, once labelled, adds more of the same."""
+    assert len([d for d in LEDGERS if d.split in ("dev", "test")]) == 6
     assert {len(d.rows) for d in LEDGERS} == {ROWS_PER_LEDGER}
     for split in ("dev", "test"):
         assert {d.layout_id for d in LEDGERS if d.split == split} == {"ledger_a", "ledger_b"}

@@ -130,6 +130,11 @@ def build() -> list[dict]:
 
 def main() -> int:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
+    target = OUT_DIR / "spend_items_worksheet.csv"
+    if target.exists():
+        # The author's hand labels live in this file. Regenerating it would erase them.
+        print(f"REFUSED: {target} exists and may hold labels.")
+        return 1
     rows = build()
     with (OUT_DIR / "spend_items_worksheet.csv").open("w", encoding="utf-8", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0]))

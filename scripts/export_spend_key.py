@@ -23,7 +23,10 @@ from carbon_r.config import PROJECT_ROOT
 from carbon_r.models.spend_key import SPEND_KEY_PATH, SpendItem, SpendKey
 from load_epa_factors import read_literals
 
-WORKSHEET = PROJECT_ROOT / "data" / "generated" / "spend_labelling" / "spend_items_worksheet.csv"
+LABELLING_DIR = PROJECT_ROOT / "data" / "generated" / "spend_labelling"
+WORKSHEET = LABELLING_DIR / "spend_items_worksheet.csv"
+# The held-out set, labelled after the first test result existed. Optional: absent until made.
+HOLDOUT_WORKSHEET = LABELLING_DIR / "spend_items_holdout_worksheet_filled.csv"
 LABELLED_BY = "Lin Xiang Hong"
 LABELLED_ON = date(2026, 12, 16)
 LABEL_SOURCE = (
@@ -33,12 +36,12 @@ LABEL_SOURCE = (
 )
 
 
-def read_worksheet() -> list[dict]:
-    with WORKSHEET.open(encoding="utf-8-sig", newline="") as handle:
+def read_worksheet(path=WORKSHEET) -> list[dict]:
+    with path.open(encoding="utf-8-sig", newline="") as handle:
         return list(csv.DictReader(handle))
 
 
-def build(rows: list[dict], known_codes: set[str]) -> SpendKey:
+def build(rows: list[dict], known_codes: set[str], labelled_on: date | None = None) -> SpendKey:
     """Pure: worksheet rows to a validated key. Raises ValueError on any bad label."""
     items = []
     for row in rows:
@@ -63,6 +66,7 @@ def build(rows: list[dict], known_codes: set[str]) -> SpendKey:
                 alt_codes=alts,
                 note=note,
                 review=note.startswith("REVIEW:"),
+                labelled_on=labelled_on if row["split"] == "holdout" else None,
             )
         )
     return SpendKey(
@@ -79,7 +83,10 @@ def main() -> int:
         return 1
     known = {r["naics"] for r in read_literals()}
     try:
-        key = build(read_worksheet(), known)
+        rows = read_worksheet()
+        if HOLDOUT_WORKSHEET.exists():
+            rows += read_worksheet(HOLDOUT_WORKSHEET)
+        key = build(rows, known, labelled_on=date.today())
     except ValueError as exc:
         print(f"REFUSED: {exc}", file=sys.stderr)
         return 1
@@ -87,11 +94,11 @@ def main() -> int:
         json.dumps(key.model_dump(mode="json"), indent=1, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
-    dev, test = len(key.split("dev")), len(key.split("test"))
+    dev, test, holdout = (len(key.split(s)) for s in ("dev", "test", "holdout"))
     none = sum(not i.categorisable for i in key.items)
     review = sum(i.review for i in key.items)
     print(
-        f"wrote {len(key.items)} items ({dev} dev, {test} test) to "
+        f"wrote {len(key.items)} items ({dev} dev, {test} test, {holdout} holdout) to "
         f"{SPEND_KEY_PATH.relative_to(PROJECT_ROOT)}; {none} not categorisable, "
         f"{review} marked REVIEW"
     )

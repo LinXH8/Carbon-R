@@ -64,7 +64,7 @@ class PurchaseLedger(BaseModel):
     degradation: dict = Field(default_factory=dict)
     # Which half of the spend key this ledger's rows come from. A ledger never mixes the
     # dev and test splits, so scoring a split never touches the other's documents.
-    split: Literal["dev", "test"]
+    split: Literal["dev", "test", "holdout"]
 
     business_name: str = Field(min_length=1)
     ledger_title: str = Field(min_length=1)

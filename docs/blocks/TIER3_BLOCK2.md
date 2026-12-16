@@ -198,6 +198,59 @@ items put back, and the tool's total equals its recomputation. The accounting-se
 (acceptable) and the uniform-laundry row (wrong) used a factor equal to the labelled one, so
 neither moves the total.
 
+## Retune plan, and a larger held-out set
+
+The test result changes what the evidence can be used for, so the plan is recorded here before
+any of it is done.
+
+- **The first test split is spent.** Its results were seen, so it can no longer be held out.
+  Dev and test now form the **tuning pool** (54 items: 46 categorisable, 8 vague). Any
+  threshold chosen on the pool is a tuning result and is reported as one.
+- **A fresh held-out set of 81 items** (`make_holdout_worksheet.py`, ids `spend_055` to
+  `spend_135`, split `holdout`) is labelled by the author after the test result existed, and
+  recorded per item (`labelled_on`). The descriptions were written before any model saw them and
+  were not filtered by model behaviour. Nothing is tuned on it.
+- **The gate is in code, not in this document.** `factor_match.TUNED_ON` lists the splits the
+  thresholds were chosen on (now `dev`). `eval_spend.py --split holdout` and
+  `eval_ledgers.py --split holdout` refuse to run until the pool has been tuned and frozen
+  (`TUNED_ON` includes `dev` and `test`), and refuse again if the holdout was ever used to
+  choose anything. `--split pool` runs dev and test together and prints the sweep.
+- **Order of work:** (1) the author labels the held-out worksheet; (2) the selection rule for the
+  pool is written into this file and committed **before** the pool sweep is run, which is
+  what the first selection lacked; (3) the sweep on the pool, then freeze; (4) the holdout is
+  run once, for matching and for the ledger total, and reported whatever it shows.
+- **What a retune can and cannot fix.** On test, retrieval was not the problem (the label was
+  a candidate for 21 of 23). The judge's confidence does not separate right picks from wrong
+  ones cleanly: 6 correct picks sat at 0.78 to 0.88 and 5 wrong ones at 0.55 to 0.83. A
+  different threshold moves items between "put back" and "wrong"; it cannot remove both. If the
+  pool shows no setting that keeps wrong matches low without putting most items back, the
+  honest conclusion is that confidence alone is not a good enough gate.
+
+## The retune: selection rule (written and committed before the pool sweep)
+
+The author labelled the 81 held-out items on 2026-12-16 (every row labelled, 15 `NONE`, no
+code outside the EPA list; inputs unchanged from the generated worksheet). Nothing has yet
+been run on the pool with this rule or on the holdout. The rule, fixed here first:
+
+- **What is chosen:** the confidence threshold only, from the grid already in
+  `scripts/eval_spend.py` (`CONFIDENCES`: 0.55, 0.60, 0.70, 0.75, 0.80, 0.85, 0.90, 0.95).
+  `TOP_K` stays 10 and the retrieval floor stays 0.30: retrieval was not the problem on test,
+  and the floor has never fired. Fewer free choices on 54 items means less to overfit.
+- **Cost of an outcome, on the 54-item pool (dev + test):** a wrong match, or a vague item
+  that gets matched, costs **5**, the author's weighting (a silent wrong number in a total is
+  five times as bad as an item the user is asked about). A categorisable item put back costs
+  **1**. Exact, acceptable, and a vague item correctly put back cost **0**.
+- **The choice:** the grid value with the lowest total cost. A tie goes to the higher (stricter)
+  confidence.
+- **An adequacy check, fixed now:** the baseline is putting back every categorisable item
+  (cost = the number of categorisable items, 46). If the lowest cost is **not at least 25%
+  below that baseline** (above 34.5), the conclusion is that the judge's confidence is not an
+  adequate gate: the values are not adopted as "good", the result is reported, and the next step
+  is a different design, decided with the author.
+- **After the choice:** set the threshold, add `test` to `TUNED_ON`, freeze. Then the holdout
+  is run **once**, for matching and for the ledger total, and reported whatever it shows, with
+  the same cost computed on it. The pool figures are tuning results and are labelled so.
+
 ## The label review
 
 The author reviewed the seven labels flagged `REVIEW` on 2026-12-16 and changed the worksheet,
