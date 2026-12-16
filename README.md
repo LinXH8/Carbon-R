@@ -480,51 +480,57 @@ by-figure line removes that.
 
 Each purchase is matched to a US EPA supply-chain category (1,016 NAICS-6 rows, 2022 US
 dollars, EPA v1.3.0), converted to US dollars at the spend-date rate, and multiplied in Python.
-The answer key is hand-labelled by the author (54 invented purchases for a restaurant kitchen:
-27 dev, 27 test; 8 not categorisable from the description, which the tool should put back).
-Thresholds were frozen on the dev split and the test split was then **run once**, with nothing
-changed. The author reviewed seven flagged labels after seeing the dev results, and that changed
-one dev item (see [TIER3_BLOCK2.md](docs/blocks/TIER3_BLOCK2.md)). 27 items per split, one
-labeller.
+The answer key is hand-labelled by one person (the author) from the EPA file's titles: 135
+invented purchases for a restaurant kitchen. A label of `NONE` means the description cannot be
+categorised, and the tool is then expected to put the item back. **The headline result is the
+held-out set, and it is not good.**
 
-| Matching, 23 categorisable items per split | Exact | Wrong | Put back |
-|---|---|---|---|
-| Dev, provisional: top 5 candidates, confidence 0.75 | 12 of 23 | 2 | 9 |
-| **Dev, frozen: top 10 candidates, confidence 0.90** | **15 of 23** | **0** | 8 |
-| **Test, frozen, run once** | **10 of 23** (+1 acceptable) | **1** | 11 |
+| Matching (confidence 0.90, top 10 candidates, frozen) | Items | Exact | Wrong | Put back | Vague item wrongly matched | Cost |
+|---|---|---|---|---|---|---|
+| Dev (chosen on) | 23 + 4 vague | 15 | 0 | 8 | 0 of 4 | 8 |
+| Test, run once | 23 + 4 vague | 10 (+1 acceptable) | 1 | 11 | 0 of 4 | 16 |
+| Pool = dev + test (retuned on) | 46 + 8 vague | 25 (+1) | 1 | 19 | 0 of 8 | 24 |
+| **Held-out, run once, never tuned on** | **66 + 15 vague** | **29 of 66** | **5** | **32** | **3 of 15** | **72** |
 
-**Test is clearly worse than dev.** The author's label was among the candidates for 21 of 23
-test items, so retrieval was not the cause. The confidence threshold was: of the 11 put back,
-6 were correct picks held back at confidence 0.78 to 0.88, and 5 were wrong picks it rightly
-stopped. All 4 vague test items were put back too. The thresholds were chosen on 27 items and were
-not re-tuned on test. 
-The 27 dev items are 23 categorisable plus 4 the author labelled as vague. "Put back" is
-counted within each group: the 8 in the table are misses among the 23, while all 4 vague items
-were put back, which is the correct answer for them (12 put back in all). At the provisional
-setting one vague item was wrongly matched. The author's label was in the top 5 candidates for 14 of 23
-items and in the top 10 for 19: retrieval, not judging,
-limited accuracy. The thresholds were chosen from the dev results by one principle, applied after the sweep was
-read (a wrong match is worse than a put-back: no wrong match first, then most exact), with the
-test split untouched; 0.90 sits 0.04 above the lowest-confidence correct match, so it is
-cautious rather than precise. One confident wrong match (fish fillets, 0.96 with 5 candidates)
-shows the judge's confidence is not calibrated.
+"Cost" is the author's weighting: a wrong match, or a vague item matched, costs 5; a categorisable
+item put back costs 1. Putting back every categorisable item would cost 66 on the held-out set, so
+**on held-out data the tool did worse than doing nothing under that weighting**. The retune rule,
+committed before the pool sweep, required a cost at least 25% below that baseline; the pool met it
+(24 against 46) and the held-out set did not (72 against 66).
 
-Reading a purchase ledger (3 dev and 3 test ledgers, 27 rows each, two layouts, clean documents
-only; the test figures follow the dev ones below): all 3
-classified, **27 of 27 rows exact in every field**, none of the page's totals or month headings
-counted as a purchase, the page totals read correctly 3 of 3. End to end, the tool chain's total
-was **14,121.93 kg CO2e** from 15 matched rows, against **19,900.94** for every categorisable
-item at its hand label; the whole **5,779.01 kg** gap is the 8 categorisable items put back, and the tool's
-total equals a recomputation from its own returned inputs. On the test ledgers: 27 of 27 rows
-exact, a chain total of **7,489.29 kg CO2e** from 12 matched rows against **17,336.96** at the
-author's labels, the **9,847.67 kg** gap being the 11 items put back. The ledger eval reuses the same 54
-items, so it adds reading and the total, not independent matching evidence. Run files:
-`spend_dev_20261216T100025Z.json`, `ledger_dev_20261216T100150Z.json`,
-`spend_test_20261216T103254Z.json`, `ledger_test_20261216T103421Z.json`. Details, the sweep and
-the limits are in [TIER3_BLOCK2.md](docs/blocks/TIER3_BLOCK2.md).
+What went wrong, from the held-out run (`spend_holdout_20261216T173316Z.json`, clean tree):
+
+- **Retrieval was not the main limit.** The author's label was among the 10 candidates for 56 of
+  66 items, and the judge picked it or an accepted alternate for 44 of 66.
+- **The confidence threshold cannot separate right from wrong.** All 8 bad matches (5 wrong, 3
+  vague items matched) carried confidence 0.91 to 0.98, above the threshold; dried shiitake was
+  matched to mushroom farming at 0.95 and tomato ketchup to prepared sauces at 0.98. Meanwhile,
+  of the 26 items put back for low confidence, 14 were correct picks (0.62 to 0.89) and 12 were
+  wrong picks it rightly stopped.
+- **Dev was optimistic.** The first test split had already shown a drop (15 of 23 exact on dev,
+  10 of 23 on test), the pool sweep re-confirmed 0.90 on the same 54 items it was tuned on, and
+  only the fresh set shows how far it fails to generalise.
+
+Reading a purchase ledger is not the weak part: on all 15 ledgers (dev, test and held-out, 135
+rows, two layouts, clean documents only) every row was read exactly (**135 of 135**), the page
+totals were read correctly, and no total or month heading was counted as a purchase. End to end on
+the 9 held-out ledgers, the tool chain's total was **29,609.53 kg CO2e** from 37 matched rows,
+against **62,369.77** at the author's labels. Of the **32,760.24 kg** gap, 28,784.81 is the 32
+items put back, 5,130.89 comes from the 5 wrong matches, and the 3 vague items that were matched
+add 1,155.47. The tool's total equals a recomputation from its own returned inputs, which checks
+the arithmetic and not the matching. The ledger runs re-use the same items as the matching runs, so
+they add reading and the total, not independent matching evidence.
+
+Run files: `spend_dev_20261216T100025Z`, `spend_test_20261216T103254Z`,
+`spend_pool_20261216T112940Z`, `spend_holdout_20261216T173316Z` and the matching `ledger_*` files,
+in `data/evals/runs/`. Thresholds were chosen from dev, then confirmed on the pool; **nothing was
+changed after seeing the held-out result**. Details, the sweep, the label review and the limits
+are in [TIER3_BLOCK2.md](docs/blocks/TIER3_BLOCK2.md).
 
 Every spend-based figure is labelled indicative with high uncertainty, a US (not Singapore)
-factor, in 2022 dollars with no adjustment to the spend year, and not assured.
+factor, in 2022 dollars with no adjustment to the spend year, and not assured. Given the
+held-out result, a spend-based total from this tool should be read as a lower bound with
+unreliable category matches, and every put-back item is listed as not in the total.
 
 ### What CI runs, and what it does not
 
@@ -840,10 +846,11 @@ Stated plainly, because they bound what any number here means:
   from the documents. Its refusals depend on a judging model that is not deterministic, and
   its quote check proves a quote exists in a source, not that it answers the question. A
   public deployment would show citations rather than GHG Protocol passages.
-- **Spend-based Scope 3 is indicative.** It multiplies money by an American industry average
-  in 2022 dollars, with no adjustment to the spend year, for a Singapore business. The category
-  match is measured on 27 items per split by one labeller: dev 15 of 23 exact, 0 wrong, 8 put
-  back; test (run once) 10 of 23 exact, 1 wrong, 11 put back. The ledger eval uses clean
+- **Spend-based Scope 3 is indicative, and its category matching is weak.** It multiplies money
+  by an American industry average in 2022 dollars, with no adjustment to the spend year, for a
+  Singapore business. On 81 held-out items nothing was tuned on, 29 of 66 categorisable items
+  matched exactly, 5 were wrong, 32 were put back, and 3 of 15 vague items were matched. The
+  judge's confidence does not separate right from wrong picks. One labeller, clean ledger
   documents in two layouts only.
 - Where no factor is published for a document's activity year, the latest factor at or
   before it is used, up to two years back, and the substitution is stated on the result.

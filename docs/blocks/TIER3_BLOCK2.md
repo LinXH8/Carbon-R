@@ -4,11 +4,11 @@ Written for someone who was not there: the design decisions and their reasons, t
 found and what caught them, and the evidence behind every number. Environment details and
 career notes live in the local build log, not here.
 
-**Status (2026-12-16):** built, thresholds frozen on dev, and the **test split run once** (at
-commit `800ad1d`, clean tree). Test accuracy is clearly lower than dev: see "Evidence (test
-split)". The author reviewed the seven labels flagged `REVIEW` on 2026-12-16, after the dev
-results had been seen; what changed, and what it did to the dev numbers, is in "The label
-review" below. Every number in this record is on the key as reviewed.
+**Status (2026-12-17):** built, and measured on four splits. The thresholds were chosen on dev,
+the first test split showed a drop, a retune on the pooled dev and test items kept the same
+values, and a **fresh held-out set of 81 items, run once, shows the category matching is not
+good enough**: see "Evidence (held-out split)". The ledger reading is solid; the matching is not.
+Nothing was changed after seeing the held-out result.
 
 ## What this block has to do
 
@@ -233,7 +233,7 @@ code outside the EPA list; inputs unchanged from the generated worksheet). Nothi
 been run on the pool with this rule or on the holdout. The rule, fixed here first:
 
 - **What is chosen:** the confidence threshold only, from the grid already in
-  `scripts/eval_spend.py` (`CONFIDENCES`: 0.55, 0.60, 0.70, 0.75, 0.80, 0.85, 0.90, 0.95).
+  `scripts/eval_spend.py` (`CONFIDENCES`: eight values from 55 to 95 per cent, listed in the file).
   `TOP_K` stays 10 and the retrieval floor stays 0.30: retrieval was not the problem on test,
   and the floor has never fired. Fewer free choices on 54 items means less to overfit.
 - **Cost of an outcome, on the 54-item pool (dev + test):** a wrong match, or a vague item
@@ -251,22 +251,87 @@ been run on the pool with this rule or on the holdout. The rule, fixed here firs
   is run **once**, for matching and for the ledger total, and reported whatever it shows, with
   the same cost computed on it. The pool figures are tuning results and are labelled so.
 
+## Evidence (held-out split, run once, never tuned on)
+
+The 81 items were labelled by the author on 2026-12-16, after the first test result existed
+(recorded per item as `labelled_on`). The thresholds were frozen and committed first (`d3a5d63`);
+both runs were then made on that clean tree. A first attempt at the matching run hung for about
+30 minutes and was stopped, and a second crashed when the database dropped the connection, both
+before writing any result; the run is the third attempt, resumed from the per-item cache.
+`spend_holdout_20261216T173316Z.json`, `ledger_holdout_20261216T173747Z.json`.
+
+| Held-out, top 10, confidence 0.90 | |
+|---|---|
+| Categorisable items | 66 |
+| Exact | **29** |
+| Acceptable (an accepted alternate) | 0 |
+| Wrong | **5** |
+| Put back | **32** (26 below the confidence threshold, 4 declined by the judge, 2 by the retrieval floor) |
+| Vague items (15), put back / wrongly matched | 12 / **3** |
+| **Cost** (wrong or vague matched = 5, put back = 1) | **72**, against a baseline of 66 |
+| Author's label among the 10 candidates | 56 of 66 (an acceptable code: 58) |
+| Judge's pick was the label or an alternate, before any threshold | 44 of 66 |
+
+**The pre-registered adequacy check fails on held-out data.** The rule asked for a cost at least
+25% below putting every categorisable item back (66, so 49.5 or less). The result is 72, 9% above
+it: under the author's own weighting, doing nothing would have scored better. The same rule on the
+pool, which the value was tuned on, gave 24 against 46.
+
+Why, from the per-item data (descriptive only; nothing here was used to choose a setting):
+
+- **The 8 bad matches were all confident:** the 5 wrong and the 3 vague items matched had
+  confidence between 0.91 and 0.98. No confidence threshold stops them. Examples: dried shiitake
+  to mushroom farming (0.95), tomato ketchup to prepared sauces (0.98), flowers to retail florists
+  (0.98); "dining tables", "dishwasher" and "cleaning cloths and mops", which the author labelled
+  as too vague (commercial or household, which kind), were matched at 0.92 to 0.96.
+- **Of the 26 items put back for low confidence,** 14 were correct picks (confidence 0.62 to
+  0.89) and 12 were wrong picks the threshold rightly stopped. Correct and incorrect picks overlap
+  across the whole range, so loosening it would trade one error for the other.
+- **Retrieval is not the main limit:** the label was a candidate for 56 of 66 items. The retrieval
+  floor fired for the first time on this set ("fresh chilli" and "yoghurt", best similarity 0.28),
+  and for "fresh chilli" the judge had picked the right category.
+- **Pool and dev overstate.** 15 of 23 exact on dev, 10 of 23 on test, 29 of 66 on held-out.
+
+The ledger eval on the same 81 rows (9 ledgers, both layouts): **all 9 classified, 81 of 81 rows
+exact in every field, no extra rows, page totals 9 of 9.** Categorising the rows read gave the same
+29 / 0 / 5 / 32 and 3 vague matched. The chain total was **29,609.53 kg CO2e** from 37 matched
+rows, against **62,369.77** at the author's labels. Of the 32,760.24 kg gap, **28,784.81** is the
+32 items put back, **5,130.89** the 5 wrong matches (their factors differ from the labelled ones),
+and **+1,155.47** the 3 vague items that were matched and so added spend the key leaves out. The
+tool's total equals its recomputation from its own returned inputs.
+
+**What this means.** The reading of documents and the arithmetic are sound. The step that chooses a
+category, with the model's confidence as the only gate, is not: it both misses much of what it could
+match and confidently matches what it should refuse. Spend-based figures from it are a lower bound
+at best. Options for a different design, none tried, none to be evaluated on this held-out set again
+(it has been seen):
+
+1. Make the judge say what would change its answer (commercial or household, which kind), and put
+   the item back when the description does not settle it.
+2. Ask the judge twice, differently, and accept only agreement.
+3. Show the user the top candidates for every item and let them confirm, using the model for
+   ranking only.
+4. Give retrieval richer text per category (NAICS index terms), which would help the 10 items
+   whose label was not among the candidates.
+
+Any of these needs a new labelled set to be measured fairly; this one now counts as seen.
+
 ## The retune: result on the pool
 
 Run once, after the rule above was committed (`110130b`): `spend_pool_20261216T112940Z.json`,
 the 54-item pool (46 categorisable, 8 vague), top 10 candidates, floor 0.30. These are **tuning
 results**, not held-out ones.
 
-| Confidence | Exact | Acceptable | Wrong | Put back | Vague matched | Cost |
+| Confidence (%) | Exact | Acceptable | Wrong | Put back | Vague matched | Cost |
 |---|---|---|---|---|---|---|
-| 0.55 | 32 | 2 | 9 | 3 | 1 | 53 |
-| 0.60 | 32 | 2 | 8 | 4 | 1 | 49 |
-| 0.70 | 31 | 2 | 8 | 5 | 1 | 50 |
-| 0.75 | 31 | 1 | 4 | 10 | 1 | 35 |
-| 0.80 | 29 | 1 | 4 | 12 | 1 | 37 |
-| 0.85 | 28 | 1 | 3 | 14 | 0 | 29 |
-| **0.90** | **25** | 1 | **1** | 19 | 0 | **24** |
-| 0.95 | 19 | 1 | 0 | 26 | 0 | 26 |
+| 55 | 32 | 2 | 9 | 3 | 1 | 53 |
+| 60 | 32 | 2 | 8 | 4 | 1 | 49 |
+| 70 | 31 | 2 | 8 | 5 | 1 | 50 |
+| 75 | 31 | 1 | 4 | 10 | 1 | 35 |
+| 80 | 29 | 1 | 4 | 12 | 1 | 37 |
+| 85 | 28 | 1 | 3 | 14 | 0 | 29 |
+| **90** | **25** | 1 | **1** | 19 | 0 | **24** |
+| 95 | 19 | 1 | 0 | 26 | 0 | 26 |
 
 - **The rule selects 0.90, the value already in place.** The retune confirms it; it does not
   change it. The adequacy check passes: the cost of 24 is 48% below the baseline of 46 (putting
@@ -321,8 +386,9 @@ number for that item. The test split's labels were changed before any test resul
 
 ## What is open
 
-1. **The test result is below dev and the thresholds are untouched.** Whether to loosen 0.90,
-   and by how much, is a decision for a new, larger, held-out set, not for this one.
+1. **The category matching failed its pre-registered check on held-out data** (cost 72 against a
+   baseline of 66). A redesign (options above) is the author's decision, and needs a new held-out
+   set: the 81 items have been seen.
 2. **27 dev items, one labeller.** The frozen thresholds are cautious, not optimal. The
    ledger eval re-uses the same 54 items, so it does not add independent matching evidence; it
    adds the reading and the total.
