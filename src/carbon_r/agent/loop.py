@@ -63,7 +63,7 @@ PEER_TOOLS = frozenset({"search_peer_disclosures", "lookup_peer_disclosure"})
 # say "No figure was calculated" when none came back. A plain question (methodology, a
 # peer's report) gets no such note: there was never a figure to calculate.
 CALCULATION_TOOLS = frozenset(
-    {"extract_from_document", "lookup_emission_factor", "calculate_emissions"}
+    {"extract_from_document", "lookup_emission_factor", "calculate_emissions", "match_spend_item"}
 )
 
 

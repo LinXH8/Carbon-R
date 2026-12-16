@@ -17,6 +17,7 @@ def test_each_kind_has_the_unit_its_documents_measure_it_in():
         "lpg": "kg",
         "diesel": "litres",
         "petrol": "litres",
+        "purchased_goods_services": "USD",
     }
 
 

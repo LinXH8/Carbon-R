@@ -35,13 +35,14 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoes
 from carbon_r.models.electricity_bill import ElectricityBill
 from carbon_r.models.fuel_card_statement import FuelCardStatement
 from carbon_r.models.lpg_invoice import LPGInvoice
+from carbon_r.models.purchase_ledger import PurchaseLedger
 from carbon_r.synthgen.layouts import layout
 
 TEMPLATES_DIR = Path(__file__).parent / "templates"
 DEFAULT_TEMPLATE = "electricity_bill_a.html.j2"
 
 # Any answer key this module can render.
-Document = ElectricityBill | LPGInvoice | FuelCardStatement
+Document = ElectricityBill | LPGInvoice | FuelCardStatement | PurchaseLedger
 
 # Wording fixed by docs/synthgen/SYNTHGEN_SPEC.md 1.7; identical on every document kind.
 SYNTHETIC_NOTICE = (
@@ -289,8 +290,61 @@ def fuel_context(statement: FuelCardStatement) -> dict:
     }
 
 
+_CURRENCY_SYMBOL = {"SGD": "S$", "USD": "US$"}
+
+
+def ledger_context(ledger: PurchaseLedger) -> dict:
+    """Pre-format every value a ledger layout prints.
+
+    Rows are grouped by month for the layouts that print month headings; a layout that does
+    not simply ignores `groups`. The totals are the key's, already re-derived by its validator,
+    so the foot of the page cannot disagree with the rows above it.
+    """
+    fmt = layout(ledger.layout_id).date_format
+
+    def printed(row) -> dict:
+        return {
+            "date": _date(row.date, fmt),
+            "reference": row.reference,
+            "description": row.description,
+            "currency": row.currency,
+            "amount": _money(row.amount),
+            "amount_with_symbol": f"{_CURRENCY_SYMBOL[row.currency]} {_money(row.amount)}",
+        }
+
+    groups: list[dict] = []
+    for row in ledger.rows:
+        heading = row.date.strftime("%B %Y")
+        if not groups or groups[-1]["heading"] != heading:
+            groups.append({"heading": heading, "rows": []})
+        groups[-1]["rows"].append(printed(row))
+
+    return {
+        **_dates(ledger),
+        "notice": SYNTHETIC_NOTICE,
+        "doc_id": ledger.doc_id,
+        "layout_id": ledger.layout_id,
+        "business_name": ledger.business_name,
+        "ledger_title": ledger.ledger_title,
+        "rows": [printed(r) for r in ledger.rows],
+        "groups": groups,
+        "row_count": f"{len(ledger.rows)}",
+        "totals": [
+            {
+                "currency": currency,
+                "symbol": _CURRENCY_SYMBOL[currency],
+                "amount": _money(amount),
+            }
+            for currency, amount in sorted(ledger.currency_totals.items())
+        ],
+        "generator_version": ledger.generator_version,
+        "generator_seed": f"{ledger.generator_seed}",
+    }
+
+
 # doc_kind -> the builder for that kind's layout context.
 CONTEXT_BUILDERS = {
+    "purchase_ledger": ledger_context,
     "electricity_bill": bill_context,
     "lpg_invoice": lpg_context,
     "fuel_card_statement": fuel_context,

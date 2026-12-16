@@ -29,6 +29,8 @@ Source texts are stored only in the private database: the Supabase public API is
 | 15 | Whether a Singapore tax invoice in a foreign currency must also show the GST amount in SGD (IRAS) | — | `usd_invoice` scenario pages | — | **not claimed — VERIFY** |
 | 16 | Peer sustainability reports and two issuers' workbooks, 12 STI companies (16 files; list in `data/peer_sources.json`) | Each issuer | `search_peer_disclosures` corpus (local only); the 170 + 53 figures served by `lookup_peer_disclosure` | Before 2026-10-23; the two workbooks 2026-11-10 | **170 + 53 figures verified from primary** (each against its cited page or cell, as self-reported); the rest of the reports used as prose only |
 | 17 | [Straits Times Index constituents](https://www.sgx.com/indices/products/sti) | SGX | That the 12 peer companies are STI constituents | 2026-11-10 | **verified from primary** (all 12 listed) |
+| 18 | [Supply Chain GHG Emission Factors v1.3 by NAICS-6](https://doi.org/10.23719/1531143) (CO2e file) | US EPA ORD | Spend-based Scope 3 factors (`jurisdiction='US'`) | 2026-12-14 | **verified from primary** (file and documentation read; values not yet loaded) |
+| 19 | [Frankfurter exchange-rate API](https://frankfurter.dev) (ECB reference rates, `providers=ecb`) | Frankfurter (rates: European Central Bank) | `convert_currency`: spend-date SGD to USD | 2026-12-15 | **service documentation read; ECB's own terms not read** |
 
 ---
 
@@ -246,11 +248,114 @@ Keppel, ST Engineering, Seatrium Ltd, Sembcorp Ind.
 The index is reviewed periodically, so this holds as of 2026-11-10, not for the report
 years. It describes which companies were chosen; no figure depends on it.
 
+## 18. US EPA supply-chain GHG emission factors v1.3 — verified from primary
+
+**Publication:** *Supply Chain Greenhouse Gas Emission Factors v1.3 by NAICS-6*, U.S. EPA
+Office of Research and Development. DOI [10.23719/1531143](https://doi.org/10.23719/1531143).
+Release **v1.3.0, 5 July 2024** (the date on the "About" document, and the catalog's
+"Dataset Last Updated"). Contact on record: Wesley Ingwersen. The data.gov catalog page was
+used to find the files; the files themselves and the documentation are EPA's own
+(`pasteur.epa.gov/uploads/10.23719/1531143/`).
+
+**Licence:** EPA Data License and Disclaimer (`pasteur.epa.gov/license/sciencehub-license.html`),
+read 2026-12-14. Verbatim: "Unless otherwise specified, all data produced by the U.S EPA is
+by default in the public domain and is not subject to domestic copyright protection under
+17 U.S.C. § 105." No attribution is required. The page disclaims any warranty on accuracy or
+utility. It does not state redistribution terms in so many words; the public-domain status
+is what is relied on.
+
+**Local copies** (git-ignored, never committed), retrieved 2026-12-14:
+
+```
+data/raw/SupplyChainGHGEmissionFactors_v1.3.0_NAICS_CO2e_USD2022.csv
+    sha256 6025a14c4fe16675735efba1683030e4d36011e3973f3c4261f8231aa69c002f
+data/raw/epa_docs/Aboutv1.3SupplyChainGHGEmissionFactors.docx
+    sha256 15c6d98e95281a6b1db209556581ee70ef7ffad47c6a21b8753d50a23f26e1cd
+```
+
+The by-gas file (`..._byGHG_USD2022.csv`) is not used: factors are needed in CO2e only.
+
+**File shape.** 1,016 rows, one per 2017 NAICS 6-digit code. Columns: 2017 NAICS Code, Title,
+GHG (always "All GHGs"), Unit (`kg CO2e/2022 USD, purchaser price`), Supply Chain Emission
+Factors without Margins (SEF), Margins (MEF), Supply Chain Emission Factors with Margins
+(SEF+MEF), Reference USEEIO Code.
+
+**What the documentation states** (read 2026-12-14; the "About" document, 5 July 2024):
+
+- Factors are built from US GHG data for **2022**, with IPCC **AR5** 100-year GWPs, on the
+  USEEIO model with the 2017 benchmark.
+- The dollar in the denominator is **2022 USD at purchaser prices**.
+- They are intended for Scope 3 category 1 (purchased goods and services) and category 2
+  (capital goods). Electricity, government and household sectors are excluded.
+- v1.3 has no sub-industry detail for waste and remediation: every NAICS 562* code has the
+  same factors.
+- Usage notes: match the item to the closest NAICS code by its description; multiply dollars
+  spent by the factor; **do not add SEF and MEF to SEF+MEF**, which would double count.
+- The documentation calls adjusting the factor's dollar year to the spend's dollar year
+  **"OPTIONAL but RECOMMENDED"**, by a commodity-specific price index. It also says detailed
+  price indices were not available after 2022 at the time of publication.
+
+**Decisions recorded**
+
+- SEF+MEF ("with margins") is the factor used, because it is stated in purchaser prices, the
+  price basis of an invoice. SEF and MEF are kept alongside it.
+- **No dollar-year adjustment is made.** The adjustment is optional in the documentation, and
+  the commodity price indices it needs have not been sourced. Every result states that the
+  factor is in 2022 USD and was not adjusted to the spend year.
+- Every result using these rows is `jurisdiction = 'US'`, so it is disclosed as a
+  non-Singapore factor, and spend-based Scope 3 is labelled indicative with high uncertainty.
+
+**Still open:** the "About" document's Tables 3 to 5 (comparison with v1.2) were not read in
+full and are not used. No factor value from this dataset has been loaded yet; each will be
+checked against the CSV by `--verify` when the loader is built.
+
+---
+
+## 19. Frankfurter exchange rates (ECB reference rates) — service documentation read
+
+Used by `convert_currency` to turn a spend in SGD into US dollars, the currency of the EPA
+factors. Read from Frankfurter's own pages on 2026-12-15 (`frankfurter.dev`, its licence,
+methodology, currencies and ECB provider pages); the response shape was checked against a
+live call, because the documentation shows none.
+
+**What the documentation states**
+
+- Rates are central-bank reference rates, "published once or a few times a day by each
+  source"; the ECB's fix is around 16:00 CET. The API "returns middle rates".
+- No API key; "no quotas", rate-limited against abuse; no SLA ("fine for production use if
+  you cache responses").
+- Software is MIT. Of the data: "Frankfurter doesn't own the rates ... If a provider
+  publishes terms of use, they apply." Commercial use is allowed; attribution is not
+  required.
+- "Rates and the API come as is, with no warranty. Rates can be late, missing, or revised."
+  "For tax, accounting, or legal work, check the figure against the provider's own
+  publication."
+- The default is a blend of many providers that "can shift slightly as new data comes in";
+  for compliance it says to use a specific provider's rates. **Carbon R pins `providers=ecb`.**
+- Single date, no rate on that date: the latest earlier rate within 14 days is returned and
+  its date reported.
+- SGD is supported from 1981, USD from 1948.
+
+**Response shape (live call, 2026-12-15):** `GET /v2/rate/sgd/usd?date=2024-05-15&providers=ecb`
+returns `{"date":"2024-05-15","base":"SGD","quote":"USD","rate":0.74146}`. A request for
+Saturday 2024-05-18 returns `"date":"2024-05-17"`, so the rate's own date is in the response.
+
+**Decisions recorded**
+
+- Every conversion stores the rate, the rate's date, the requested date, the provider and the
+  URL. A weekend spend is converted at the previous working day's rate and says so; a rate more
+  than 7 days from the spend date is refused (the API would go back 14).
+- The rate is a reference mid rate, not what a bank or card charged. Results say so.
+- The ECB's own terms of use (linked from Frankfurter's ECB page) have **not** been read.
+  Until they are, this row is not `verified from primary` for the data's terms.
+- No fallback to another rate source.
+
+---
+
 ## Still to obtain
 
 | Source | Needed for | Check on arrival |
 |---|---|---|
-| US EPA supply-chain factors | Tier 3: spend-based Scope 3 | File version, licence; `jurisdiction='US'` |
 | IFRS S2 | Reporting-requirement context | Access terms: local use only, never committed |
 
 

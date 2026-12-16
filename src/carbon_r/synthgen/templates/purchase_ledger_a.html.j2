@@ -1,0 +1,58 @@
+{# Layout A for purchase ledgers: one row per purchase, the currency in its own column, and a
+   total per currency at the foot. The totals are not purchases; they are the decoy.
+
+   No arithmetic and no literal dates in here: every value is a pre-formatted string from
+   render.ledger_context(), built from a PurchaseLedger that already passed its validator. #}
+<!-- {{ doc_id }} / layout {{ layout_id }} / {{ generator_version }} / seed {{ generator_seed }} -->
+<style>
+  @page { size: A4; margin: 16mm 14mm; }
+  body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 9.5pt;
+         color: #1a1a1a; line-height: 1.4; }
+  .notice { border: 1.2pt dashed #8a6d00; background: #fffbe8; color: #6b5500;
+            padding: 5pt 7pt; font-size: 7.5pt; letter-spacing: .02em; margin-bottom: 11pt; }
+  h1 { font-size: 14pt; margin: 0; color: #1f4e3d; }
+  .meta { font-size: 8.4pt; color: #5b6560; margin: 3pt 0 11pt; }
+  table { width: 100%; border-collapse: collapse; }
+  th { font-size: 7.4pt; text-transform: uppercase; letter-spacing: .08em; color: #5b6560;
+       text-align: left; border-bottom: 1pt solid #1f4e3d; padding: 0 0 3pt; }
+  th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td { padding: 4.5pt 4pt 4.5pt 0; border-bottom: .4pt solid #e3e8e5; }
+  tr.total td { border-bottom: none; font-weight: 700; padding-top: 5pt; }
+  tr.total td.label { text-align: right; color: #1f4e3d; }
+  footer { margin-top: 15pt; font-size: 7.2pt; color: #7b857f; }
+</style>
+
+<div class="notice">{{ notice }}</div>
+<h1>{{ business_name }}</h1>
+<div class="meta">
+  {{ ledger_title }} &middot; period {{ period_start }} &ndash; {{ period_end }}
+  &middot; printed {{ document_date }} &middot; {{ row_count }} entries
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Date</th><th>Invoice ref</th><th>Description</th>
+      <th>Currency</th><th class="num">Amount</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for row in rows %}
+    <tr>
+      <td>{{ row.date }}</td>
+      <td>{{ row.reference }}</td>
+      <td>{{ row.description }}</td>
+      <td>{{ row.currency }}</td>
+      <td class="num">{{ row.amount }}</td>
+    </tr>
+    {% endfor %}
+    {% for total in totals %}
+    <tr class="total">
+      <td colspan="3"></td>
+      <td class="label">Total {{ total.currency }}</td>
+      <td class="num">{{ total.amount }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<footer>{{ doc_id }}</footer>

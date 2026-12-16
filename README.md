@@ -74,7 +74,7 @@ layout — and is kept for the record rather than as a current description.
 
 ## What works today, and what it measures
 
-Six tools, each returning `{status, data, message}`:
+Eight tools, each returning `{status, data, message}`:
 
 | Tool | What it does |
 |---|---|
@@ -84,19 +84,22 @@ Six tools, each returning `{status, data, message}`:
 | `search_methodology` | Similarity search over GHG Protocol methodology prose, never a factor. Returns verbatim quotes with document and page, or `no_results` — either because nothing is close (retrieval level) or because the closest passages do not answer the question (generation level, decided by a judging model whose quotes must be found verbatim in the passages). Nothing it returns can enter a calculation. |
 | `search_peer_disclosures` | Hybrid search (vector and keyword rankings fused, filtered by company, sector and report year) over 12 Singapore-listed companies' sustainability reports: how they draw boundaries, set targets, treat financed emissions. Returns verified verbatim quotes with company, report and page, or `no_results` (not ingested; a filter that matches nothing, with what does exist; or passages that do not answer). **Never a figure**: the reports' PDF text layers fuse footnote markers onto table numbers, so table-like quotes are withheld and cited by page, and the figure audit flags any peer number stated outside a verified quote. Peer disclosures are self-reported under differing boundaries and periods, and every result says so. |
 | `lookup_peer_disclosure` | Exact SQL (company, scope, optional method, Scope 3 category and report year) over the **hand-verified** peer figures only, never embeddings. Returns every matching row as printed (figure, unit, row label, column header, scope, method, period, PDF and printed page) with who verified it and when. Nothing is summed or converted. `no_results` says Carbon R holds no verified figure, never that the company did not disclose one, and lists what it does hold. |
+| `match_spend_item` | One purchase (description, amount, currency, date) to an EPA supply-chain category and a US-dollar activity. A judging model picks from retrieved candidate category *names*; Python checks the pick, converts the amount at the spend-date Frankfurter rate, and the factor value comes from exact SQL by category. Anything unclear comes back as "please categorise this item" and is left out of the total, not guessed. Every item is logged for review. |
+| `allocate_scope3` | A customer's share of a stored Scope 3 calculation, from the contract and total revenue the user states. The share is an assumption and the result says so. |
 
-Rolling a year of documents up into a company total, and allocating a share of it to one
-customer, are **plain Python in `tools/company_year.py`** (`roll_up`, `allocate`). They are
-not agent tools yet — exposing them is a Tier 3 item — but the company-year scenarios are
-scored through them, so the arithmetic they do is measured.
+Rolling a year of documents up into a company total is **plain Python in
+`tools/company_year.py`** (`roll_up`, `allocate`). Only the Scope 3 allocation is an agent tool
+so far (`allocate_scope3`); the company-year scenarios are scored through the Python
+functions, so the arithmetic they do is measured.
 
-### Three document kinds, two scopes
+### Four document kinds, three scopes
 
 | Document | Activity | Factor | Scope |
 |---|---|---|---|
 | Electricity bill | kWh | EMA grid emission factor | 2, location-based |
 | LPG invoice | kg of gas, computed from the cylinder lines | DESNZ, per tonne | 1, combustion |
 | Fuel-card statement | litres **per product** | DESNZ, per litre, diesel and petrol separately | 1, combustion |
+| Purchase ledger | **rows**, each a description, amount, currency and date; categorised one by one | US EPA supply-chain factor for the matched category, per US dollar | 3, spend-based (indicative) |
 
 Every measured result lives in one place — [What the evals
 measure](#what-the-evals-measure) — so there is no second set of counts to quote by
@@ -113,7 +116,7 @@ the honest output is *no* figure:
   agent says which years the table does hold. An eval that counted that as a miss would be
   rewarding a guess, so it is scored as a pass.
 - **A kind that cannot be established is a refusal too.** A file that is not one of the
-  three kinds, or holds two at once, is reported and asked about rather than read under a
+  four kinds, or holds two at once, is reported and asked about rather than read under a
   guessed schema.
 
 What these figures do **not** cover is set out under [Limitations](#limitations).
@@ -473,6 +476,46 @@ not changed in response, which would have tuned it on the eval. The key's labels
 image drafts by a different model, which favours the image arm under label matching; the
 by-figure line removes that.
 
+### Spend-based Scope 3 (Tier 3 Block 2)
+
+Each purchase is matched to a US EPA supply-chain category (1,016 NAICS-6 rows, 2022 US
+dollars, EPA v1.3.0), converted to US dollars at the spend-date rate, and multiplied in Python.
+The answer key is hand-labelled by the author (54 invented purchases for a restaurant kitchen:
+27 dev, 27 test; 8 not categorisable from the description, which the tool should put back).
+**Measured on the dev split only; the test split has not been run.** The author reviewed seven
+flagged labels after seeing the dev results, and that changed one dev item (see
+[TIER3_BLOCK2.md](docs/blocks/TIER3_BLOCK2.md)). Everything below is dev, 27 items, one
+labeller, on an uncommitted working tree.
+
+| Matching, 23 categorisable dev items | Exact | Wrong | Put back |
+|---|---|---|---|
+| Provisional: top 5 candidates, confidence 0.75 | 12 of 23 | 2 | 9 |
+| **Frozen: top 10 candidates, confidence 0.90** | **15 of 23** | **0** | 8 |
+
+The 27 dev items are 23 categorisable plus 4 the author labelled as vague. "Put back" is
+counted within each group: the 8 in the table are misses among the 23, while all 4 vague items
+were put back, which is the correct answer for them (12 put back in all). At the provisional
+setting one vague item was wrongly matched. The author's label was in the top 5 candidates for 14 of 23
+items and in the top 10 for 19: retrieval, not judging,
+limited accuracy. The thresholds were chosen from the dev results by one principle, applied after the sweep was
+read (a wrong match is worse than a put-back: no wrong match first, then most exact), with the
+test split untouched; 0.90 sits 0.04 above the lowest-confidence correct match, so it is
+cautious rather than precise. One confident wrong match (fish fillets, 0.96 with 5 candidates)
+shows the judge's confidence is not calibrated.
+
+Reading a purchase ledger (3 dev ledgers, 27 rows, two layouts, clean documents only): all 3
+classified, **27 of 27 rows exact in every field**, none of the page's totals or month headings
+counted as a purchase, the page totals read correctly 3 of 3. End to end, the tool chain's total
+was **14,121.93 kg CO2e** from 15 matched rows, against **19,900.94** for every categorisable
+item at its hand label; the whole **5,779.01 kg** gap is the 8 categorisable items put back, and the tool's
+total equals a recomputation from its own returned inputs. The ledger eval reuses the same 54
+items, so it adds reading and the total, not independent matching evidence. Run files:
+`spend_dev_20261216T100025Z.json`, `ledger_dev_20261216T100150Z.json`. Details, the sweep and
+the limits are in [TIER3_BLOCK2.md](docs/blocks/TIER3_BLOCK2.md).
+
+Every spend-based figure is labelled indicative with high uncertainty, a US (not Singapore)
+factor, in 2022 dollars with no adjustment to the spend year, and not assured.
+
 ### What CI runs, and what it does not
 
 CI runs lint and the offline tests — the chunker on hand-written text fixtures, the refusal
@@ -706,6 +749,7 @@ listed in [SOURCES.md](docs/SOURCES.md) with its publisher, URL and retrieval da
 |---|---|---|---|---|
 | Singapore grid electricity, 2005–2024 | EMA, *Singapore Energy Statistics 2025*, Table 2.4 | — | 2 | CO₂ only |
 | LPG, diesel, petrol, 2025–2026 | DESNZ, *GHG Conversion Factors*, sheet `Fuels` | Open Government Licence v3.0 | 1 | CO₂e |
+| 1,016 US supply-chain categories, 2022 US dollars | US EPA, *Supply Chain GHG Emission Factors v1.3.0 by NAICS-6* | EPA Data License (public domain) | 3, spend-based | CO₂e |
 
 Methodology passages come from the GHG Protocol Corporate Standard (2004), Scope 2 Guidance
 (2015) and Scope 3 Standard (2011), WRI / WBCSD. They are used locally under
@@ -786,6 +830,10 @@ Stated plainly, because they bound what any number here means:
   from the documents. Its refusals depend on a judging model that is not deterministic, and
   its quote check proves a quote exists in a source, not that it answers the question. A
   public deployment would show citations rather than GHG Protocol passages.
+- **Spend-based Scope 3 is indicative.** It multiplies money by an American industry average
+  in 2022 dollars, with no adjustment to the spend year, for a Singapore business. The category
+  match is measured on 27 dev items by one labeller (15 of 23 exact, 0 wrong, 8 put back); the
+  test split is unrun, and the ledger eval uses clean documents in two layouts only.
 - Where no factor is published for a document's activity year, the latest factor at or
   before it is used, up to two years back, and the substitution is stated on the result.
   Beyond two years, or where nothing is published at or before that year at all, the tool

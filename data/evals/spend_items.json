@@ -1,0 +1,691 @@
+{
+ "schema_version": "1",
+ "labelled_by": "Lin Xiang Hong",
+ "labelled_on": "2026-12-16",
+ "label_source": "Hand-labelled by the author from the titles in the EPA Supply Chain GHG Emission Factors v1.3.0 file (and the US Census NAICS index where a note says so). Not labelled from model output (CLAUDE.md rule 4).",
+ "items": [
+  {
+   "id": "spend_001",
+   "split": "dev",
+   "description": "wheat flour for noodles",
+   "amount": "3961.91",
+   "currency": "SGD",
+   "spent_on": "2025-05-31",
+   "naics_code": "311211",
+   "alt_codes": [],
+   "note": "",
+   "review": false
+  },
+  {
+   "id": "spend_002",
+   "split": "dev",
+   "description": "fresh eggs",
+   "amount": "218.51",
+   "currency": "SGD",
+   "spent_on": "2025-03-13",
+   "naics_code": "112310",
+   "alt_codes": [],
+   "note": "",
+   "review": false
+  },
+  {
+   "id": "spend_003",
+   "split": "test",
+   "description": "frozen chicken wings",
+   "amount": "1746.56",
+   "currency": "SGD",
+   "spent_on": "2025-06-30",
+   "naics_code": "311615",
+   "alt_codes": [],
+   "note": "",
+   "review": false
+  },
+  {
+   "id": "spend_004",
+   "split": "test",
+   "description": "pork belly",
+   "amount": "4539.49",
+   "currency": "SGD",
+   "spent_on": "2025-03-18",
+   "naics_code": "311611",
+   "alt_codes": [
+    "311612"
+   ],
+   "note": "Alt covers pork cut from bought-in carcasses",
+   "review": false
+  },
+  {
+   "id": "spend_005",
+   "split": "test",
+   "description": "frozen prawns",
+   "amount": "1895.46",
+   "currency": "SGD",
+   "spent_on": "2025-08-16",
+   "naics_code": "311710",
+   "alt_codes": [],
+   "note": "Frozen means processed, so not shrimp farming or fishing",
+   "review": false
+  },
+  {
+   "id": "spend_006",
+   "split": "dev",
+   "description": "fresh fish fillets",
+   "amount": "4977.53",
+   "currency": "SGD",
+   "spent_on": "2025-08-16",
+   "naics_code": "311710",
+   "alt_codes": [],
+   "note": "Filleting is processing, so not fish farming or fishing",
+   "review": false
+  },
+  {
+   "id": "spend_007",
+   "split": "dev",
+   "description": "cooking oil",
+   "amount": "4103.93",
+   "currency": "SGD",
+   "spent_on": "2025-08-17",
+   "naics_code": "311225",
+   "alt_codes": [
+    "311224"
+   ],
+   "note": "Alt covers oil refined at the oilseed crushing plant",
+   "review": false
+  },
+  {
+   "id": "spend_008",
+   "split": "dev",
+   "description": "jasmine rice",
+   "amount": "2308.97",
+   "currency": "SGD",
+   "spent_on": "2025-10-01",
+   "naics_code": "311212",
+   "alt_codes": [],
+   "note": "Milled rice, so not rice farming",
+   "review": false
+  },
+  {
+   "id": "spend_009",
+   "split": "dev",
+   "description": "soy sauce",
+   "amount": "113.51",
+   "currency": "SGD",
+   "spent_on": "2025-10-01",
+   "naics_code": "311941",
+   "alt_codes": [],
+   "note": "Soy sauce is a prepared sauce",
+   "review": false
+  },
+  {
+   "id": "spend_010",
+   "split": "dev",
+   "description": "bok choy and other leafy vegetables",
+   "amount": "4179.78",
+   "currency": "SGD",
+   "spent_on": "2025-02-02",
+   "naics_code": "111219",
+   "alt_codes": [
+    "111419"
+   ],
+   "note": "Alt covers greenhouse or indoor-grown greens",
+   "review": false
+  },
+  {
+   "id": "spend_011",
+   "split": "test",
+   "description": "bean sprouts",
+   "amount": "1963.35",
+   "currency": "USD",
+   "spent_on": "2025-03-24",
+   "naics_code": "111419",
+   "alt_codes": [
+    "111219"
+   ],
+   "note": "Census index lists bean sprouts grown under cover here",
+   "review": false
+  },
+  {
+   "id": "spend_012",
+   "split": "dev",
+   "description": "tofu",
+   "amount": "2351.33",
+   "currency": "SGD",
+   "spent_on": "2025-12-27",
+   "naics_code": "311991",
+   "alt_codes": [],
+   "note": "Census index lists tofu here",
+   "review": false
+  },
+  {
+   "id": "spend_013",
+   "split": "dev",
+   "description": "fresh milk",
+   "amount": "4699.18",
+   "currency": "SGD",
+   "spent_on": "2025-05-30",
+   "naics_code": "311511",
+   "alt_codes": [],
+   "note": "",
+   "review": false
+  },
+  {
+   "id": "spend_014",
+   "split": "test",
+   "description": "white sugar",
+   "amount": "3834.36",
+   "currency": "SGD",
+   "spent_on": "2025-03-14",
+   "naics_code": "311314",
+   "alt_codes": [
+    "311313"
+   ],
+   "note": "Cane assumed; alt is beet sugar",
+   "review": false
+  },
+  {
+   "id": "spend_015",
+   "split": "dev",
+   "description": "roasted coffee beans",
+   "amount": "5384.89",
+   "currency": "SGD",
+   "spent_on": "2025-04-13",
+   "naics_code": "311920",
+   "alt_codes": [],
+   "note": "",
+   "review": false
+  },
+  {
+   "id": "spend_016",
+   "split": "dev",
+   "description": "tea leaves",
+   "amount": "4209.51",
+   "currency": "SGD",
+   "spent_on": "2025-10-27",
+   "naics_code": "311920",
+   "alt_codes": [],
+   "note": "Read as tea for brewing, not raw crop",
+   "review": false
+  },
+  {
+   "id": "spend_017",
+   "split": "test",
+   "description": "bottled drinking water",
+   "amount": "141.70",
+   "currency": "SGD",
+   "spent_on": "2025-05-18",
+   "naics_code": "312112",
+   "alt_codes": [],
+   "note": "",
+   "review": false
+  },
+  {
+   "id": "spend_018",
+   "split": "dev",
+   "description": "canned soft drinks",
+   "amount": "1205.31",
+   "currency": "SGD",
+   "spent_on": "2025-09-22",
+   "naics_code": "312111",
+   "alt_codes": [],
+   "note": "",
+   "review": false
+  },
+  {
+   "id": "spend_019",
+   "split": "test",
+   "description": "beer kegs",
+   "amount": "1888.34",
+   "currency": "SGD",
+   "spent_on": "2025-04-04",
+   "naics_code": "312120",
+   "alt_codes": [],
+   "note": "",
+   "review": false
+  },
+  {
+   "id": "spend_020",
+   "split": "test",
+   "description": "fresh noodles from a supplier",
+   "amount": "3194.97",
+   "currency": "SGD",
+   "spent_on": "2025-01-04",
+   "naics_code": "311991",
+   "alt_codes": [],
+   "note": "Reviewed by Aaron 2026-12-16: fresh noodles only; dry pasta (311824) not accepted",
+   "review": false
+  },
+  {
+   "id": "spend_021",
+   "split": "test",
+   "description": "hamburger buns",
+   "amount": "5141.85",
+   "currency": "SGD",
+   "spent_on": "2025-04-25",
+   "naics_code": "311812",
+   "alt_codes": [
+    "311811"
+   ],
+   "note": "Alt covers buns from a retail bakery",
+   "review": false
+  },
+  {
+   "id": "spend_022",
+   "split": "dev",
+   "description": "paper takeaway boxes",
+   "amount": "738.94",
+   "currency": "USD",
+   "spent_on": "2025-08-29",
+   "naics_code": "322212",
+   "alt_codes": [
+    "322219"
+   ],
+   "note": "Alt covers non-folding paperboard food containers",
+   "review": false
+  },
+  {
+   "id": "spend_023",
+   "split": "dev",
+   "description": "plastic food containers",
+   "amount": "1476.16",
+   "currency": "SGD",
+   "spent_on": "2025-05-11",
+   "naics_code": "326199",
+   "alt_codes": [
+    "326140"
+   ],
+   "note": "Alt covers polystyrene foam boxes",
+   "review": false
+  },
+  {
+   "id": "spend_024",
+   "split": "dev",
+   "description": "paper napkins",
+   "amount": "4946.89",
+   "currency": "SGD",
+   "spent_on": "2025-04-14",
+   "naics_code": "322291",
+   "alt_codes": [],
+   "note": "",
+   "review": false
+  },
+  {
+   "id": "spend_025",
+   "split": "dev",
+   "description": "disposable wooden chopsticks",
+   "amount": "5220.74",
+   "currency": "SGD",
+   "spent_on": "2025-09-16",
+   "naics_code": "321999",
+   "alt_codes": [],
+   "note": "No specific category for chopsticks; residual wood products",
+   "review": false
+  },
+  {
+   "id": "spend_026",
+   "split": "dev",
+   "description": "aluminium foil rolls",
+   "amount": "1272.89",
+   "currency": "SGD",
+   "spent_on": "2025-08-26",
+   "naics_code": "331315",
+   "alt_codes": [
+    "332999"
+   ],
+   "note": "Alt covers firms that cut bought-in foil into rolls",
+   "review": false
+  },
+  {
+   "id": "spend_027",
+   "split": "test",
+   "description": "cling film",
+   "amount": "2417.01",
+   "currency": "SGD",
+   "spent_on": "2025-01-15",
+   "naics_code": "326112",
+   "alt_codes": [
+    "326113"
+   ],
+   "note": "Alt covers non-packaging plastic film",
+   "review": false
+  },
+  {
+   "id": "spend_028",
+   "split": "test",
+   "description": "paper cups",
+   "amount": "1287.46",
+   "currency": "SGD",
+   "spent_on": "2025-10-28",
+   "naics_code": "322219",
+   "alt_codes": [],
+   "note": "",
+   "review": false
+  },
+  {
+   "id": "spend_029",
+   "split": "test",
+   "description": "plastic carrier bags",
+   "amount": "1929.17",
+   "currency": "SGD",
+   "spent_on": "2025-03-01",
+   "naics_code": "326111",
+   "alt_codes": [],
+   "note": "",
+   "review": false
+  },
+  {
+   "id": "spend_030",
+   "split": "test",
+   "description": "kitchen cleaning chemicals",
+   "amount": "2790.47",
+   "currency": "SGD",
+   "spent_on": "2025-10-20",
+   "naics_code": "325612",
+   "alt_codes": [
+    "325611"
+   ],
+   "note": "Reviewed by Aaron 2026-12-16: mainly sanitisers and degreasers; detergents also accepted",
+   "review": false
+  },
+  {
+   "id": "spend_031",
+   "split": "test",
+   "description": "dishwashing liquid",
+   "amount": "4800.42",
+   "currency": "SGD",
+   "spent_on": "2025-03-10",
+   "naics_code": "325611",
+   "alt_codes": [],
+   "note": "",
+   "review": false
+  },
+  {
+   "id": "spend_032",
+   "split": "test",
+   "description": "accounting services",
+   "amount": "2214.90",
+   "currency": "SGD",
+   "spent_on": "2025-10-25",
+   "naics_code": "541211",
+   "alt_codes": [
+    "541219"
+   ],
+   "note": "Reviewed by Aaron 2026-12-16: certified accounting firm as main; general accounting also accepted",
+   "review": false
+  },
+  {
+   "id": "spend_033",
+   "split": "test",
+   "description": "uniform laundry service",
+   "amount": "4183.13",
+   "currency": "USD",
+   "spent_on": "2025-07-30",
+   "naics_code": "812320",
+   "alt_codes": [],
+   "note": "Reviewed by Aaron 2026-12-16: business washes its own uniforms; rental categories not accepted",
+   "review": false
+  },
+  {
+   "id": "spend_034",
+   "split": "test",
+   "description": "pest control",
+   "amount": "805.87",
+   "currency": "SGD",
+   "spent_on": "2025-02-17",
+   "naics_code": "561710",
+   "alt_codes": [],
+   "note": "",
+   "review": false
+  },
+  {
+   "id": "spend_035",
+   "split": "test",
+   "description": "rubbish collection",
+   "amount": "2512.70",
+   "currency": "SGD",
+   "spent_on": "2025-08-01",
+   "naics_code": "562111",
+   "alt_codes": [],
+   "note": "",
+   "review": false
+  },
+  {
+   "id": "spend_036",
+   "split": "test",
+   "description": "printing of menus",
+   "amount": "1862.98",
+   "currency": "SGD",
+   "spent_on": "2025-11-11",
+   "naics_code": "323111",
+   "alt_codes": [],
+   "note": "",
+   "review": false
+  },
+  {
+   "id": "spend_037",
+   "split": "dev",
+   "description": "website design",
+   "amount": "5710.69",
+   "currency": "SGD",
+   "spent_on": "2025-12-13",
+   "naics_code": "541511",
+   "alt_codes": [
+    "541430"
+   ],
+   "note": "Census treats custom web page design as programming; alt covers visual design only",
+   "review": false
+  },
+  {
+   "id": "spend_038",
+   "split": "dev",
+   "description": "social media advertising",
+   "amount": "2115.73",
+   "currency": "SGD",
+   "spent_on": "2025-09-01",
+   "naics_code": null,
+   "alt_codes": [],
+   "note": "Reviewed by Aaron 2026-12-16: too vague; ask whether an agency or the platform was paid",
+   "review": false
+  },
+  {
+   "id": "spend_039",
+   "split": "test",
+   "description": "legal fees",
+   "amount": "5126.55",
+   "currency": "SGD",
+   "spent_on": "2025-04-21",
+   "naics_code": "541110",
+   "alt_codes": [],
+   "note": "",
+   "review": false
+  },
+  {
+   "id": "spend_040",
+   "split": "test",
+   "description": "business insurance premium",
+   "amount": "5574.68",
+   "currency": "SGD",
+   "spent_on": "2025-04-12",
+   "naics_code": "524126",
+   "alt_codes": [],
+   "note": "Premium goes to the insurer, so not the broker code",
+   "review": false
+  },
+  {
+   "id": "spend_041",
+   "split": "test",
+   "description": "repair of the walk-in cold room",
+   "amount": "1803.55",
+   "currency": "SGD",
+   "spent_on": "2025-06-30",
+   "naics_code": "811310",
+   "alt_codes": [
+    "238220"
+   ],
+   "note": "Alt covers a refrigeration contractor",
+   "review": false
+  },
+  {
+   "id": "spend_042",
+   "split": "dev",
+   "description": "kitchen exhaust cleaning",
+   "amount": "2732.08",
+   "currency": "SGD",
+   "spent_on": "2025-02-04",
+   "naics_code": "561790",
+   "alt_codes": [
+    "561720"
+   ],
+   "note": "Census index lists kitchen exhaust hood cleaning under 561790; alt covers general kitchen cleaning",
+   "review": false
+  },
+  {
+   "id": "spend_043",
+   "split": "dev",
+   "description": "courier deliveries",
+   "amount": "3122.16",
+   "currency": "SGD",
+   "spent_on": "2025-11-15",
+   "naics_code": "492110",
+   "alt_codes": [
+    "492210"
+   ],
+   "note": "Alt covers same-city delivery",
+   "review": false
+  },
+  {
+   "id": "spend_044",
+   "split": "dev",
+   "description": "broadband internet subscription",
+   "amount": "1849.48",
+   "currency": "USD",
+   "spent_on": "2025-11-06",
+   "naics_code": "517311",
+   "alt_codes": [],
+   "note": "Fixed broadband assumed",
+   "review": false
+  },
+  {
+   "id": "spend_045",
+   "split": "dev",
+   "description": "POS terminal rental",
+   "amount": "1540.63",
+   "currency": "SGD",
+   "spent_on": "2025-12-19",
+   "naics_code": "532420",
+   "alt_codes": [],
+   "note": "Treated as office machinery rental, not payment processing fees",
+   "review": false
+  },
+  {
+   "id": "spend_046",
+   "split": "dev",
+   "description": "staff uniforms",
+   "amount": "1842.21",
+   "currency": "SGD",
+   "spent_on": "2025-08-18",
+   "naics_code": "315220",
+   "alt_codes": [
+    "315240",
+    "315280"
+   ],
+   "note": "Reviewed by Aaron 2026-12-16: description does not say men's or women's; all three accepted",
+   "review": false
+  },
+  {
+   "id": "spend_047",
+   "split": "test",
+   "description": "commercial refrigerator",
+   "amount": "2755.60",
+   "currency": "SGD",
+   "spent_on": "2025-04-20",
+   "naics_code": "333415",
+   "alt_codes": [],
+   "note": "Commercial refrigeration, so not household appliances",
+   "review": false
+  },
+  {
+   "id": "spend_048",
+   "split": "test",
+   "description": "gas range",
+   "amount": "4869.57",
+   "currency": "SGD",
+   "spent_on": "2025-12-01",
+   "naics_code": null,
+   "alt_codes": [],
+   "note": "Reviewed by Aaron 2026-12-16: too vague; ask whether it is a commercial or household range",
+   "review": false
+  },
+  {
+   "id": "spend_049",
+   "split": "test",
+   "description": "miscellaneous supplies",
+   "amount": "4349.42",
+   "currency": "SGD",
+   "spent_on": "2025-12-01",
+   "naics_code": null,
+   "alt_codes": [],
+   "note": "Too vague: no product named",
+   "review": false
+  },
+  {
+   "id": "spend_050",
+   "split": "dev",
+   "description": "sundry expenses",
+   "amount": "3783.47",
+   "currency": "SGD",
+   "spent_on": "2025-01-21",
+   "naics_code": null,
+   "alt_codes": [],
+   "note": "Too vague: no product named",
+   "review": false
+  },
+  {
+   "id": "spend_051",
+   "split": "dev",
+   "description": "management fee",
+   "amount": "5681.97",
+   "currency": "SGD",
+   "spent_on": "2025-08-29",
+   "naics_code": null,
+   "alt_codes": [],
+   "note": "Could be property management, consulting, head office or franchise fees",
+   "review": false
+  },
+  {
+   "id": "spend_052",
+   "split": "test",
+   "description": "various items",
+   "amount": "149.58",
+   "currency": "SGD",
+   "spent_on": "2025-06-02",
+   "naics_code": null,
+   "alt_codes": [],
+   "note": "Too vague: no product named",
+   "review": false
+  },
+  {
+   "id": "spend_053",
+   "split": "dev",
+   "description": "stuff for the kitchen",
+   "amount": "5668.43",
+   "currency": "SGD",
+   "spent_on": "2025-06-30",
+   "naics_code": null,
+   "alt_codes": [],
+   "note": "Could be food, equipment, packaging or cleaning items",
+   "review": false
+  },
+  {
+   "id": "spend_054",
+   "split": "test",
+   "description": "petty cash reimbursement",
+   "amount": "5130.54",
+   "currency": "SGD",
+   "spent_on": "2025-05-21",
+   "naics_code": null,
+   "alt_codes": [],
+   "note": "A payment method, not a purchase; need the receipts",
+   "review": false
+  }
+ ]
+}

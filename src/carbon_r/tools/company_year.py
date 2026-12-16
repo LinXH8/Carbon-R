@@ -347,11 +347,70 @@ def allocate(
     )
 
 
+def allocate_scope3(
+    calculation: dict,
+    *,
+    contract_revenue_sgd: Decimal,
+    total_revenue_sgd: Decimal,
+    share_source: str,
+) -> ToolResult:
+    """One buyer's share of a spend-based Scope 3 total, by revenue share.
+
+    `calculation` is the `data` of a `calculate_emissions` result. Same arithmetic as
+    `allocate` (multiplied before divided, rounded once), over the exact total, and it
+    inherits every disclosure the calculation raised. Refuses a calculation that is not
+    Scope 3 alone, so a Scope 1 + 2 figure cannot be allocated as if it were Scope 3.
+    """
+    if calculation.get("scopes") != [3]:
+        return error(
+            f"Only a Scope 3 calculation can be allocated here; this one covers scopes "
+            f"{calculation.get('scopes')}."
+        )
+    contract = Decimal(contract_revenue_sgd)
+    revenue = Decimal(total_revenue_sgd)
+    if revenue <= 0:
+        return error(f"Total revenue must be positive to allocate by share; got {revenue}.")
+    if not 0 <= contract <= revenue:
+        return error(
+            f"Contract revenue {contract} must be between 0 and total revenue {revenue}; "
+            "a share outside 0-100% is not an allocation."
+        )
+    total_exact = Decimal(calculation["kg_co2e_exact"])
+    allocated = total_exact * contract / revenue
+    inherited = [
+        name for name, on in calculation["disclosures"].items() if on and name != "not_assured"
+    ]
+    data = {
+        "allocates": "Scope 3 (spend-based, indicative)",
+        "total_kg_co2e": calculation["kg_co2e"],
+        "total_kg_co2e_exact": str(total_exact),
+        "contract_revenue_sgd": str(contract),
+        "total_revenue_sgd": str(revenue),
+        "share": str((contract / revenue).quantize(Decimal("0.000001"), rounding=ROUND_HALF_UP)),
+        "share_source": share_source,
+        "allocated_kg_co2e": _q(allocated, KG_PLACES),
+        "allocated_tonnes_co2e": _q(allocated / 1000, TONNE_PLACES),
+        "derivation": (
+            f"{calculation['kg_co2e']} kg CO2e x {contract:,} / {revenue:,} SGD "
+            f"= {_q(allocated, KG_PLACES)} kg CO2e"
+        ),
+        "assumption": ALLOCATION_ASSUMPTION,
+        "inherits": inherited,
+        "assurance": ASSURANCE,
+    }
+    return ok(
+        data,
+        f"{data['allocated_tonnes_co2e']} t CO2e allocated (Scope 3, spend-based, indicative; "
+        f"x {data['share']}).",
+    )
+
+
 __all__ = [
     "ALLOCATION_ASSUMPTION",
     "LPG_MAX_GAP_DAYS",
     "SCOPE_OF_KIND",
     "DocumentFigure",
     "allocate",
+    "allocate_scope3",
     "roll_up",
 ]

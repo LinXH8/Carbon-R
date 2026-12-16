@@ -64,6 +64,8 @@ def test_the_system_prompt_is_sent_every_turn(session, toolkit):
             "search_methodology",
             "search_peer_disclosures",
             "lookup_peer_disclosure",
+            "match_spend_item",
+            "allocate_scope3",
         }
 
 

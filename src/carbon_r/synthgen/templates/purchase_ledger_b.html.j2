@@ -1,0 +1,61 @@
+{# Layout B for purchase ledgers: day-first numeric dates, rows grouped under a month heading
+   (a heading is not a purchase), and the currency printed inside the amount cell rather than
+   in a column of its own. Totals per currency at the foot, again not purchases.
+
+   No arithmetic and no literal dates in here: see render.ledger_context(). #}
+<!-- {{ doc_id }} / layout {{ layout_id }} / {{ generator_version }} / seed {{ generator_seed }} -->
+<style>
+  @page { size: A4; margin: 18mm 15mm; }
+  body { font-family: Georgia, "Times New Roman", serif; font-size: 9.6pt; color: #202020;
+         line-height: 1.4; }
+  .notice { border: 1.2pt dashed #8a6d00; background: #fffbe8; color: #6b5500;
+            padding: 5pt 7pt; font-size: 7.5pt; margin-bottom: 11pt;
+            font-family: Helvetica, Arial, sans-serif; }
+  header { border-bottom: 2pt solid #2c3e63; padding-bottom: 6pt; }
+  h1 { font-size: 15pt; margin: 0; color: #2c3e63; font-weight: 400; letter-spacing: .02em; }
+  .meta { font-size: 8.6pt; color: #555; margin-top: 3pt; }
+  table { width: 100%; border-collapse: collapse; margin-top: 12pt; }
+  th { font-size: 8pt; font-style: italic; font-weight: 400; color: #555; text-align: left;
+       border-bottom: .8pt solid #bbb; padding-bottom: 3pt; }
+  th.num, td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  td { padding: 4pt 6pt 4pt 0; }
+  tr.month td { padding-top: 10pt; font-weight: 700; color: #2c3e63; font-size: 9pt;
+                border-bottom: .6pt solid #2c3e63; }
+  tr.total td { border-top: 1.2pt solid #2c3e63; font-weight: 700; padding-top: 5pt; }
+  footer { margin-top: 14pt; font-size: 7.2pt; color: #888; }
+</style>
+
+<div class="notice">{{ notice }}</div>
+<header>
+  <h1>{{ business_name }}</h1>
+  <div class="meta">
+    {{ ledger_title }}<br>
+    From {{ period_start }} to {{ period_end }} &middot; printed {{ document_date }}
+  </div>
+</header>
+
+<table>
+  <thead>
+    <tr><th>Posted</th><th>Invoice no.</th><th>Particulars</th><th class="num">Amount</th></tr>
+  </thead>
+  <tbody>
+    {% for group in groups %}
+    <tr class="month"><td colspan="4">{{ group.heading }}</td></tr>
+    {% for row in group.rows %}
+    <tr>
+      <td>{{ row.date }}</td>
+      <td>{{ row.reference }}</td>
+      <td>{{ row.description }}</td>
+      <td class="num">{{ row.amount_with_symbol }}</td>
+    </tr>
+    {% endfor %}
+    {% endfor %}
+    {% for total in totals %}
+    <tr class="total">
+      <td colspan="3">Total in {{ total.currency }}</td>
+      <td class="num">{{ total.symbol }} {{ total.amount }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<footer>{{ doc_id }}</footer>

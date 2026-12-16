@@ -7,7 +7,7 @@ export UV_PROJECT_ENVIRONMENT := .venv-carbon-r
 # the code, so `make docs` works in a fresh shell. Harmless on Linux/Docker.
 export DYLD_FALLBACK_LIBRARY_PATH := /opt/homebrew/lib
 
-.PHONY: help install run test lint fmt seed seed-desnz verify-desnz docs docs-plan models db-up db-down check eval eval-block1 agent-smoke flow-10 flow-scope1 flow-block2 eval-scenarios scenarios eval-scenarios-e2e eval-holdout ingest-methodology eval-retrieval ingest-peer seed-peer hooks leak-check
+.PHONY: help install run test lint fmt seed seed-desnz verify-desnz seed-epa verify-epa embed-epa spend-key eval-spend eval-ledgers ledgers docs docs-plan models db-up db-down check eval eval-block1 agent-smoke flow-10 flow-scope1 flow-block2 eval-scenarios scenarios eval-scenarios-e2e eval-holdout ingest-methodology eval-retrieval ingest-peer seed-peer hooks leak-check
 
 help:
 	@grep -E '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) | sed 's/:.*## /\t/' | expand -t20
@@ -44,14 +44,35 @@ seed:     ## Load emission factors into DATABASE_URL (idempotent)
 seed-desnz:  ## Load UK DESNZ fuel factors into DATABASE_URL (idempotent)
 	uv run python scripts/load_desnz_factors.py
 
+seed-epa:  ## Load US EPA supply-chain factors (spend-based Scope 3) into DATABASE_URL (idempotent)
+	uv run python scripts/load_epa_factors.py
+
 seed-peer:  ## Load the verified peer figures (data/peer_disclosures_verified.json) (idempotent)
 	uv run python scripts/peer_disclosures_file.py load
 
 verify-desnz:  ## Re-read the DESNZ workbooks and diff them against the loader's literals
 	uv run python scripts/load_desnz_factors.py --verify
 
+embed-epa:  ## Embed the EPA category names for match_factor_category (idempotent; needs OPENAI keys)
+	uv run python scripts/embed_factor_categories.py
+
+spend-key:  ## Export the hand-labelled spend worksheet to the committed answer key
+	uv run python scripts/export_spend_key.py
+
+verify-epa:  ## Re-read the EPA CSV and diff it against the loader's literals
+	uv run python scripts/load_epa_factors.py --verify
+
 docs:     ## Generate the synthgen v1 set + answer keys into data/generated/synthgen_v1/
 	uv run python scripts/generate_docs.py
+
+eval-spend:  ## Spend-matching eval on the dev split; needs embedded categories + keys
+	uv run python scripts/eval_spend.py --split dev
+
+eval-ledgers:  ## Purchase-ledger eval on the dev split (reading, categorising, total); needs keys + poppler
+	uv run python scripts/eval_ledgers.py --split dev
+
+ledgers:  ## Generate the synthetic purchase ledgers (PDF + answer key) from the spend key
+	uv run python scripts/generate_ledgers.py
 
 docs-plan:  ## Print the v1 quirk x tier table and pre-render checks; writes nothing
 	uv run python scripts/generate_docs.py --plan

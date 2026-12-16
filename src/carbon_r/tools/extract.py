@@ -71,6 +71,13 @@ from carbon_r.models.extraction_fuel import (
     check_consistency_fuel,
     normalise_fuel,
 )
+from carbon_r.models.extraction_ledger import (
+    ExtractedPurchaseLedger,
+    activities_for_ledger,
+    check_consistency_ledger,
+    describe_found,
+    normalise_ledger,
+)
 from carbon_r.models.extraction_lpg import (
     ExtractedLPGInvoice,
     activities_for_lpg,
@@ -86,7 +93,9 @@ CLASSIFY_INSTRUCTION = """Say what kind of document this page is. Do not transcr
   or per kg.
 - fuel_card_statement: a statement of vehicle fuel purchases, listing transactions in
   litres of diesel or petrol.
-- unknown: none of those three, or not a business document at all.
+- purchase_ledger: a list of purchases, one row each with a description and an amount,
+  usually with a total per currency at the foot.
+- unknown: none of those four, or not a business document at all.
 - mixed: this file contains more than one of those kinds of document.
 
 Answer `unknown` rather than picking the closest match. A wrong kind is worse than no
@@ -145,6 +154,22 @@ Three things on this document need care:
     + _SHARED_RULES
 )
 
+LEDGER_INSTRUCTION = (
+    """You are transcribing a purchase ledger: a list of purchases by a business.
+
+Things on this document need care:
+
+- `rows` is for PURCHASE rows only - one per purchase, in the order printed. A month heading
+  ("April 2025") is not a purchase. A total at the foot is not a purchase either: it has its
+  own list, `printed_totals`. Listing a total as a row would double-count the spend.
+- Keep each row's description exactly as printed. Do not shorten, reword or categorise it.
+- The currency belongs to the ROW. It may be in a currency column, or printed beside the
+  amount ("S$", "US$"). A ledger can mix currencies; never assume every row is the same.
+- `printed_totals` is the total the page prints for each currency. Never add the rows
+  yourself to produce one."""
+    + _SHARED_RULES
+)
+
 # doc_kind -> everything needed to read that kind. One table rather than a chain of ifs, so
 # adding a kind is a row here and a row in `DocumentKind`, and `tests/test_doc_kind.py`
 # asserts the two agree.
@@ -169,6 +194,15 @@ EXTRACTORS: dict[str, dict[str, Any]] = {
         "normalise": normalise_fuel,
         "activities": activities_for_fuel,
         "consistency": check_consistency_fuel,
+    },
+    "purchase_ledger": {
+        "schema": ExtractedPurchaseLedger,
+        "instruction": LEDGER_INSTRUCTION,
+        "normalise": normalise_ledger,
+        "activities": activities_for_ledger,
+        "consistency": check_consistency_ledger,
+        # A ledger holds rows, not activities: say what was found in its own words.
+        "found": describe_found,
     },
 }
 
@@ -524,7 +558,9 @@ def build_result(
     }
 
     parts = [f"Read {path.name} as a {kind.replace('_', ' ')}"]
-    if activities:
+    if "found" in spec:
+        parts.append(spec["found"](normalised))
+    elif activities:
         parts.append("found " + ", ".join(activity.label for activity in activities))
     else:
         parts.append("found no measurable activity on the page")

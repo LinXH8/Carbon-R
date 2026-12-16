@@ -162,6 +162,54 @@ class LookupPeerDisclosureArgs(BaseModel):
     )
 
 
+class MatchSpendItemArgs(BaseModel):
+    """Arguments for `match_spend_item`.
+
+    The amount is what the USER stated, passed through as text so it is not rounded or
+    re-typed as a float. It is an input read from the user's words, not a quantity the model
+    computes; the tool echoes it and converts it to US dollars in Python.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    description: str = Field(
+        description="What was bought, in the user's words, e.g. 'wheat flour for noodles'. "
+        "Do not guess a category; the tool chooses and checks one."
+    )
+    amount: str = Field(
+        description="The amount spent exactly as the user stated it, digits only, e.g. "
+        "'12000' or '845.50'. No currency symbol, no commas. Never a number you worked out."
+    )
+    currency: str = Field(description="Three-letter currency code the amount is in, e.g. 'SGD'.")
+    spent_on: str = Field(
+        description="The date the money was spent, YYYY-MM-DD. If the user gave no date, "
+        "ask for it; do not assume one."
+    )
+
+
+class AllocateScope3Args(BaseModel):
+    """Arguments for `allocate_scope3`. The revenue figures are the user's, as stated."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    calculation_ref: str = Field(
+        description="Handle of a Scope 3 calculation returned by calculate_emissions, "
+        "e.g. 'calc_1'."
+    )
+    contract_revenue_sgd: str = Field(
+        description="The customer's contract revenue in SGD exactly as the user stated it, "
+        "digits only, e.g. '40000'."
+    )
+    total_revenue_sgd: str = Field(
+        description="The company's total revenue in SGD for the same period, exactly as the "
+        "user stated it, digits only, e.g. '300000'."
+    )
+    share_source: str = Field(
+        description="Where those revenue figures came from, in a few words, e.g. 'stated "
+        "by the user in this conversation'."
+    )
+
+
 TOOL_DESCRIPTIONS: dict[str, str] = {
     "extract_from_document": (
         "Establish what kind of document an uploaded file is, then read it with a vision "
@@ -215,6 +263,20 @@ TOOL_DESCRIPTIONS: dict[str, str] = {
         "did not disclose one. Never sums, converts or ranks; never an input to a "
         "calculation."
     ),
+    "match_spend_item": (
+        "Spend-based Scope 3: take one purchase (what was bought, the amount, currency and "
+        "date), have its category chosen from the US EPA supply-chain categories and checked, "
+        "convert the amount to US dollars at the spend-date rate in Python, and return an "
+        "activity handle and a factor handle for calculate_emissions. If the item cannot be "
+        "categorised with enough confidence it returns no_results asking the user to "
+        "categorise it; it never guesses. The result is indicative, with high uncertainty."
+    ),
+    "allocate_scope3": (
+        "Allocate a Scope 3 spend-based calculation to one customer by revenue share, in "
+        "Python. Takes a calculation handle from calculate_emissions and the customer's and "
+        "the company's revenue as the user stated them. Refuses anything that is not a Scope "
+        "3 calculation. The share is an assumption, and the result says so."
+    ),
 }
 
 ARG_MODELS: dict[str, type[BaseModel]] = {
@@ -224,6 +286,8 @@ ARG_MODELS: dict[str, type[BaseModel]] = {
     "search_methodology": SearchMethodologyArgs,
     "search_peer_disclosures": SearchPeerDisclosuresArgs,
     "lookup_peer_disclosure": LookupPeerDisclosureArgs,
+    "match_spend_item": MatchSpendItemArgs,
+    "allocate_scope3": AllocateScope3Args,
 }
 
 # Schema keywords the provider's strict mode does not accept. Stripped rather than
@@ -274,6 +338,8 @@ TOOL_NAMES = tuple(ARG_MODELS)
 
 __all__ = [
     "ARG_MODELS",
+    "AllocateScope3Args",
+    "MatchSpendItemArgs",
     "TOOL_DESCRIPTIONS",
     "TOOL_NAMES",
     "CalculateArgs",

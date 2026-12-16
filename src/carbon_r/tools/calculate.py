@@ -80,6 +80,9 @@ UNIT_COMPATIBILITY: dict[str, str] = {
     "kg CO2e / kWh": "kWh",
     "kg CO2e / litres": "litres",
     "kg CO2e / tonnes": "tonnes",
+    # EPA supply-chain factors (spend-based Scope 3): the publisher's own string, which names
+    # the dollar year and the price basis. The activity is US dollars.
+    "kg CO2e/2022 USD, purchaser price": "USD",
 }
 
 # Conversions from an activity's own unit to the unit a factor is published in. Declared,
@@ -363,6 +366,10 @@ def calculate_emissions(
             "unit_converted": any(line["conversion"] for line in lines),
             "mixed_scopes": len(scopes) > 1,
             "mixed_gas_basis": len(bases) > 1,
+            # Spend multiplied by an industry-average factor: indicative, high uncertainty,
+            # and in the factor's own dollar year, not adjusted to the spend year.
+            "spend_based": "spend-based" in methods,
+            "dollar_year_unadjusted": "spend-based" in methods,
             "not_assured": True,
         },
     }

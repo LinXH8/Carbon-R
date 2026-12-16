@@ -11,10 +11,10 @@ This is classification, not arithmetic, and so it is work the model is allowed t
 same category as `match_factor_category` picking from retrieved candidates in Tier 3). It
 returns a label from a closed set and never a quantity.
 
-Two of the five labels are refusals, and they exist because the honest answers to "what is
+Two of the six labels are refusals, and they exist because the honest answers to "what is
 this?" include "I cannot tell" and "more than one thing":
 
-    unknown   not one of the three kinds, or not a document at all
+    unknown   not one of the readable kinds, or not a document at all
     mixed     the page carries more than one kind at once
 
 Both make `extract_from_document` return `no_results` and ask the user, rather than
@@ -26,18 +26,24 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-# The three kinds the pipeline can read, plus the two refusals. Keep in step with
+# The four kinds the pipeline can read, plus the two refusals. Keep in step with
 # `EXTRACTORS` in `tools/extract.py`: a kind here with no extractor there is a routing
 # dead end, which `tests/test_doc_kind.py` asserts against.
 DocumentKind = Literal[
     "electricity_bill",
     "lpg_invoice",
     "fuel_card_statement",
+    "purchase_ledger",
     "unknown",
     "mixed",
 ]
 
-READABLE_KINDS: tuple[str, ...] = ("electricity_bill", "lpg_invoice", "fuel_card_statement")
+READABLE_KINDS: tuple[str, ...] = (
+    "electricity_bill",
+    "lpg_invoice",
+    "fuel_card_statement",
+    "purchase_ledger",
+)
 REFUSAL_KINDS: tuple[str, ...] = ("unknown", "mixed")
 
 # Below this, a named kind is treated as `unknown`. Set at 0.7 rather than tuned: there is
@@ -57,7 +63,8 @@ class DocumentClassification(BaseModel):
             "electricity_bill: a bill for grid electricity, with a meter reading and kWh. "
             "lpg_invoice: an invoice for delivered LPG / cooking gas cylinders. "
             "fuel_card_statement: a statement of vehicle fuel purchases, in litres. "
-            "unknown: none of those three, or not a business document at all. "
+            "purchase_ledger: a list of purchases, each with a description and an amount. "
+            "unknown: none of those four, or not a business document at all. "
             "mixed: this file contains more than one of those kinds."
         )
     )
@@ -90,7 +97,8 @@ class DocumentClassification(BaseModel):
 REFUSAL_MESSAGES: dict[str, str] = {
     "unknown": (
         "I could not tell what kind of document this is, so I have not tried to read it. "
-        "I can read electricity bills, LPG invoices and vehicle fuel-card statements. "
+        "I can read electricity bills, LPG invoices, vehicle fuel-card statements and "
+        "purchase ledgers. "
         "What is this one?"
     ),
     "mixed": (

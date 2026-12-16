@@ -30,6 +30,8 @@ from __future__ import annotations
 
 import json
 from collections.abc import Callable
+from datetime import date
+from decimal import Decimal, InvalidOperation
 
 from pydantic import ValidationError
 
@@ -37,21 +39,31 @@ from carbon_r.agent.prompt import render_disclosures
 from carbon_r.agent.session import Session
 from carbon_r.agent.toolspec import (
     ARG_MODELS,
+    AllocateScope3Args,
     CalculateArgs,
     ExtractArgs,
     LookupFactorArgs,
     LookupPeerDisclosureArgs,
+    MatchSpendItemArgs,
     SearchMethodologyArgs,
     SearchPeerDisclosuresArgs,
 )
+from carbon_r.spend_log import record_spend_item as _record_spend_item
 from carbon_r.tools.base import ToolResult, error, ok
 from carbon_r.tools.calculate import calculate_emissions as _calculate_emissions
+from carbon_r.tools.company_year import allocate_scope3 as _allocate_scope3
 from carbon_r.tools.extract import extract_from_document as _extract_from_document
+from carbon_r.tools.factor_match import match_factor_category as _match_factor_category
 from carbon_r.tools.factors import lookup_emission_factor as _lookup_emission_factor
 from carbon_r.tools.methodology import search_methodology as _search_methodology
 from carbon_r.tools.peer import search_peer_disclosures as _search_peer_disclosures
 from carbon_r.tools.peer_figures import lookup_peer_disclosure as _lookup_peer_disclosure
 from carbon_r.tools.peer_figures import year_named_in
+from carbon_r.tools.spend import spend_activity as _spend_activity
+
+# The `document_id` a spend item's activity carries, so a calculation over it has a source
+# to name where an uploaded document would have one.
+SPEND_SOURCE_ID = "spend_item"
 
 
 def _reading_flags(readings: list[dict]) -> dict[str, bool]:
@@ -75,6 +87,10 @@ class Toolkit:
         search: Callable[..., ToolResult] = _search_methodology,
         search_peers: Callable[..., ToolResult] = _search_peer_disclosures,
         lookup_peers: Callable[..., ToolResult] = _lookup_peer_disclosure,
+        match_category: Callable[..., ToolResult] = _match_factor_category,
+        spend: Callable[..., ToolResult] = _spend_activity,
+        allocate: Callable[..., ToolResult] = _allocate_scope3,
+        log_spend: Callable[..., ToolResult] = _record_spend_item,
     ) -> None:
         self.session = session
         self._extract = extract
@@ -83,6 +99,10 @@ class Toolkit:
         self._search = search
         self._search_peers = search_peers
         self._lookup_peers = lookup_peers
+        self._match_category = match_category
+        self._spend = spend
+        self._allocate = allocate
+        self._log_spend = log_spend
 
     # --- dispatch ----------------------------------------------------------------
 
@@ -122,6 +142,8 @@ class Toolkit:
             "search_methodology": self.search_methodology,
             "search_peer_disclosures": self.search_peer_disclosures,
             "lookup_peer_disclosure": self.lookup_peer_disclosure,
+            "match_spend_item": self.match_spend_item,
+            "allocate_scope3": self.allocate_scope3,
         }[name]
         return handler(args)  # type: ignore[arg-type]
 
@@ -167,7 +189,9 @@ class Toolkit:
         self.session.readings[args.document_id] = trimmed
 
         hints: list[str] = []
-        if stored:
+        if trimmed["document_kind"] == "purchase_ledger":
+            hints.append(self._ledger_hint(trimmed["normalised"]))
+        elif stored:
             # Each activity names its own year: a bill split across 31 December carries two,
             # and a single document-level year would send both halves to one factor.
             named = ", ".join(
@@ -188,6 +212,28 @@ class Toolkit:
                 "calculate. Report that and ask the user."
             )
         return ok(trimmed, " ".join([result.message, *hints]))
+
+    @staticmethod
+    def _ledger_hint(normalised: dict) -> str:
+        """What to do with a purchase ledger's rows. They are not activities yet: each needs
+        categorising by `match_spend_item`, which may put it back to the user."""
+        rows = normalised.get("rows") or []
+        if not rows:
+            return (
+                "No purchase rows were read from this ledger, so there is nothing to "
+                "categorise. Report that and ask the user."
+            )
+        listing = "; ".join(
+            f"{i}) {r['spent_on']} | {r['description']} | {r['amount']} {r['currency']}"
+            for i, r in enumerate(rows, start=1)
+        )
+        return (
+            f"{len(rows)} purchase row(s): {listing}. Call match_spend_item once per row, with "
+            "the description, amount, currency and date exactly as listed here. Then pass every "
+            "matched row's activity_ref and factor_ref to ONE calculate_emissions call. Rows "
+            "that come back as 'please categorise' are not in the total: list each one and say "
+            "so. Never add the amounts yourself."
+        )
 
     def lookup_emission_factor(self, args: LookupFactorArgs) -> ToolResult:
         """Exact SQL, full citation, and a handle the calculation can refer to."""
@@ -324,3 +370,96 @@ class Toolkit:
             report_year=report_year,
         )
         return result.model_copy(update={"message": result.message + note}) if note else result
+
+    def match_spend_item(self, args: MatchSpendItemArgs) -> ToolResult:
+        """One purchase to a stored activity and factor. Python converts; the model never does.
+
+        The category is chosen and checked by `match_factor_category`, the amount is turned
+        into US dollars by `spend_activity`, and both are stored under handles so
+        `calculate_emissions` can pair them like any other activity. An item the match cannot
+        place comes back as no_results and is logged as needing a category, so the log shows
+        what was put back as well as what was matched.
+        """
+        try:
+            amount = Decimal(args.amount.strip())
+            spent_on = date.fromisoformat(args.spent_on.strip())
+        except (InvalidOperation, ValueError):
+            return error(
+                "The amount must be digits only (e.g. '845.50') and the date YYYY-MM-DD. "
+                "Ask the user for them in that form; do not guess."
+            )
+        if amount < 0:
+            return error("A spend amount cannot be negative.")
+
+        match = self._match_category(args.description)
+        spend = None
+        if match.status == "ok":
+            spend = self._spend(args.description, amount, args.currency, spent_on)
+        # The log never changes the answer: a failed write is ignored here.
+        self._log_spend(
+            self.session.session_id,
+            args.description,
+            match,
+            amount=amount,
+            currency=args.currency,
+            spent_on=spent_on,
+            spend=spend,
+        )
+
+        if match.status != "ok" or match.data is None:
+            return match
+        if spend is None or spend.status != "ok" or spend.data is None:
+            return spend or error("The spend could not be converted to US dollars.")
+
+        factor_ref = self.session.next_handle("factor")
+        self.session.factors[factor_ref] = match.data["factor"]
+        activity_ref = self.session.next_handle("act")
+        activity = spend.data["activity"]
+        self.session.activities[activity_ref] = activity | {
+            "activity_ref": activity_ref,
+            "document_id": SPEND_SOURCE_ID,
+        }
+        data = match.data | {
+            "activity_ref": activity_ref,
+            "factor_ref": factor_ref,
+            "activity": activity,
+            "fx": spend.data["fx"],
+            "amount_usd": activity["amount"],
+        }
+        return ok(
+            data,
+            f"{match.message} {spend.message} Stored as {activity_ref} and {factor_ref}; "
+            "pass both to calculate_emissions.",
+        )
+
+    def allocate_scope3(self, args: AllocateScope3Args) -> ToolResult:
+        """A customer's share of a stored Scope 3 calculation, by the user's revenue figures."""
+        calculation = self.session.calculations.get(args.calculation_ref)
+        if calculation is None:
+            known = ", ".join(self.session.calculations) or "none"
+            return error(
+                f"No calculation {args.calculation_ref!r} in this session (known: {known}) - "
+                "call calculate_emissions first."
+            )
+        try:
+            contract = Decimal(args.contract_revenue_sgd.strip())
+            total = Decimal(args.total_revenue_sgd.strip())
+        except InvalidOperation:
+            return error(
+                "Revenue must be digits only (e.g. '40000'). Ask the user for the figures as "
+                "they state them; do not estimate."
+            )
+        result = self._allocate(
+            calculation,
+            contract_revenue_sgd=contract,
+            total_revenue_sgd=total,
+            share_source=args.share_source,
+        )
+        if result.status != "ok" or result.data is None:
+            return result
+        # What the calculation had to disclose, the allocation carries too.
+        inherited = {name: True for name in result.data["inherits"]}
+        return ok(
+            result.data | {"required_disclosures": render_disclosures(inherited)},
+            result.message,
+        )

@@ -39,6 +39,10 @@ LAYOUTS: dict[str, Layout] = {
         Layout("fuel_b", "%Y-%m-%d"),
         Layout("fuel_c", "%d/%m/%Y"),
         Layout("fuel_d", "%d %b %y", is_holdout=True),  # 04 Dec 25
+        # purchase ledgers. Two layouts and no holdout: a holdout only means something once
+        # there are layouts to tune on.
+        Layout("ledger_a", "%d %b %Y"),
+        Layout("ledger_b", "%d/%m/%Y"),
     )
 }
 

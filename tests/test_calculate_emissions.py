@@ -440,6 +440,8 @@ def test_a_clean_singapore_verified_factor_discloses_only_non_assurance():
         "unit_converted": False,
         "mixed_scopes": False,
         "mixed_gas_basis": False,
+        "spend_based": False,
+        "dollar_year_unadjusted": False,
         "not_assured": True,
     }
 

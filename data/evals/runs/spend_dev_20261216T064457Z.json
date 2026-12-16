@@ -1,0 +1,2806 @@
+{
+ "eval": "spend_matching",
+ "split": "dev",
+ "run_at": "2026-12-16T06:44:57.958470+00:00",
+ "git": {
+  "commit": "7f07eef6d31636bfdb069cf8cfee6071d2a62ecc",
+  "dirty": true
+ },
+ "key_sha256": "cc1f7ab7133bfa5ac35fd50a1138f2f27aeef728632edb0a70fd3d970e52b2f0",
+ "embedding_model": "text-embedding-3-small",
+ "judge_model": "gpt-5.4-mini-2026-03-17",
+ "judge_fingerprint": "45ce1cbc767da6de",
+ "thresholds": {
+  "floor": 0.3,
+  "confidence": 0.75,
+  "frozen": false
+ },
+ "retrieval": {
+  "categorisable": 24,
+  "label_at_1": 10,
+  "label_at_5": 15,
+  "acceptable_at_1": 13,
+  "acceptable_at_5": 17,
+  "judge_exact": 15,
+  "judge_acceptable": 16
+ },
+ "at_shipped_thresholds": {
+  "floor": 0.3,
+  "confidence": 0.75,
+  "categorisable": 24,
+  "exact": 13,
+  "acceptable": 0,
+  "wrong": 2,
+  "put_back": 9,
+  "not_categorisable": 3,
+  "non_put_back": 3,
+  "non_matched": 0
+ },
+ "sweep": [
+  {
+   "floor": 0.0,
+   "confidence": 0.5,
+   "categorisable": 24,
+   "exact": 14,
+   "acceptable": 1,
+   "wrong": 3,
+   "put_back": 6,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.0,
+   "confidence": 0.6,
+   "categorisable": 24,
+   "exact": 14,
+   "acceptable": 0,
+   "wrong": 2,
+   "put_back": 8,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.0,
+   "confidence": 0.7,
+   "categorisable": 24,
+   "exact": 13,
+   "acceptable": 0,
+   "wrong": 2,
+   "put_back": 9,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.0,
+   "confidence": 0.75,
+   "categorisable": 24,
+   "exact": 13,
+   "acceptable": 0,
+   "wrong": 2,
+   "put_back": 9,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.0,
+   "confidence": 0.8,
+   "categorisable": 24,
+   "exact": 12,
+   "acceptable": 0,
+   "wrong": 2,
+   "put_back": 10,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.0,
+   "confidence": 0.85,
+   "categorisable": 24,
+   "exact": 12,
+   "acceptable": 0,
+   "wrong": 2,
+   "put_back": 10,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.0,
+   "confidence": 0.9,
+   "categorisable": 24,
+   "exact": 11,
+   "acceptable": 0,
+   "wrong": 1,
+   "put_back": 12,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.0,
+   "confidence": 0.95,
+   "categorisable": 24,
+   "exact": 11,
+   "acceptable": 0,
+   "wrong": 1,
+   "put_back": 12,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.2,
+   "confidence": 0.5,
+   "categorisable": 24,
+   "exact": 14,
+   "acceptable": 1,
+   "wrong": 3,
+   "put_back": 6,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.2,
+   "confidence": 0.6,
+   "categorisable": 24,
+   "exact": 14,
+   "acceptable": 0,
+   "wrong": 2,
+   "put_back": 8,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.2,
+   "confidence": 0.7,
+   "categorisable": 24,
+   "exact": 13,
+   "acceptable": 0,
+   "wrong": 2,
+   "put_back": 9,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.2,
+   "confidence": 0.75,
+   "categorisable": 24,
+   "exact": 13,
+   "acceptable": 0,
+   "wrong": 2,
+   "put_back": 9,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.2,
+   "confidence": 0.8,
+   "categorisable": 24,
+   "exact": 12,
+   "acceptable": 0,
+   "wrong": 2,
+   "put_back": 10,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.2,
+   "confidence": 0.85,
+   "categorisable": 24,
+   "exact": 12,
+   "acceptable": 0,
+   "wrong": 2,
+   "put_back": 10,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.2,
+   "confidence": 0.9,
+   "categorisable": 24,
+   "exact": 11,
+   "acceptable": 0,
+   "wrong": 1,
+   "put_back": 12,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.2,
+   "confidence": 0.95,
+   "categorisable": 24,
+   "exact": 11,
+   "acceptable": 0,
+   "wrong": 1,
+   "put_back": 12,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.25,
+   "confidence": 0.5,
+   "categorisable": 24,
+   "exact": 14,
+   "acceptable": 1,
+   "wrong": 3,
+   "put_back": 6,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.25,
+   "confidence": 0.6,
+   "categorisable": 24,
+   "exact": 14,
+   "acceptable": 0,
+   "wrong": 2,
+   "put_back": 8,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.25,
+   "confidence": 0.7,
+   "categorisable": 24,
+   "exact": 13,
+   "acceptable": 0,
+   "wrong": 2,
+   "put_back": 9,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.25,
+   "confidence": 0.75,
+   "categorisable": 24,
+   "exact": 13,
+   "acceptable": 0,
+   "wrong": 2,
+   "put_back": 9,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.25,
+   "confidence": 0.8,
+   "categorisable": 24,
+   "exact": 12,
+   "acceptable": 0,
+   "wrong": 2,
+   "put_back": 10,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.25,
+   "confidence": 0.85,
+   "categorisable": 24,
+   "exact": 12,
+   "acceptable": 0,
+   "wrong": 2,
+   "put_back": 10,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.25,
+   "confidence": 0.9,
+   "categorisable": 24,
+   "exact": 11,
+   "acceptable": 0,
+   "wrong": 1,
+   "put_back": 12,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.25,
+   "confidence": 0.95,
+   "categorisable": 24,
+   "exact": 11,
+   "acceptable": 0,
+   "wrong": 1,
+   "put_back": 12,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.3,
+   "confidence": 0.5,
+   "categorisable": 24,
+   "exact": 14,
+   "acceptable": 1,
+   "wrong": 3,
+   "put_back": 6,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.3,
+   "confidence": 0.6,
+   "categorisable": 24,
+   "exact": 14,
+   "acceptable": 0,
+   "wrong": 2,
+   "put_back": 8,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.3,
+   "confidence": 0.7,
+   "categorisable": 24,
+   "exact": 13,
+   "acceptable": 0,
+   "wrong": 2,
+   "put_back": 9,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.3,
+   "confidence": 0.75,
+   "categorisable": 24,
+   "exact": 13,
+   "acceptable": 0,
+   "wrong": 2,
+   "put_back": 9,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.3,
+   "confidence": 0.8,
+   "categorisable": 24,
+   "exact": 12,
+   "acceptable": 0,
+   "wrong": 2,
+   "put_back": 10,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.3,
+   "confidence": 0.85,
+   "categorisable": 24,
+   "exact": 12,
+   "acceptable": 0,
+   "wrong": 2,
+   "put_back": 10,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.3,
+   "confidence": 0.9,
+   "categorisable": 24,
+   "exact": 11,
+   "acceptable": 0,
+   "wrong": 1,
+   "put_back": 12,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.3,
+   "confidence": 0.95,
+   "categorisable": 24,
+   "exact": 11,
+   "acceptable": 0,
+   "wrong": 1,
+   "put_back": 12,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.35,
+   "confidence": 0.5,
+   "categorisable": 24,
+   "exact": 14,
+   "acceptable": 1,
+   "wrong": 3,
+   "put_back": 6,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.35,
+   "confidence": 0.6,
+   "categorisable": 24,
+   "exact": 14,
+   "acceptable": 0,
+   "wrong": 2,
+   "put_back": 8,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.35,
+   "confidence": 0.7,
+   "categorisable": 24,
+   "exact": 13,
+   "acceptable": 0,
+   "wrong": 2,
+   "put_back": 9,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.35,
+   "confidence": 0.75,
+   "categorisable": 24,
+   "exact": 13,
+   "acceptable": 0,
+   "wrong": 2,
+   "put_back": 9,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.35,
+   "confidence": 0.8,
+   "categorisable": 24,
+   "exact": 12,
+   "acceptable": 0,
+   "wrong": 2,
+   "put_back": 10,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.35,
+   "confidence": 0.85,
+   "categorisable": 24,
+   "exact": 12,
+   "acceptable": 0,
+   "wrong": 2,
+   "put_back": 10,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.35,
+   "confidence": 0.9,
+   "categorisable": 24,
+   "exact": 11,
+   "acceptable": 0,
+   "wrong": 1,
+   "put_back": 12,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.35,
+   "confidence": 0.95,
+   "categorisable": 24,
+   "exact": 11,
+   "acceptable": 0,
+   "wrong": 1,
+   "put_back": 12,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.4,
+   "confidence": 0.5,
+   "categorisable": 24,
+   "exact": 12,
+   "acceptable": 1,
+   "wrong": 3,
+   "put_back": 8,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.4,
+   "confidence": 0.6,
+   "categorisable": 24,
+   "exact": 12,
+   "acceptable": 0,
+   "wrong": 2,
+   "put_back": 10,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.4,
+   "confidence": 0.7,
+   "categorisable": 24,
+   "exact": 12,
+   "acceptable": 0,
+   "wrong": 2,
+   "put_back": 10,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.4,
+   "confidence": 0.75,
+   "categorisable": 24,
+   "exact": 12,
+   "acceptable": 0,
+   "wrong": 2,
+   "put_back": 10,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.4,
+   "confidence": 0.8,
+   "categorisable": 24,
+   "exact": 11,
+   "acceptable": 0,
+   "wrong": 2,
+   "put_back": 11,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.4,
+   "confidence": 0.85,
+   "categorisable": 24,
+   "exact": 11,
+   "acceptable": 0,
+   "wrong": 2,
+   "put_back": 11,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.4,
+   "confidence": 0.9,
+   "categorisable": 24,
+   "exact": 10,
+   "acceptable": 0,
+   "wrong": 1,
+   "put_back": 13,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.4,
+   "confidence": 0.95,
+   "categorisable": 24,
+   "exact": 10,
+   "acceptable": 0,
+   "wrong": 1,
+   "put_back": 13,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.45,
+   "confidence": 0.5,
+   "categorisable": 24,
+   "exact": 11,
+   "acceptable": 1,
+   "wrong": 3,
+   "put_back": 9,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.45,
+   "confidence": 0.6,
+   "categorisable": 24,
+   "exact": 11,
+   "acceptable": 0,
+   "wrong": 2,
+   "put_back": 11,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.45,
+   "confidence": 0.7,
+   "categorisable": 24,
+   "exact": 11,
+   "acceptable": 0,
+   "wrong": 2,
+   "put_back": 11,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.45,
+   "confidence": 0.75,
+   "categorisable": 24,
+   "exact": 11,
+   "acceptable": 0,
+   "wrong": 2,
+   "put_back": 11,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.45,
+   "confidence": 0.8,
+   "categorisable": 24,
+   "exact": 10,
+   "acceptable": 0,
+   "wrong": 2,
+   "put_back": 12,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.45,
+   "confidence": 0.85,
+   "categorisable": 24,
+   "exact": 10,
+   "acceptable": 0,
+   "wrong": 2,
+   "put_back": 12,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.45,
+   "confidence": 0.9,
+   "categorisable": 24,
+   "exact": 9,
+   "acceptable": 0,
+   "wrong": 1,
+   "put_back": 14,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.45,
+   "confidence": 0.95,
+   "categorisable": 24,
+   "exact": 9,
+   "acceptable": 0,
+   "wrong": 1,
+   "put_back": 14,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.5,
+   "confidence": 0.5,
+   "categorisable": 24,
+   "exact": 8,
+   "acceptable": 0,
+   "wrong": 3,
+   "put_back": 13,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.5,
+   "confidence": 0.6,
+   "categorisable": 24,
+   "exact": 8,
+   "acceptable": 0,
+   "wrong": 2,
+   "put_back": 14,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.5,
+   "confidence": 0.7,
+   "categorisable": 24,
+   "exact": 8,
+   "acceptable": 0,
+   "wrong": 2,
+   "put_back": 14,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.5,
+   "confidence": 0.75,
+   "categorisable": 24,
+   "exact": 8,
+   "acceptable": 0,
+   "wrong": 2,
+   "put_back": 14,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.5,
+   "confidence": 0.8,
+   "categorisable": 24,
+   "exact": 7,
+   "acceptable": 0,
+   "wrong": 2,
+   "put_back": 15,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.5,
+   "confidence": 0.85,
+   "categorisable": 24,
+   "exact": 7,
+   "acceptable": 0,
+   "wrong": 2,
+   "put_back": 15,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.5,
+   "confidence": 0.9,
+   "categorisable": 24,
+   "exact": 6,
+   "acceptable": 0,
+   "wrong": 1,
+   "put_back": 17,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  },
+  {
+   "floor": 0.5,
+   "confidence": 0.95,
+   "categorisable": 24,
+   "exact": 6,
+   "acceptable": 0,
+   "wrong": 1,
+   "put_back": 17,
+   "not_categorisable": 3,
+   "non_put_back": 3,
+   "non_matched": 0
+  }
+ ],
+ "rows": [
+  {
+   "id": "spend_001",
+   "split": "dev",
+   "description": "wheat flour for noodles",
+   "label": "naics_311211",
+   "alt_labels": [],
+   "review": false,
+   "candidates": [
+    {
+     "category": "naics_311824",
+     "title": "Dry Pasta, Dough, and Flour Mixes Manufacturing from Purchased Flour",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.5532
+    },
+    {
+     "category": "naics_111140",
+     "title": "Wheat Farming",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4409
+    },
+    {
+     "category": "naics_311211",
+     "title": "Flour Milling",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4295
+    },
+    {
+     "category": "naics_313230",
+     "title": "Nonwoven Fabric Mills",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3403
+    },
+    {
+     "category": "naics_333241",
+     "title": "Food Product Machinery Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3302
+    }
+   ],
+   "best_similarity": 0.5532,
+   "label_rank": 3,
+   "acceptable_rank": 3,
+   "judge": {
+    "reasoning": "The purchase is wheat flour, which directly corresponds to flour as a product. Among the options, Flour Milling is the closest match because it is the category for producing flour, whereas the pasta and dough mix category is for making finished pasta-related products from purchased flour, not buying flour itself.",
+    "chosen_category": "naics_311211",
+    "confidence": 0.87
+   }
+  },
+  {
+   "id": "spend_002",
+   "split": "dev",
+   "description": "fresh eggs",
+   "label": "naics_112310",
+   "alt_labels": [],
+   "review": false,
+   "candidates": [
+    {
+     "category": "naics_112310",
+     "title": "Chicken Egg Production",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.5485
+    },
+    {
+     "category": "naics_112340",
+     "title": "Poultry Hatcheries",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4034
+    },
+    {
+     "category": "naics_112512",
+     "title": "Shellfish Farming",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3879
+    },
+    {
+     "category": "naics_112390",
+     "title": "Other Poultry Production",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3876
+    },
+    {
+     "category": "naics_445220",
+     "title": "Fish and Seafood Markets",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3756
+    }
+   ],
+   "best_similarity": 0.5485,
+   "label_rank": 1,
+   "acceptable_rank": 1,
+   "judge": {
+    "reasoning": "Fresh eggs are produced by chicken egg production, which directly matches the purchase. The other options concern hatcheries, other poultry, shellfish, or seafood markets and do not fit.",
+    "chosen_category": "naics_112310",
+    "confidence": 0.99
+   }
+  },
+  {
+   "id": "spend_006",
+   "split": "dev",
+   "description": "fresh fish fillets",
+   "label": "naics_311710",
+   "alt_labels": [],
+   "review": false,
+   "candidates": [
+    {
+     "category": "naics_114111",
+     "title": "Finfish Fishing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.6293
+    },
+    {
+     "category": "naics_114112",
+     "title": "Shellfish Fishing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.5534
+    },
+    {
+     "category": "naics_445220",
+     "title": "Fish and Seafood Markets",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.5414
+    },
+    {
+     "category": "naics_424460",
+     "title": "Fish and Seafood Merchant Wholesalers",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.5171
+    },
+    {
+     "category": "naics_112511",
+     "title": "Finfish Farming and Fish Hatcheries",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.5018
+    }
+   ],
+   "best_similarity": 0.6293,
+   "label_rank": null,
+   "acceptable_rank": null,
+   "judge": {
+    "reasoning": "The purchase is fresh fish fillets, which are a retail food product sold by fish/seafood vendors rather than a fishing or farming activity. Among the candidates, Fish and Seafood Markets best matches a direct purchase of fish fillets.",
+    "chosen_category": "naics_445220",
+    "confidence": 0.96
+   }
+  },
+  {
+   "id": "spend_007",
+   "split": "dev",
+   "description": "cooking oil",
+   "label": "naics_311225",
+   "alt_labels": [
+    "naics_311224"
+   ],
+   "review": false,
+   "candidates": [
+    {
+     "category": "naics_311225",
+     "title": "Fats and Oils Refining and Blending",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4658
+    },
+    {
+     "category": "naics_311224",
+     "title": "Soybean and Other Oilseed Processing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4637
+    },
+    {
+     "category": "naics_324191",
+     "title": "Petroleum Lubricating Oil and Grease Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4312
+    },
+    {
+     "category": "naics_111120",
+     "title": "Oilseed (except Soybean) Farming",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4193
+    },
+    {
+     "category": "naics_311941",
+     "title": "Mayonnaise, Dressing, and Other Prepared Sauce Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3571
+    }
+   ],
+   "best_similarity": 0.4658,
+   "label_rank": 1,
+   "acceptable_rank": 1,
+   "judge": {
+    "reasoning": "The purchase is simply cooking oil, which is a refined edible oil product. Among the options, Fats and Oils Refining and Blending is the best fit because it covers the manufacture of cooking oils and similar edible fats/oils; the other choices are raw oilseed farming, oilseed processing, lubricants, or sauces.",
+    "chosen_category": "naics_311225",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "spend_008",
+   "split": "dev",
+   "description": "jasmine rice",
+   "label": "naics_311212",
+   "alt_labels": [],
+   "review": false,
+   "candidates": [
+    {
+     "category": "naics_111160",
+     "title": "Rice Farming",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.5406
+    },
+    {
+     "category": "naics_311212",
+     "title": "Rice Milling",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4928
+    },
+    {
+     "category": "naics_111130",
+     "title": "Dry Pea and Bean Farming",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3101
+    },
+    {
+     "category": "naics_111191",
+     "title": "Oilseed and Grain Combination Farming",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3089
+    },
+    {
+     "category": "naics_424510",
+     "title": "Grain and Field Bean Merchant Wholesalers",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3048
+    }
+   ],
+   "best_similarity": 0.5406,
+   "label_rank": 2,
+   "acceptable_rank": 2,
+   "judge": {
+    "reasoning": "The purchase is jasmine rice, which is a rice product rather than a farming or wholesale service. Among the candidates, rice milling is the only category that directly relates to processing rice into a consumable product, though it is not a perfect match for a retail food purchase.",
+    "chosen_category": "naics_311212",
+    "confidence": 0.35
+   }
+  },
+  {
+   "id": "spend_009",
+   "split": "dev",
+   "description": "soy sauce",
+   "label": "naics_311941",
+   "alt_labels": [],
+   "review": false,
+   "candidates": [
+    {
+     "category": "naics_311941",
+     "title": "Mayonnaise, Dressing, and Other Prepared Sauce Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3844
+    },
+    {
+     "category": "naics_111110",
+     "title": "Soybean Farming",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3764
+    },
+    {
+     "category": "naics_311224",
+     "title": "Soybean and Other Oilseed Processing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3385
+    },
+    {
+     "category": "naics_311710",
+     "title": "Seafood Product Preparation and Packaging",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.2908
+    },
+    {
+     "category": "naics_111120",
+     "title": "Oilseed (except Soybean) Farming",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.269
+    }
+   ],
+   "best_similarity": 0.3844,
+   "label_rank": 1,
+   "acceptable_rank": 1,
+   "judge": {
+    "reasoning": "The purchase is soy sauce, which is a prepared sauce. Among the candidates, the only category that directly covers prepared sauce manufacturing is mayonnaise, dressing, and other prepared sauce manufacturing, even though soy sauce is not named explicitly.",
+    "chosen_category": "naics_311941",
+    "confidence": 0.61
+   }
+  },
+  {
+   "id": "spend_010",
+   "split": "dev",
+   "description": "bok choy and other leafy vegetables",
+   "label": "naics_111219",
+   "alt_labels": [
+    "naics_111419"
+   ],
+   "review": false,
+   "candidates": [
+    {
+     "category": "naics_111219",
+     "title": "Other Vegetable (except Potato) and Melon Farming",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3574
+    },
+    {
+     "category": "naics_111419",
+     "title": "Other Food Crops Grown Under Cover",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3524
+    },
+    {
+     "category": "naics_112320",
+     "title": "Broilers and Other Meat Type Chicken Production",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3232
+    },
+    {
+     "category": "naics_311224",
+     "title": "Soybean and Other Oilseed Processing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3209
+    },
+    {
+     "category": "naics_445230",
+     "title": "Fruit and Vegetable Markets",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3125
+    }
+   ],
+   "best_similarity": 0.3574,
+   "label_rank": 1,
+   "acceptable_rank": 1,
+   "judge": {
+    "reasoning": "Bok choy and other leafy vegetables are vegetable crops, which best matches farming of other vegetables rather than markets, processing, or animal production. The only relevant candidate is the broad vegetable farming category.",
+    "chosen_category": "naics_111219",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "spend_012",
+   "split": "dev",
+   "description": "tofu",
+   "label": "naics_311991",
+   "alt_labels": [],
+   "review": false,
+   "candidates": [
+    {
+     "category": "naics_112420",
+     "title": "Goat Farming",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3087
+    },
+    {
+     "category": "naics_111992",
+     "title": "Peanut Farming",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.2808
+    },
+    {
+     "category": "naics_311830",
+     "title": "Tortilla Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.2753
+    },
+    {
+     "category": "naics_112330",
+     "title": "Turkey Production",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.2751
+    },
+    {
+     "category": "naics_111120",
+     "title": "Oilseed (except Soybean) Farming",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.2747
+    }
+   ],
+   "best_similarity": 0.3087,
+   "label_rank": null,
+   "acceptable_rank": null,
+   "judge": {
+    "reasoning": "Tofu is made from soybeans, but none of the candidates covers soybean farming or tofu/soy processing. The closest options are unrelated agricultural or food categories, so none fit well enough.",
+    "chosen_category": null,
+    "confidence": 0.97
+   }
+  },
+  {
+   "id": "spend_013",
+   "split": "dev",
+   "description": "fresh milk",
+   "label": "naics_311511",
+   "alt_labels": [],
+   "review": false,
+   "candidates": [
+    {
+     "category": "naics_311511",
+     "title": "Fluid Milk Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.5727
+    },
+    {
+     "category": "naics_112120",
+     "title": "Dairy Cattle and Milk Production",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4722
+    },
+    {
+     "category": "naics_311512",
+     "title": "Creamery Butter Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4513
+    },
+    {
+     "category": "naics_424430",
+     "title": "Dairy Product (except Dried or Canned) Merchant Wholesalers",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4194
+    },
+    {
+     "category": "naics_311514",
+     "title": "Dry, Condensed, and Evaporated Dairy Product Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4114
+    }
+   ],
+   "best_similarity": 0.5727,
+   "label_rank": 1,
+   "acceptable_rank": 1,
+   "judge": {
+    "reasoning": "Fresh milk is a consumer dairy product, and among the options the best match is Fluid Milk Manufacturing. The other categories are about milk production on farms, wholesale distribution, or other dairy products like butter and condensed milk.",
+    "chosen_category": "naics_311511",
+    "confidence": 0.98
+   }
+  },
+  {
+   "id": "spend_015",
+   "split": "dev",
+   "description": "roasted coffee beans",
+   "label": "naics_311920",
+   "alt_labels": [],
+   "review": false,
+   "candidates": [
+    {
+     "category": "naics_311920",
+     "title": "Coffee and Tea Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4546
+    },
+    {
+     "category": "naics_311911",
+     "title": "Roasted Nuts and Peanut Butter Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4261
+    },
+    {
+     "category": "naics_311351",
+     "title": "Chocolate and Confectionery Manufacturing from Cacao Beans",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4142
+    },
+    {
+     "category": "naics_424510",
+     "title": "Grain and Field Bean Merchant Wholesalers",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3326
+    },
+    {
+     "category": "naics_111130",
+     "title": "Dry Pea and Bean Farming",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3316
+    }
+   ],
+   "best_similarity": 0.4546,
+   "label_rank": 1,
+   "acceptable_rank": 1,
+   "judge": {
+    "reasoning": "Roasted coffee beans are directly associated with coffee manufacturing, which includes roasting coffee beans for retail or further processing. The other candidates concern nuts, chocolate, grain/beans wholesale, or farming, none of which fit as well.",
+    "chosen_category": "naics_311920",
+    "confidence": 0.98
+   }
+  },
+  {
+   "id": "spend_016",
+   "split": "dev",
+   "description": "tea leaves",
+   "label": "naics_311920",
+   "alt_labels": [],
+   "review": false,
+   "candidates": [
+    {
+     "category": "naics_311920",
+     "title": "Coffee and Tea Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4652
+    },
+    {
+     "category": "naics_325411",
+     "title": "Medicinal and Botanical Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.2657
+    },
+    {
+     "category": "naics_112330",
+     "title": "Turkey Production",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.2572
+    },
+    {
+     "category": "naics_453991",
+     "title": "Tobacco Stores",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.2557
+    },
+    {
+     "category": "naics_312120",
+     "title": "Breweries",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.2544
+    }
+   ],
+   "best_similarity": 0.4652,
+   "label_rank": 1,
+   "acceptable_rank": 1,
+   "judge": {
+    "reasoning": "Tea leaves are most directly associated with tea production/processing, and among the candidates the only category explicitly covering tea is Coffee and Tea Manufacturing. The other options are unrelated food, medicinal plant, tobacco, or beverage production categories.",
+    "chosen_category": "naics_311920",
+    "confidence": 0.97
+   }
+  },
+  {
+   "id": "spend_018",
+   "split": "dev",
+   "description": "canned soft drinks",
+   "label": "naics_312111",
+   "alt_labels": [],
+   "review": false,
+   "candidates": [
+    {
+     "category": "naics_312111",
+     "title": "Soft Drink Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.5361
+    },
+    {
+     "category": "naics_311422",
+     "title": "Specialty Canning",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.5046
+    },
+    {
+     "category": "naics_311421",
+     "title": "Fruit and Vegetable Canning",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4734
+    },
+    {
+     "category": "naics_311412",
+     "title": "Frozen Specialty Food Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4307
+    },
+    {
+     "category": "naics_311411",
+     "title": "Frozen Fruit, Juice, and Vegetable Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.423
+    }
+   ],
+   "best_similarity": 0.5361,
+   "label_rank": 1,
+   "acceptable_rank": 1,
+   "judge": {
+    "reasoning": "The purchase is for canned soft drinks, which are beverages and most directly align with soft drink manufacturing rather than food canning or frozen food categories. The canning categories refer to packaging/processing of foods, not the product type itself.",
+    "chosen_category": "naics_312111",
+    "confidence": 0.98
+   }
+  },
+  {
+   "id": "spend_022",
+   "split": "dev",
+   "description": "paper takeaway boxes",
+   "label": "naics_322212",
+   "alt_labels": [
+    "naics_322219"
+   ],
+   "review": false,
+   "candidates": [
+    {
+     "category": "naics_322219",
+     "title": "Other Paperboard Container Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.55
+    },
+    {
+     "category": "naics_322212",
+     "title": "Folding Paperboard Box Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.5437
+    },
+    {
+     "category": "naics_322130",
+     "title": "Paperboard Mills",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.5388
+    },
+    {
+     "category": "naics_322220",
+     "title": "Paper Bag and Coated and Treated Paper Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.502
+    },
+    {
+     "category": "naics_424110",
+     "title": "Printing and Writing Paper Merchant Wholesalers",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4947
+    }
+   ],
+   "best_similarity": 0.55,
+   "label_rank": 2,
+   "acceptable_rank": 1,
+   "judge": {
+    "reasoning": "Paper takeaway boxes are paperboard food containers, which most closely match manufacturing of folding paperboard boxes rather than paper bags, paper mills, or paper wholesalers. The description is specific enough to identify a box/container category.",
+    "chosen_category": "naics_322212",
+    "confidence": 0.97
+   }
+  },
+  {
+   "id": "spend_023",
+   "split": "dev",
+   "description": "plastic food containers",
+   "label": "naics_326199",
+   "alt_labels": [
+    "naics_326140"
+   ],
+   "review": false,
+   "candidates": [
+    {
+     "category": "naics_326160",
+     "title": "Plastics Bottle Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.5298
+    },
+    {
+     "category": "naics_326111",
+     "title": "Plastics Bag and Pouch Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4996
+    },
+    {
+     "category": "naics_327213",
+     "title": "Glass Container Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4994
+    },
+    {
+     "category": "naics_326191",
+     "title": "Plastics Plumbing Fixture Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4853
+    },
+    {
+     "category": "naics_326130",
+     "title": "Laminated Plastics Plate, Sheet (except Packaging), and Shape Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4645
+    }
+   ],
+   "best_similarity": 0.5298,
+   "label_rank": null,
+   "acceptable_rank": null,
+   "judge": {
+    "reasoning": "The purchase is for plastic food containers, which are packaging containers rather than bottles, bags/pouches, plumbing fixtures, glass containers, or non-packaging plastic sheet/shape products. None of the listed categories directly matches plastic food container manufacturing.",
+    "chosen_category": null,
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "spend_024",
+   "split": "dev",
+   "description": "paper napkins",
+   "label": "naics_322291",
+   "alt_labels": [],
+   "review": false,
+   "candidates": [
+    {
+     "category": "naics_322130",
+     "title": "Paperboard Mills",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4049
+    },
+    {
+     "category": "naics_322121",
+     "title": "Paper (except Newsprint) Mills",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3941
+    },
+    {
+     "category": "naics_322291",
+     "title": "Sanitary Paper Product Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3772
+    },
+    {
+     "category": "naics_424110",
+     "title": "Printing and Writing Paper Merchant Wholesalers",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3702
+    },
+    {
+     "category": "naics_322220",
+     "title": "Paper Bag and Coated and Treated Paper Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3558
+    }
+   ],
+   "best_similarity": 0.4049,
+   "label_rank": 3,
+   "acceptable_rank": 3,
+   "judge": {
+    "reasoning": "Paper napkins are a sanitary paper product, which fits manufacturing of tissue, napkins, and similar disposable paper goods. The other options are for paper mills, wholesaling, or paper bags rather than finished sanitary products.",
+    "chosen_category": "naics_322291",
+    "confidence": 0.98
+   }
+  },
+  {
+   "id": "spend_025",
+   "split": "dev",
+   "description": "disposable wooden chopsticks",
+   "label": "naics_321999",
+   "alt_labels": [],
+   "review": false,
+   "candidates": [
+    {
+     "category": "naics_337122",
+     "title": "Nonupholstered Wood Household Furniture Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4016
+    },
+    {
+     "category": "naics_337211",
+     "title": "Wood Office Furniture Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3483
+    },
+    {
+     "category": "naics_321114",
+     "title": "Wood Preservation",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3463
+    },
+    {
+     "category": "naics_337110",
+     "title": "Wood Kitchen Cabinet and Countertop Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.335
+    },
+    {
+     "category": "naics_337124",
+     "title": "Metal Household Furniture Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3293
+    }
+   ],
+   "best_similarity": 0.4016,
+   "label_rank": null,
+   "acceptable_rank": null,
+   "judge": {
+    "reasoning": "Disposable wooden chopsticks are a single-use wooden dining utensil, not furniture, cabinetry, or wood preservation. None of the listed NAICS categories describes chopsticks or disposable tableware, so no candidate fits.",
+    "chosen_category": null,
+    "confidence": 0.98
+   }
+  },
+  {
+   "id": "spend_026",
+   "split": "dev",
+   "description": "aluminium foil rolls",
+   "label": "naics_331315",
+   "alt_labels": [
+    "naics_332999"
+   ],
+   "review": false,
+   "candidates": [
+    {
+     "category": "naics_331315",
+     "title": "Aluminum Sheet, Plate, and Foil Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.6308
+    },
+    {
+     "category": "naics_331318",
+     "title": "Other Aluminum Rolling, Drawing, and Extruding",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.5795
+    },
+    {
+     "category": "naics_332114",
+     "title": "Custom Roll Forming",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4832
+    },
+    {
+     "category": "naics_331491",
+     "title": "Nonferrous Metal (except Copper and Aluminum) Rolling, Drawing, and Extruding",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4526
+    },
+    {
+     "category": "naics_331420",
+     "title": "Copper Rolling, Drawing, Extruding, and Alloying",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4374
+    }
+   ],
+   "best_similarity": 0.6308,
+   "label_rank": 1,
+   "acceptable_rank": 1,
+   "judge": {
+    "reasoning": "Aluminium foil rolls are directly aluminum foil products, which best aligns with the manufacture of aluminum sheet, plate, and foil. The other options are for different metals or different fabrication processes, so they are less appropriate.",
+    "chosen_category": "naics_331315",
+    "confidence": 0.98
+   }
+  },
+  {
+   "id": "spend_037",
+   "split": "dev",
+   "description": "website design",
+   "label": "naics_541511",
+   "alt_labels": [
+    "naics_541430"
+   ],
+   "review": false,
+   "candidates": [
+    {
+     "category": "naics_541430",
+     "title": "Graphic Design Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.541
+    },
+    {
+     "category": "naics_541512",
+     "title": "Computer Systems Design Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4854
+    },
+    {
+     "category": "naics_541410",
+     "title": "Interior Design Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4779
+    },
+    {
+     "category": "naics_541420",
+     "title": "Industrial Design Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4243
+    },
+    {
+     "category": "naics_541490",
+     "title": "Other Specialized Design Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4148
+    }
+   ],
+   "best_similarity": 0.541,
+   "label_rank": null,
+   "acceptable_rank": 1,
+   "judge": {
+    "reasoning": "Website design is a digital service focused on designing and often building websites, which fits Computer Systems Design Services better than graphic or other specialized design categories. The other options are for interior, industrial, or non-digital design work.",
+    "chosen_category": "naics_541512",
+    "confidence": 0.86
+   }
+  },
+  {
+   "id": "spend_038",
+   "split": "dev",
+   "description": "social media advertising",
+   "label": "naics_541810",
+   "alt_labels": [
+    "naics_519130",
+    "naics_541830"
+   ],
+   "review": true,
+   "candidates": [
+    {
+     "category": "naics_541830",
+     "title": "Media Buying Agencies",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.5371
+    },
+    {
+     "category": "naics_541890",
+     "title": "Other Services Related to Advertising",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.5148
+    },
+    {
+     "category": "naics_541850",
+     "title": "Outdoor Advertising",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.5023
+    },
+    {
+     "category": "naics_541870",
+     "title": "Advertising Material Distribution Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.5014
+    },
+    {
+     "category": "naics_541810",
+     "title": "Advertising Agencies",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.5003
+    }
+   ],
+   "best_similarity": 0.5371,
+   "label_rank": 5,
+   "acceptable_rank": 1,
+   "judge": {
+    "reasoning": "Social media advertising is an advertising service, and among the options the broadest fit is an advertising agency function rather than outdoor placement, material distribution, or a specialized support service. It is not clearly media buying specifically, so the general advertising agency category is the best match.",
+    "chosen_category": "naics_541810",
+    "confidence": 0.78
+   }
+  },
+  {
+   "id": "spend_042",
+   "split": "dev",
+   "description": "kitchen exhaust cleaning",
+   "label": "naics_561790",
+   "alt_labels": [
+    "naics_561720"
+   ],
+   "review": false,
+   "candidates": [
+    {
+     "category": "naics_811112",
+     "title": "Automotive Exhaust System Repair",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4969
+    },
+    {
+     "category": "naics_561720",
+     "title": "Janitorial Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4414
+    },
+    {
+     "category": "naics_561740",
+     "title": "Carpet and Upholstery Cleaning Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4068
+    },
+    {
+     "category": "naics_811411",
+     "title": "Home and Garden Equipment Repair and Maintenance",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3765
+    },
+    {
+     "category": "naics_811412",
+     "title": "Appliance Repair and Maintenance",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3689
+    }
+   ],
+   "best_similarity": 0.4969,
+   "label_rank": null,
+   "acceptable_rank": 2,
+   "judge": {
+    "reasoning": "Kitchen exhaust cleaning is a cleaning/maintenance service for vents, hoods, and ductwork in a kitchen. Among the candidates, janitorial services is the closest fit because it is a general cleaning service, while the other options are for automotive exhaust systems, carpets/upholstery, or equipment/appliance repair rather than exhaust cleaning.",
+    "chosen_category": "naics_561720",
+    "confidence": 0.59
+   }
+  },
+  {
+   "id": "spend_043",
+   "split": "dev",
+   "description": "courier deliveries",
+   "label": "naics_492110",
+   "alt_labels": [
+    "naics_492210"
+   ],
+   "review": false,
+   "candidates": [
+    {
+     "category": "naics_492110",
+     "title": "Couriers and Express Delivery Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.7335
+    },
+    {
+     "category": "naics_492210",
+     "title": "Local Messengers and Local Delivery",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.5116
+    },
+    {
+     "category": "naics_491110",
+     "title": "Postal Service",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4787
+    },
+    {
+     "category": "naics_561431",
+     "title": "Private Mail Centers",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4239
+    },
+    {
+     "category": "naics_561439",
+     "title": "Other Business Service Centers (including Copy Shops)",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3746
+    }
+   ],
+   "best_similarity": 0.7335,
+   "label_rank": 1,
+   "acceptable_rank": 1,
+   "judge": {
+    "reasoning": "The purchase is for courier deliveries, which directly matches courier and express delivery services rather than postal service or local messengers. This is a specific service category, so the best fit is clear.",
+    "chosen_category": "naics_492110",
+    "confidence": 0.98
+   }
+  },
+  {
+   "id": "spend_044",
+   "split": "dev",
+   "description": "broadband internet subscription",
+   "label": "naics_517311",
+   "alt_labels": [],
+   "review": false,
+   "candidates": [
+    {
+     "category": "naics_515210",
+     "title": "Cable and Other Subscription Programming",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.5778
+    },
+    {
+     "category": "naics_517410",
+     "title": "Satellite Telecommunications",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3958
+    },
+    {
+     "category": "naics_519130",
+     "title": "Internet Publishing and Broadcasting and Web Search Portals",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3894
+    },
+    {
+     "category": "naics_517911",
+     "title": "Telecommunications Resellers",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3839
+    },
+    {
+     "category": "naics_517919",
+     "title": "All Other Telecommunications",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.375
+    }
+   ],
+   "best_similarity": 0.5778,
+   "label_rank": null,
+   "acceptable_rank": null,
+   "judge": {
+    "reasoning": "A broadband internet subscription is a telecommunications service, but none of the options explicitly covers fixed internet access. The closest available category is the broad catch-all telecommunications option rather than cable programming or internet media/publishing.",
+    "chosen_category": "naics_517919",
+    "confidence": 0.44
+   }
+  },
+  {
+   "id": "spend_045",
+   "split": "dev",
+   "description": "POS terminal rental",
+   "label": "naics_532420",
+   "alt_labels": [],
+   "review": false,
+   "candidates": [
+    {
+     "category": "naics_334118",
+     "title": "Computer Terminal and Other Computer Peripheral Equipment Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.5237
+    },
+    {
+     "category": "naics_532111",
+     "title": "Passenger Car Rental",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4842
+    },
+    {
+     "category": "naics_532310",
+     "title": "General Rental Centers",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.483
+    },
+    {
+     "category": "naics_532210",
+     "title": "Consumer Electronics and Appliances Rental",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4647
+    },
+    {
+     "category": "naics_532112",
+     "title": "Passenger Car Leasing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4503
+    }
+   ],
+   "best_similarity": 0.5237,
+   "label_rank": null,
+   "acceptable_rank": null,
+   "judge": {
+    "reasoning": "A POS terminal rental is a rental of electronic equipment, not a car rental or manufacturing activity. Among the options, the general equipment rental category is the closest fit, though the description is still somewhat broad and not specific to POS terminals.",
+    "chosen_category": "naics_532310",
+    "confidence": 0.56
+   }
+  },
+  {
+   "id": "spend_046",
+   "split": "dev",
+   "description": "staff uniforms",
+   "label": "naics_315220",
+   "alt_labels": [
+    "naics_315240",
+    "naics_315280"
+   ],
+   "review": true,
+   "candidates": [
+    {
+     "category": "naics_448140",
+     "title": "Family Clothing Stores",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4125
+    },
+    {
+     "category": "naics_448190",
+     "title": "Other Clothing Stores",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3811
+    },
+    {
+     "category": "naics_561612",
+     "title": "Security Guards and Patrol Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3727
+    },
+    {
+     "category": "naics_448110",
+     "title": "Men's Clothing Stores",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3616
+    },
+    {
+     "category": "naics_532281",
+     "title": "Formal Wear and Costume Rental",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3601
+    }
+   ],
+   "best_similarity": 0.4125,
+   "label_rank": null,
+   "acceptable_rank": null,
+   "judge": {
+    "reasoning": "The purchase is for staff uniforms, which are clothing items. Among the candidates, only the clothing-store categories are relevant, but none specifically covers uniforms; 'Other Clothing Stores' is the broadest fit. ",
+    "chosen_category": "naics_448190",
+    "confidence": 0.32
+   }
+  },
+  {
+   "id": "spend_050",
+   "split": "dev",
+   "description": "sundry expenses",
+   "label": null,
+   "alt_labels": [],
+   "review": false,
+   "candidates": [
+    {
+     "category": "naics_562998",
+     "title": "All Other Miscellaneous Waste Management Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4886
+    },
+    {
+     "category": "naics_424990",
+     "title": "Other Miscellaneous Nondurable Goods Merchant Wholesalers",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4832
+    },
+    {
+     "category": "naics_812990",
+     "title": "All Other Personal Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4789
+    },
+    {
+     "category": "naics_523999",
+     "title": "Miscellaneous Financial Investment Activities",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4774
+    },
+    {
+     "category": "naics_423990",
+     "title": "Other Miscellaneous Durable Goods Merchant Wholesalers",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4738
+    }
+   ],
+   "best_similarity": 0.4886,
+   "label_rank": null,
+   "acceptable_rank": null,
+   "judge": {
+    "reasoning": "\"Sundry expenses\" is too vague to identify a specific good or service, and it does not clearly indicate waste management, wholesale goods, personal services, or financial services. None of the candidate categories is a reliable match.",
+    "chosen_category": null,
+    "confidence": 0.08
+   }
+  },
+  {
+   "id": "spend_051",
+   "split": "dev",
+   "description": "management fee",
+   "label": null,
+   "alt_labels": [],
+   "review": false,
+   "candidates": [
+    {
+     "category": "naics_523920",
+     "title": "Portfolio Management",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4648
+    },
+    {
+     "category": "naics_541513",
+     "title": "Computer Facilities Management Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4227
+    },
+    {
+     "category": "naics_531312",
+     "title": "Nonresidential Property Managers",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4126
+    },
+    {
+     "category": "naics_523999",
+     "title": "Miscellaneous Financial Investment Activities",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4124
+    },
+    {
+     "category": "naics_531311",
+     "title": "Residential Property Managers",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4074
+    }
+   ],
+   "best_similarity": 0.4648,
+   "label_rank": null,
+   "acceptable_rank": null,
+   "judge": {
+    "reasoning": "“Management fee” is too vague to clearly indicate portfolio management, property management, or computer facilities management. Without context about what was managed, none of the specific candidates can be matched confidently.",
+    "chosen_category": null,
+    "confidence": 0.12
+   }
+  },
+  {
+   "id": "spend_053",
+   "split": "dev",
+   "description": "stuff for the kitchen",
+   "label": null,
+   "alt_labels": [],
+   "review": false,
+   "candidates": [
+    {
+     "category": "naics_332215",
+     "title": "Metal Kitchen Cookware, Utensil, Cutlery, and Flatware (except Precious) Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4465
+    },
+    {
+     "category": "naics_337110",
+     "title": "Wood Kitchen Cabinet and Countertop Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3995
+    },
+    {
+     "category": "naics_443141",
+     "title": "Household Appliance Stores",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3795
+    },
+    {
+     "category": "naics_811411",
+     "title": "Home and Garden Equipment Repair and Maintenance",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3426
+    },
+    {
+     "category": "naics_442299",
+     "title": "All Other Home Furnishings Stores",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3386
+    }
+   ],
+   "best_similarity": 0.4465,
+   "label_rank": null,
+   "acceptable_rank": null,
+   "judge": {
+    "reasoning": "\"Stuff for the kitchen\" is too vague to identify a specific product or service category. It could refer to cookware, cabinets, appliances, furnishings, or repair services, so none of the candidates is a clear match.",
+    "chosen_category": null,
+    "confidence": 0.14
+   }
+  }
+ ],
+ "usage": [
+  {
+   "prompt_tokens": 5,
+   "total_tokens": 5
+  },
+  {
+   "input_tokens": 404,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 90,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 494
+  },
+  {
+   "prompt_tokens": 2,
+   "total_tokens": 2
+  },
+  {
+   "input_tokens": 395,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 63,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 458
+  },
+  {
+   "prompt_tokens": 4,
+   "total_tokens": 4
+  },
+  {
+   "input_tokens": 403,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 74,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 477
+  },
+  {
+   "prompt_tokens": 3,
+   "total_tokens": 3
+  },
+  {
+   "input_tokens": 420,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 93,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 513
+  },
+  {
+   "prompt_tokens": 3,
+   "total_tokens": 3
+  },
+  {
+   "input_tokens": 401,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 82,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 483
+  },
+  {
+   "prompt_tokens": 3,
+   "total_tokens": 3
+  },
+  {
+   "input_tokens": 410,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 72,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 482
+  },
+  {
+   "prompt_tokens": 9,
+   "total_tokens": 9
+  },
+  {
+   "input_tokens": 419,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 67,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 486
+  },
+  {
+   "prompt_tokens": 2,
+   "total_tokens": 2
+  },
+  {
+   "input_tokens": 393,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 61,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 454
+  },
+  {
+   "prompt_tokens": 2,
+   "total_tokens": 2
+  },
+  {
+   "input_tokens": 416,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 70,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 486
+  },
+  {
+   "prompt_tokens": 4,
+   "total_tokens": 4
+  },
+  {
+   "input_tokens": 413,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 72,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 485
+  },
+  {
+   "prompt_tokens": 2,
+   "total_tokens": 2
+  },
+  {
+   "input_tokens": 392,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 72,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 464
+  },
+  {
+   "prompt_tokens": 4,
+   "total_tokens": 4
+  },
+  {
+   "input_tokens": 401,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 74,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 475
+  },
+  {
+   "prompt_tokens": 3,
+   "total_tokens": 3
+  },
+  {
+   "input_tokens": 409,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 70,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 479
+  },
+  {
+   "prompt_tokens": 4,
+   "total_tokens": 4
+  },
+  {
+   "input_tokens": 411,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 71,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 482
+  },
+  {
+   "prompt_tokens": 3,
+   "total_tokens": 3
+  },
+  {
+   "input_tokens": 411,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 71,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 482
+  },
+  {
+   "prompt_tokens": 5,
+   "total_tokens": 5
+  },
+  {
+   "input_tokens": 404,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 65,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 469
+  },
+  {
+   "prompt_tokens": 4,
+   "total_tokens": 4
+  },
+  {
+   "input_tokens": 428,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 70,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 498
+  },
+  {
+   "prompt_tokens": 2,
+   "total_tokens": 2
+  },
+  {
+   "input_tokens": 394,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 78,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 472
+  },
+  {
+   "prompt_tokens": 3,
+   "total_tokens": 3
+  },
+  {
+   "input_tokens": 394,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 87,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 481
+  },
+  {
+   "prompt_tokens": 4,
+   "total_tokens": 4
+  },
+  {
+   "input_tokens": 402,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 99,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 501
+  },
+  {
+   "prompt_tokens": 3,
+   "total_tokens": 3
+  },
+  {
+   "input_tokens": 402,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 65,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 467
+  },
+  {
+   "prompt_tokens": 5,
+   "total_tokens": 5
+  },
+  {
+   "input_tokens": 400,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 68,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 468
+  },
+  {
+   "prompt_tokens": 3,
+   "total_tokens": 3
+  },
+  {
+   "input_tokens": 400,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 74,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 474
+  },
+  {
+   "prompt_tokens": 2,
+   "total_tokens": 2
+  },
+  {
+   "input_tokens": 396,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 69,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 465
+  },
+  {
+   "prompt_tokens": 3,
+   "total_tokens": 3
+  },
+  {
+   "input_tokens": 414,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 69,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 483
+  },
+  {
+   "prompt_tokens": 2,
+   "total_tokens": 2
+  },
+  {
+   "input_tokens": 396,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 61,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 457
+  },
+  {
+   "prompt_tokens": 4,
+   "total_tokens": 4
+  },
+  {
+   "input_tokens": 423,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 67,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 490
+  }
+ ]
+}

@@ -21,6 +21,62 @@
       "reason": "a comment naming OPENAI_TIMEOUT_S, the OpenAI timeout in seconds",
       "reviewed_by": "Lin Xiang Hong",
       "reviewed_on": "2026-11-02"
+    },
+    {
+      "path": "data/epa_supply_chain_factors_v1_3_0.json",
+      "figure": "0.02",
+      "reason": "US EPA supply-chain emission factor values (kg CO2e per 2022 USD) copied from the published CSV by --export and checked by `make verify-epa`; equals a peer figure by coincidence, is not one",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-15"
+    },
+    {
+      "path": "data/epa_supply_chain_factors_v1_3_0.json",
+      "figure": "0.11",
+      "reason": "US EPA supply-chain emission factor values (kg CO2e per 2022 USD) copied from the published CSV by --export and checked by `make verify-epa`; equals a peer figure by coincidence, is not one",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-15"
+    },
+    {
+      "path": "data/epa_supply_chain_factors_v1_3_0.json",
+      "figure": "0.13",
+      "reason": "US EPA supply-chain emission factor values (kg CO2e per 2022 USD) copied from the published CSV by --export and checked by `make verify-epa`; equals a peer figure by coincidence, is not one",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-15"
+    },
+    {
+      "path": "data/epa_supply_chain_factors_v1_3_0.json",
+      "figure": "0.2",
+      "reason": "US EPA supply-chain emission factor values (kg CO2e per 2022 USD) copied from the published CSV by --export and checked by `make verify-epa`; equals a peer figure by coincidence, is not one",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-15"
+    },
+    {
+      "path": "data/epa_supply_chain_factors_v1_3_0.json",
+      "figure": "0.36",
+      "reason": "US EPA supply-chain emission factor values (kg CO2e per 2022 USD) copied from the published CSV by --export and checked by `make verify-epa`; equals a peer figure by coincidence, is not one",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-15"
+    },
+    {
+      "path": "data/epa_supply_chain_factors_v1_3_0.json",
+      "figure": "0.5",
+      "reason": "US EPA supply-chain emission factor values (kg CO2e per 2022 USD) copied from the published CSV by --export and checked by `make verify-epa`; equals a peer figure by coincidence, is not one",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-15"
+    },
+    {
+      "path": "data/evals/runs/spend_dev_20261216T071217Z.json",
+      "figure": "0.36",
+      "reason": "A measured model output: the judge's self-reported confidence for the item 'staff uniforms' in the spend-matching eval run. Equals a peer figure by coincidence, is not one",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-16"
+    },
+    {
+      "path": "data/evals/runs/spend_dev_20261216T100025Z.json",
+      "figure": "0.36",
+      "reason": "A measured model output: the judge's self-reported confidence for the item 'staff uniforms' in the spend-matching eval run. Equals a peer figure by coincidence, is not one",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-16"
     }
   ]
 }

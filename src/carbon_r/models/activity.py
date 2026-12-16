@@ -29,7 +29,7 @@ from pydantic import BaseModel, ConfigDict, Field
 # What is being consumed. Not the same as a factor category: `diesel` and `petrol` are
 # both read off one fuel-card statement and each needs its own factor row, while the
 # `kind` is what the document says was bought.
-ActivityKind = Literal["electricity", "lpg", "diesel", "petrol"]
+ActivityKind = Literal["electricity", "lpg", "diesel", "petrol", "purchased_goods_services"]
 
 # The unit each kind is measured in on the documents this project reads. Checked at
 # construction, so an activity cannot claim to be litres of electricity.
@@ -38,6 +38,8 @@ KIND_UNITS: dict[str, str] = {
     "lpg": "kg",
     "diesel": "litres",
     "petrol": "litres",
+    # Spend-based Scope 3: the amount is US dollars, after `convert_currency`.
+    "purchased_goods_services": "USD",
 }
 
 

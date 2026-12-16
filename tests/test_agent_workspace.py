@@ -9,6 +9,7 @@ test in `test_agent_toolspec.py` are the ones that should fail.
 import json
 from decimal import Decimal
 
+from carbon_r.agent.session import create_session
 from carbon_r.agent.tools import Toolkit
 from carbon_r.tools.base import ToolResult, error, no_results, ok
 from conftest import ELECTRICITY_ACTIVITY, FACTOR_2024, extract_payload
@@ -335,3 +336,135 @@ def test_a_split_bill_names_each_activitys_year(session):
     assert "act_1 = 4645 kWh of electricity in 2023" in result.message
     assert "act_2 = 4355 kWh of electricity in 2024" in result.message
     assert "one factor per year (2023, 2024)" in result.message
+
+
+# --- spend-based Scope 3 tools (Tier 3 Block 2) -----------------------------------------
+
+
+def _spend_kit(session, *, match, spend=None, logged=None):
+    from carbon_r.tools.base import ok as _ok
+
+    def log(session_id, description, result, **context):
+        if logged is not None:
+            logged.append((session_id, description, result.status, context))
+        return _ok({}, "logged")
+
+    return Toolkit(
+        session,
+        match_category=lambda description: match,
+        spend=spend or (lambda *a, **k: _ok({}, "x")),
+        log_spend=log,
+    )
+
+
+def _matched():
+    from carbon_r.tools.base import ok as _ok
+
+    return _ok(
+        {
+            "chosen_category": "naics_311211",
+            "confidence": 0.93,
+            "factor": {"category": "naics_311211", "factor": "0.55"},
+        },
+        "matched",
+    )
+
+
+def _spend_ok(description, amount, currency, spent_on):
+    from carbon_r.tools.base import ok as _ok
+
+    activity = {
+        "kind": "purchased_goods_services",
+        "amount": "750.00",
+        "unit": "USD",
+        "source_field": "spend: flour",
+    }
+    return _ok({"activity": activity, "fx": {"rate": "0.75"}}, "S$ to US$")
+
+
+SPEND_ARGS = (
+    '{"description": "flour", "amount": "1000", "currency": "SGD", "spent_on": "2025-03-03"}'
+)
+
+
+def test_a_matched_spend_is_stored_under_handles_the_calculation_can_use():
+    session = create_session()
+    kit = _spend_kit(session, match=_matched(), spend=_spend_ok)
+    result = kit.dispatch("match_spend_item", SPEND_ARGS)
+    assert result.status == "ok"
+    ref, factor_ref = result.data["activity_ref"], result.data["factor_ref"]
+    assert session.activities[ref]["unit"] == "USD"
+    assert session.activities[ref]["document_id"] == "spend_item"
+    assert session.factors[factor_ref]["category"] == "naics_311211"
+
+
+def test_an_item_put_back_is_returned_and_logged_and_stores_nothing():
+    from carbon_r.tools.base import no_results
+
+    session = create_session()
+    logged: list = []
+    kit = _spend_kit(session, match=no_results("Please categorise this item"), logged=logged)
+    result = kit.dispatch("match_spend_item", SPEND_ARGS)
+    assert result.status == "no_results"
+    assert session.activities == {} and session.factors == {}
+    assert logged and logged[0][2] == "no_results"
+
+
+def test_the_log_records_the_session_and_the_users_amount():
+    session = create_session()
+    logged: list = []
+    kit = _spend_kit(session, match=_matched(), spend=_spend_ok, logged=logged)
+    kit.dispatch("match_spend_item", SPEND_ARGS)
+    session_id, description, status, context = logged[0]
+    assert session_id == session.session_id and description == "flour"
+    assert context["amount"] == Decimal("1000") and context["currency"] == "SGD"
+
+
+def test_a_log_failure_never_changes_the_answer():
+    from carbon_r.tools.base import error as _error
+
+    session = create_session()
+    kit = Toolkit(
+        session,
+        match_category=lambda d: _matched(),
+        spend=_spend_ok,
+        log_spend=lambda *a, **k: _error("db down"),
+    )
+    assert kit.dispatch("match_spend_item", SPEND_ARGS).status == "ok"
+
+
+def test_a_bad_amount_or_date_is_an_error_not_a_guess():
+    kit = _spend_kit(create_session(), match=_matched(), spend=_spend_ok)
+    bad_amount = SPEND_ARGS.replace('"1000"', '"S$1,000"')
+    bad_date = SPEND_ARGS.replace("2025-03-03", "last Tuesday")
+    assert kit.dispatch("match_spend_item", bad_amount).status == "error"
+    assert kit.dispatch("match_spend_item", bad_date).status == "error"
+
+
+def test_allocation_needs_a_calculation_the_session_holds():
+    kit = _spend_kit(create_session(), match=_matched())
+    result = kit.dispatch(
+        "allocate_scope3",
+        '{"calculation_ref": "calc_9", "contract_revenue_sgd": "1", '
+        '"total_revenue_sgd": "2", "share_source": "user"}',
+    )
+    assert result.status == "error" and "calc_9" in result.message
+
+
+def test_allocation_carries_the_calculations_disclosures():
+    session = create_session()
+    session.calculations["calc_1"] = {
+        "scopes": [3],
+        "kg_co2e": "399.000",
+        "kg_co2e_exact": "399",
+        "disclosures": {"spend_based": True, "dollar_year_unadjusted": True, "not_assured": True},
+    }
+    kit = _spend_kit(session, match=_matched())
+    result = kit.dispatch(
+        "allocate_scope3",
+        '{"calculation_ref": "calc_1", "contract_revenue_sgd": "40000", '
+        '"total_revenue_sgd": "160000", "share_source": "user"}',
+    )
+    assert result.status == "ok"
+    assert result.data["allocated_kg_co2e"] == "99.750"
+    assert any("spend-based" in s for s in result.data["required_disclosures"])
