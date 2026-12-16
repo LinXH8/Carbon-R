@@ -164,20 +164,20 @@ def summary(confidence, wrong=0, put_back=0, non_matched=0, categorisable=46, fl
 def test_a_wrong_match_costs_five_and_a_put_back_costs_one():
     from eval_spend import cost
 
-    assert cost(summary(0.9, wrong=1, put_back=2)) == 7
-    assert cost(summary(0.9, put_back=3, non_matched=1)) == 8  # a vague item matched is bad
+    assert cost(summary(0.91, wrong=1, put_back=2)) == 7
+    assert cost(summary(0.91, put_back=3, non_matched=1)) == 8  # a vague item matched is bad
 
 
 def test_exact_acceptable_and_correct_put_backs_of_vague_items_cost_nothing():
     from eval_spend import cost
 
-    assert cost(summary(0.9)) == 0
+    assert cost(summary(0.91)) == 0
 
 
 def test_the_baseline_is_putting_back_every_categorisable_item():
     from eval_spend import baseline_cost
 
-    assert baseline_cost(summary(0.9, categorisable=46)) == 46
+    assert baseline_cost(summary(0.91, categorisable=46)) == 46
 
 
 def test_the_lowest_cost_wins_and_a_tie_goes_to_the_stricter_confidence():
@@ -186,14 +186,14 @@ def test_the_lowest_cost_wins_and_a_tie_goes_to_the_stricter_confidence():
     sweep = [
         summary(0.75, wrong=2, put_back=2),  # 12
         summary(0.85, wrong=1, put_back=7),  # 12, ties with 0.75
-        summary(0.90, wrong=1, put_back=7),  # 12, ties again, and is the strictest
+        summary(0.91, wrong=1, put_back=7),  # 12, ties again, and is the strictest
         summary(0.95, put_back=14),  # 14
     ]
-    assert pick(sweep, 0.30)["confidence"] == 0.90
+    assert pick(sweep, 0.30)["confidence"] == 0.91
 
 
 def test_only_rows_at_the_fixed_floor_are_considered():
     from eval_spend import pick
 
-    sweep = [summary(0.6, floor=0.0), summary(0.9, wrong=1, floor=0.30)]
-    assert pick(sweep, 0.30)["confidence"] == 0.9
+    sweep = [summary(0.6, floor=0.0), summary(0.91, wrong=1, floor=0.30)]
+    assert pick(sweep, 0.30)["confidence"] == 0.91

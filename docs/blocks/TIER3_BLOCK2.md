@@ -251,6 +251,35 @@ been run on the pool with this rule or on the holdout. The rule, fixed here firs
   is run **once**, for matching and for the ledger total, and reported whatever it shows, with
   the same cost computed on it. The pool figures are tuning results and are labelled so.
 
+## The retune: result on the pool
+
+Run once, after the rule above was committed (`110130b`): `spend_pool_20261216T112940Z.json`,
+the 54-item pool (46 categorisable, 8 vague), top 10 candidates, floor 0.30. These are **tuning
+results**, not held-out ones.
+
+| Confidence | Exact | Acceptable | Wrong | Put back | Vague matched | Cost |
+|---|---|---|---|---|---|---|
+| 0.55 | 32 | 2 | 9 | 3 | 1 | 53 |
+| 0.60 | 32 | 2 | 8 | 4 | 1 | 49 |
+| 0.70 | 31 | 2 | 8 | 5 | 1 | 50 |
+| 0.75 | 31 | 1 | 4 | 10 | 1 | 35 |
+| 0.80 | 29 | 1 | 4 | 12 | 1 | 37 |
+| 0.85 | 28 | 1 | 3 | 14 | 0 | 29 |
+| **0.90** | **25** | 1 | **1** | 19 | 0 | **24** |
+| 0.95 | 19 | 1 | 0 | 26 | 0 | 26 |
+
+- **The rule selects 0.90, the value already in place.** The retune confirms it; it does not
+  change it. The adequacy check passes: the cost of 24 is 48% below the baseline of 46 (putting
+  back every categorisable item), against the required 25%.
+- **What 0.90 costs is plain in the table.** Of 46 categorisable items, 19 are put back; the
+  looser settings buy more exact matches at the price of 3 to 9 wrong ones. With a wrong match
+  weighted at 5, the strict end wins, and at 0.95 the cost starts to rise again.
+- **Before any threshold:** the author's label was among the 10 candidates for 40 of 46 items,
+  and the judge picked it or an alternate for 35 of 46. The limit on this data is the judge's
+  confidence, not retrieval.
+- `TUNED_ON` is now `("dev", "test")`, which opens the holdout gate. The holdout is run once,
+  next, and reported whatever it shows.
+
 ## The label review
 
 The author reviewed the seven labels flagged `REVIEW` on 2026-12-16 and changed the worksheet,

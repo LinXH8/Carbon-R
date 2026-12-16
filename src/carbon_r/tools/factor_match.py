@@ -57,8 +57,9 @@ CONFIDENCE_THRESHOLD = 0.90
 THRESHOLDS_FROZEN = True
 # The splits the values above were chosen on. A split listed here is not held out: results on
 # it are tuning results. Once `test` has been seen (it was, 2026-12-16: 10 of 23 exact against
-# dev's 15) it can only join the tuning pool, and a fresh `holdout` split is the held-out one.
-TUNED_ON: tuple[str, ...] = ("dev",)
+# dev's 15) it joined the tuning pool, and a fresh `holdout` split is the held-out one. The
+# pool sweep (spend_pool_20261216T112940Z) kept confidence 0.90 under the pre-registered rule.
+TUNED_ON: tuple[str, ...] = ("dev", "test")
 
 
 def split_gate(split: str) -> str | None:
