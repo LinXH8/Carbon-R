@@ -77,6 +77,20 @@
       "reason": "A measured model output: the judge's self-reported confidence for the item 'staff uniforms' in the spend-matching eval run. Equals a peer figure by coincidence, is not one",
       "reviewed_by": "Lin Xiang Hong",
       "reviewed_on": "2026-12-16"
+    },
+    {
+      "path": "data/evals/runs/spend_test_20261216T103254Z.json",
+      "figure": "0.9",
+      "reason": "A measured model output: the judge's self-reported confidence (0.90) for the item 'uniform laundry service' in the spend-matching test run. Equals a peer figure by coincidence, is not one",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-16"
+    },
+    {
+      "path": "data/evals/runs/spend_test_20261216T103254Z.json",
+      "figure": "552",
+      "reason": "A measured count in the spend-matching test run (an API token-usage figure). Equals a peer figure by coincidence, is not one",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-16"
     }
   ]
 }

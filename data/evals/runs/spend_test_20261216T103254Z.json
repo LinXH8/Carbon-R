@@ -1,0 +1,2977 @@
+{
+ "eval": "spend_matching",
+ "split": "test",
+ "run_at": "2026-12-16T10:32:54.124802+00:00",
+ "git": {
+  "commit": "800ad1d1f29be0972eb50c347b0f5513c182c1e6",
+  "dirty": false
+ },
+ "key_sha256": "bf8df2a86fff550ae5c8bc200ab538599466a0a133afb6dc324f455bcf9586ae",
+ "top_k": 10,
+ "embedding_model": "text-embedding-3-small",
+ "judge_model": "gpt-5.4-mini-2026-03-17",
+ "judge_fingerprint": "45ce1cbc767da6de",
+ "thresholds": {
+  "floor": 0.3,
+  "confidence": 0.9,
+  "frozen": true
+ },
+ "retrieval": {
+  "categorisable": 23,
+  "label_at_1": 7,
+  "label_in_k": 21,
+  "acceptable_at_1": 9,
+  "acceptable_in_k": 21,
+  "judge_exact": 16,
+  "judge_acceptable": 17
+ },
+ "at_shipped_thresholds": {
+  "floor": 0.3,
+  "confidence": 0.9,
+  "categorisable": 23,
+  "exact": 10,
+  "acceptable": 1,
+  "wrong": 1,
+  "put_back": 11,
+  "not_categorisable": 4,
+  "non_put_back": 4,
+  "non_matched": 0
+ },
+ "sweep": null,
+ "rows": [
+  {
+   "id": "spend_003",
+   "split": "test",
+   "description": "frozen chicken wings",
+   "label": "naics_311615",
+   "alt_labels": [],
+   "review": false,
+   "candidates": [
+    {
+     "category": "naics_424420",
+     "title": "Packaged Frozen Food Merchant Wholesalers",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.421
+    },
+    {
+     "category": "naics_311412",
+     "title": "Frozen Specialty Food Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4159
+    },
+    {
+     "category": "naics_312113",
+     "title": "Ice Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4016
+    },
+    {
+     "category": "naics_311813",
+     "title": "Frozen Cakes, Pies, and Other Pastries Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3977
+    },
+    {
+     "category": "naics_311520",
+     "title": "Ice Cream and Frozen Dessert Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3872
+    },
+    {
+     "category": "naics_311615",
+     "title": "Poultry Processing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3536
+    },
+    {
+     "category": "naics_112320",
+     "title": "Broilers and Other Meat Type Chicken Production",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.344
+    },
+    {
+     "category": "naics_112390",
+     "title": "Other Poultry Production",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3248
+    },
+    {
+     "category": "naics_112340",
+     "title": "Poultry Hatcheries",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.315
+    },
+    {
+     "category": "naics_311411",
+     "title": "Frozen Fruit, Juice, and Vegetable Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3096
+    }
+   ],
+   "best_similarity": 0.421,
+   "label_rank": 6,
+   "acceptable_rank": 6,
+   "judge": {
+    "reasoning": "Frozen chicken wings are a poultry meat product that has been processed and frozen for sale, which best matches poultry processing rather than live chicken production or generic frozen food wholesaling.",
+    "chosen_category": "naics_311615",
+    "confidence": 0.94
+   }
+  },
+  {
+   "id": "spend_004",
+   "split": "test",
+   "description": "pork belly",
+   "label": "naics_311611",
+   "alt_labels": [
+    "naics_311612"
+   ],
+   "review": false,
+   "candidates": [
+    {
+     "category": "naics_112210",
+     "title": "Hog and Pig Farming",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4214
+    },
+    {
+     "category": "naics_311612",
+     "title": "Meat Processed from Carcasses",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3261
+    },
+    {
+     "category": "naics_445210",
+     "title": "Meat Markets",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3201
+    },
+    {
+     "category": "naics_311615",
+     "title": "Poultry Processing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3088
+    },
+    {
+     "category": "naics_112390",
+     "title": "Other Poultry Production",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3003
+    },
+    {
+     "category": "naics_311613",
+     "title": "Rendering and Meat Byproduct Processing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.2957
+    },
+    {
+     "category": "naics_311991",
+     "title": "Perishable Prepared Food Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.2735
+    },
+    {
+     "category": "naics_311611",
+     "title": "Animal (except Poultry) Slaughtering",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.2735
+    },
+    {
+     "category": "naics_112320",
+     "title": "Broilers and Other Meat Type Chicken Production",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.2687
+    },
+    {
+     "category": "naics_114111",
+     "title": "Finfish Fishing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.264
+    }
+   ],
+   "best_similarity": 0.4214,
+   "label_rank": 8,
+   "acceptable_rank": 2,
+   "judge": {
+    "reasoning": "Pork belly is a specific pork meat cut, so it most directly fits a meat retail/market purchase rather than farming or processing. Among the candidates, Meat Markets is the best match for buying pork belly as a food item.",
+    "chosen_category": "naics_445210",
+    "confidence": 0.72
+   }
+  },
+  {
+   "id": "spend_005",
+   "split": "test",
+   "description": "frozen prawns",
+   "label": "naics_311710",
+   "alt_labels": [],
+   "review": false,
+   "candidates": [
+    {
+     "category": "naics_424420",
+     "title": "Packaged Frozen Food Merchant Wholesalers",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4768
+    },
+    {
+     "category": "naics_114112",
+     "title": "Shellfish Fishing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.399
+    },
+    {
+     "category": "naics_311813",
+     "title": "Frozen Cakes, Pies, and Other Pastries Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3964
+    },
+    {
+     "category": "naics_311412",
+     "title": "Frozen Specialty Food Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3932
+    },
+    {
+     "category": "naics_312113",
+     "title": "Ice Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3879
+    },
+    {
+     "category": "naics_311710",
+     "title": "Seafood Product Preparation and Packaging",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.387
+    },
+    {
+     "category": "naics_114111",
+     "title": "Finfish Fishing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.37
+    },
+    {
+     "category": "naics_112512",
+     "title": "Shellfish Farming",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3561
+    },
+    {
+     "category": "naics_445220",
+     "title": "Fish and Seafood Markets",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3526
+    },
+    {
+     "category": "naics_311520",
+     "title": "Ice Cream and Frozen Dessert Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3492
+    }
+   ],
+   "best_similarity": 0.4768,
+   "label_rank": 6,
+   "acceptable_rank": 6,
+   "judge": {
+    "reasoning": "Frozen prawns are a seafood product, and among the candidates the best match is the category for preparing and packaging seafood. The other options are fishing/farming activities or unrelated frozen foods, which do not describe a purchase of frozen prawns as a product.",
+    "chosen_category": "naics_311710",
+    "confidence": 0.92
+   }
+  },
+  {
+   "id": "spend_011",
+   "split": "test",
+   "description": "bean sprouts",
+   "label": "naics_111419",
+   "alt_labels": [
+    "naics_111219"
+   ],
+   "review": false,
+   "candidates": [
+    {
+     "category": "naics_111130",
+     "title": "Dry Pea and Bean Farming",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4416
+    },
+    {
+     "category": "naics_111110",
+     "title": "Soybean Farming",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4057
+    },
+    {
+     "category": "naics_111419",
+     "title": "Other Food Crops Grown Under Cover",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3736
+    },
+    {
+     "category": "naics_111991",
+     "title": "Sugar Beet Farming",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3687
+    },
+    {
+     "category": "naics_111120",
+     "title": "Oilseed (except Soybean) Farming",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3628
+    },
+    {
+     "category": "naics_111992",
+     "title": "Peanut Farming",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3606
+    },
+    {
+     "category": "naics_311224",
+     "title": "Soybean and Other Oilseed Processing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3585
+    },
+    {
+     "category": "naics_424510",
+     "title": "Grain and Field Bean Merchant Wholesalers",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3512
+    },
+    {
+     "category": "naics_111219",
+     "title": "Other Vegetable (except Potato) and Melon Farming",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3364
+    },
+    {
+     "category": "naics_111191",
+     "title": "Oilseed and Grain Combination Farming",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3339
+    }
+   ],
+   "best_similarity": 0.4416,
+   "label_rank": 3,
+   "acceptable_rank": 3,
+   "judge": {
+    "reasoning": "Bean sprouts are a vegetable crop grown under cover or in controlled conditions, not a dry bean crop, soybean, oilseed, or processing/wholesale category. Among the options, the best fit is the broad category for other vegetable crops grown under cover.",
+    "chosen_category": "naics_111419",
+    "confidence": 0.78
+   }
+  },
+  {
+   "id": "spend_014",
+   "split": "test",
+   "description": "white sugar",
+   "label": "naics_311314",
+   "alt_labels": [
+    "naics_311313"
+   ],
+   "review": false,
+   "candidates": [
+    {
+     "category": "naics_311314",
+     "title": "Cane Sugar Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4581
+    },
+    {
+     "category": "naics_311313",
+     "title": "Beet Sugar Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4478
+    },
+    {
+     "category": "naics_111930",
+     "title": "Sugarcane Farming",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3607
+    },
+    {
+     "category": "naics_111991",
+     "title": "Sugar Beet Farming",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3226
+    },
+    {
+     "category": "naics_424450",
+     "title": "Confectionery Merchant Wholesalers",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3076
+    },
+    {
+     "category": "naics_311352",
+     "title": "Confectionery Manufacturing from Purchased Chocolate",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3014
+    },
+    {
+     "category": "naics_311340",
+     "title": "Nonchocolate Confectionery Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.2789
+    },
+    {
+     "category": "naics_311811",
+     "title": "Retail Bakeries",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.2715
+    },
+    {
+     "category": "naics_331222",
+     "title": "Steel Wire Drawing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.2672
+    },
+    {
+     "category": "naics_311812",
+     "title": "Commercial Bakeries",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.2607
+    }
+   ],
+   "best_similarity": 0.4581,
+   "label_rank": 1,
+   "acceptable_rank": 1,
+   "judge": {
+    "reasoning": "White sugar is a refined sugar product, so the relevant category is sugar manufacturing rather than farming, wholesaling, or confectionery/bakery items. Since the product is simply described as white sugar and not explicitly cane or beet sugar, cane sugar manufacturing is the best fit among the candidates but with some uncertainty.",
+    "chosen_category": "naics_311314",
+    "confidence": 0.78
+   }
+  },
+  {
+   "id": "spend_017",
+   "split": "test",
+   "description": "bottled drinking water",
+   "label": "naics_312112",
+   "alt_labels": [],
+   "review": false,
+   "candidates": [
+    {
+     "category": "naics_312112",
+     "title": "Bottled Water Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.7425
+    },
+    {
+     "category": "naics_312111",
+     "title": "Soft Drink Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4999
+    },
+    {
+     "category": "naics_326160",
+     "title": "Plastics Bottle Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4341
+    },
+    {
+     "category": "naics_327213",
+     "title": "Glass Container Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4021
+    },
+    {
+     "category": "naics_221310",
+     "title": "Water Supply and Irrigation Systems",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.402
+    },
+    {
+     "category": "naics_424820",
+     "title": "Wine and Distilled Alcoholic Beverage Merchant Wholesalers",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3746
+    },
+    {
+     "category": "naics_722410",
+     "title": "Drinking Places (Alcoholic Beverages)",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3571
+    },
+    {
+     "category": "naics_312140",
+     "title": "Distilleries",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3501
+    },
+    {
+     "category": "naics_483212",
+     "title": "Inland Water Passenger Transportation",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.333
+    },
+    {
+     "category": "naics_311411",
+     "title": "Frozen Fruit, Juice, and Vegetable Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3241
+    }
+   ],
+   "best_similarity": 0.7425,
+   "label_rank": 1,
+   "acceptable_rank": 1,
+   "judge": {
+    "reasoning": "The purchase is bottled drinking water, which directly corresponds to bottled water production rather than soft drinks, containers, or utility water supply. The best match is the bottled water manufacturing category.",
+    "chosen_category": "naics_312112",
+    "confidence": 0.98
+   }
+  },
+  {
+   "id": "spend_019",
+   "split": "test",
+   "description": "beer kegs",
+   "label": "naics_312120",
+   "alt_labels": [],
+   "review": false,
+   "candidates": [
+    {
+     "category": "naics_312120",
+     "title": "Breweries",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.5482
+    },
+    {
+     "category": "naics_424810",
+     "title": "Beer and Ale Merchant Wholesalers",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.5279
+    },
+    {
+     "category": "naics_445310",
+     "title": "Beer, Wine, and Liquor Stores",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4888
+    },
+    {
+     "category": "naics_722515",
+     "title": "Snack and Nonalcoholic Beverage Bars",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3574
+    },
+    {
+     "category": "naics_325193",
+     "title": "Ethyl Alcohol Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3513
+    },
+    {
+     "category": "naics_327213",
+     "title": "Glass Container Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3345
+    },
+    {
+     "category": "naics_722410",
+     "title": "Drinking Places (Alcoholic Beverages)",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3333
+    },
+    {
+     "category": "naics_424820",
+     "title": "Wine and Distilled Alcoholic Beverage Merchant Wholesalers",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3094
+    },
+    {
+     "category": "naics_312140",
+     "title": "Distilleries",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3082
+    },
+    {
+     "category": "naics_311811",
+     "title": "Retail Bakeries",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3075
+    }
+   ],
+   "best_similarity": 0.5482,
+   "label_rank": 1,
+   "acceptable_rank": 1,
+   "judge": {
+    "reasoning": "\"Beer kegs\" most likely refers to beer sold in keg form, which aligns with beer distribution/wholesale rather than production or a retail store category. Among the options, Beer and Ale Merchant Wholesalers is the best fit because it covers beer commerce in bulk containers like kegs.",
+    "chosen_category": "naics_424810",
+    "confidence": 0.83
+   }
+  },
+  {
+   "id": "spend_020",
+   "split": "test",
+   "description": "fresh noodles from a supplier",
+   "label": "naics_311991",
+   "alt_labels": [],
+   "review": false,
+   "candidates": [
+    {
+     "category": "naics_311824",
+     "title": "Dry Pasta, Dough, and Flour Mixes Manufacturing from Purchased Flour",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.5366
+    },
+    {
+     "category": "naics_424420",
+     "title": "Packaged Frozen Food Merchant Wholesalers",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4394
+    },
+    {
+     "category": "naics_424480",
+     "title": "Fresh Fruit and Vegetable Merchant Wholesalers",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4394
+    },
+    {
+     "category": "naics_424590",
+     "title": "Other Farm Product Raw Material Merchant Wholesalers",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4231
+    },
+    {
+     "category": "naics_311412",
+     "title": "Frozen Specialty Food Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4045
+    },
+    {
+     "category": "naics_333241",
+     "title": "Food Product Machinery Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3979
+    },
+    {
+     "category": "naics_424910",
+     "title": "Farm Supplies Merchant Wholesalers",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3963
+    },
+    {
+     "category": "naics_424460",
+     "title": "Fish and Seafood Merchant Wholesalers",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3868
+    },
+    {
+     "category": "naics_424510",
+     "title": "Grain and Field Bean Merchant Wholesalers",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3783
+    },
+    {
+     "category": "naics_311919",
+     "title": "Other Snack Food Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3691
+    }
+   ],
+   "best_similarity": 0.5366,
+   "label_rank": null,
+   "acceptable_rank": null,
+   "judge": {
+    "reasoning": "The purchase is for fresh noodles, which are a pasta-like food product. Among the options, the closest and most directly related category is dry pasta, dough, and flour mixes manufacturing; the other candidates are wholesalers or unrelated food categories. This is not a perfect fit because the item is fresh noodles from a supplier, but it is the best available match.",
+    "chosen_category": "naics_311824",
+    "confidence": 0.55
+   }
+  },
+  {
+   "id": "spend_021",
+   "split": "test",
+   "description": "hamburger buns",
+   "label": "naics_311812",
+   "alt_labels": [
+    "naics_311811"
+   ],
+   "review": false,
+   "candidates": [
+    {
+     "category": "naics_311811",
+     "title": "Retail Bakeries",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3929
+    },
+    {
+     "category": "naics_311812",
+     "title": "Commercial Bakeries",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3749
+    },
+    {
+     "category": "naics_445291",
+     "title": "Baked Goods Stores",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3297
+    },
+    {
+     "category": "naics_445210",
+     "title": "Meat Markets",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.2901
+    },
+    {
+     "category": "naics_311613",
+     "title": "Rendering and Meat Byproduct Processing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.2704
+    },
+    {
+     "category": "naics_722513",
+     "title": "Limited-Service Restaurants",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.2665
+    },
+    {
+     "category": "naics_722514",
+     "title": "Cafeterias, Grill Buffets, and Buffets",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.2578
+    },
+    {
+     "category": "naics_311821",
+     "title": "Cookie and Cracker Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.2554
+    },
+    {
+     "category": "naics_722511",
+     "title": "Full-Service Restaurants",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.2541
+    },
+    {
+     "category": "naics_424470",
+     "title": "Meat and Meat Product Merchant Wholesalers",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.2515
+    }
+   ],
+   "best_similarity": 0.3929,
+   "label_rank": 2,
+   "acceptable_rank": 1,
+   "judge": {
+    "reasoning": "Hamburger buns are a baked good, and among the options the category that best matches a place or business selling baked bread products is Baked Goods Stores. The manufacturing and restaurant categories are less appropriate because the purchase is specifically buns rather than a meal or wholesale/manufacturing activity.",
+    "chosen_category": "naics_445291",
+    "confidence": 0.74
+   }
+  },
+  {
+   "id": "spend_027",
+   "split": "test",
+   "description": "cling film",
+   "label": "naics_326112",
+   "alt_labels": [
+    "naics_326113"
+   ],
+   "review": false,
+   "candidates": [
+    {
+     "category": "naics_332114",
+     "title": "Custom Roll Forming",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4096
+    },
+    {
+     "category": "naics_326113",
+     "title": "Unlaminated Plastics Film and Sheet (except Packaging) Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.395
+    },
+    {
+     "category": "naics_326112",
+     "title": "Plastics Packaging Film and Sheet (including Laminated) Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3692
+    },
+    {
+     "category": "naics_313320",
+     "title": "Fabric Coating Mills",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3676
+    },
+    {
+     "category": "naics_488991",
+     "title": "Packing and Crating",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3665
+    },
+    {
+     "category": "naics_323113",
+     "title": "Commercial Screen Printing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.366
+    },
+    {
+     "category": "naics_325520",
+     "title": "Adhesive Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3577
+    },
+    {
+     "category": "naics_327332",
+     "title": "Concrete Pipe Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.346
+    },
+    {
+     "category": "naics_314120",
+     "title": "Curtain and Linen Mills",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3451
+    },
+    {
+     "category": "naics_314994",
+     "title": "Rope, Cordage, Twine, Tire Cord, and Tire Fabric Mills",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3446
+    }
+   ],
+   "best_similarity": 0.4096,
+   "label_rank": 3,
+   "acceptable_rank": 2,
+   "judge": {
+    "reasoning": "Cling film is a plastic film used for packaging and food wrap, which matches plastics packaging film and sheet manufacturing. It is not an adhesive or a non-packaging film category.",
+    "chosen_category": "naics_326112",
+    "confidence": 0.97
+   }
+  },
+  {
+   "id": "spend_028",
+   "split": "test",
+   "description": "paper cups",
+   "label": "naics_322219",
+   "alt_labels": [],
+   "review": false,
+   "candidates": [
+    {
+     "category": "naics_327213",
+     "title": "Glass Container Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4388
+    },
+    {
+     "category": "naics_322219",
+     "title": "Other Paperboard Container Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3987
+    },
+    {
+     "category": "naics_322130",
+     "title": "Paperboard Mills",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3782
+    },
+    {
+     "category": "naics_311920",
+     "title": "Coffee and Tea Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3701
+    },
+    {
+     "category": "naics_322220",
+     "title": "Paper Bag and Coated and Treated Paper Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3574
+    },
+    {
+     "category": "naics_322121",
+     "title": "Paper (except Newsprint) Mills",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3396
+    },
+    {
+     "category": "naics_322291",
+     "title": "Sanitary Paper Product Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3384
+    },
+    {
+     "category": "naics_312111",
+     "title": "Soft Drink Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3295
+    },
+    {
+     "category": "naics_722320",
+     "title": "Caterers",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3291
+    },
+    {
+     "category": "naics_332439",
+     "title": "Other Metal Container Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3194
+    }
+   ],
+   "best_similarity": 0.4388,
+   "label_rank": 2,
+   "acceptable_rank": 2,
+   "judge": {
+    "reasoning": "Paper cups are disposable paper-based containers, which best match manufacturing of other paperboard containers rather than paper mills or sanitary paper products. Among the candidates, this is the closest fit for cups used as food/drink containers.",
+    "chosen_category": "naics_322219",
+    "confidence": 0.88
+   }
+  },
+  {
+   "id": "spend_029",
+   "split": "test",
+   "description": "plastic carrier bags",
+   "label": "naics_326111",
+   "alt_labels": [],
+   "review": false,
+   "candidates": [
+    {
+     "category": "naics_326111",
+     "title": "Plastics Bag and Pouch Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.6431
+    },
+    {
+     "category": "naics_326160",
+     "title": "Plastics Bottle Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.531
+    },
+    {
+     "category": "naics_326112",
+     "title": "Plastics Packaging Film and Sheet (including Laminated) Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4762
+    },
+    {
+     "category": "naics_322220",
+     "title": "Paper Bag and Coated and Treated Paper Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4535
+    },
+    {
+     "category": "naics_326113",
+     "title": "Unlaminated Plastics Film and Sheet (except Packaging) Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4514
+    },
+    {
+     "category": "naics_326199",
+     "title": "All Other Plastics Product Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4501
+    },
+    {
+     "category": "naics_326121",
+     "title": "Unlaminated Plastics Profile Shape Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4494
+    },
+    {
+     "category": "naics_423930",
+     "title": "Recyclable Material Merchant Wholesalers",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4406
+    },
+    {
+     "category": "naics_326191",
+     "title": "Plastics Plumbing Fixture Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4319
+    },
+    {
+     "category": "naics_322219",
+     "title": "Other Paperboard Container Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4307
+    }
+   ],
+   "best_similarity": 0.6431,
+   "label_rank": 1,
+   "acceptable_rank": 1,
+   "judge": {
+    "reasoning": "Plastic carrier bags are plastic bags, which directly matches manufacturing of plastics bags and pouches. The other options are for bottles, film/sheet, paper bags, or unrelated plastics products.",
+    "chosen_category": "naics_326111",
+    "confidence": 0.98
+   }
+  },
+  {
+   "id": "spend_030",
+   "split": "test",
+   "description": "kitchen cleaning chemicals",
+   "label": "naics_325612",
+   "alt_labels": [
+    "naics_325611"
+   ],
+   "review": false,
+   "candidates": [
+    {
+     "category": "naics_561720",
+     "title": "Janitorial Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4924
+    },
+    {
+     "category": "naics_561740",
+     "title": "Carpet and Upholstery Cleaning Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.423
+    },
+    {
+     "category": "naics_325611",
+     "title": "Soap and Other Detergent Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3636
+    },
+    {
+     "category": "naics_332215",
+     "title": "Metal Kitchen Cookware, Utensil, Cutlery, and Flatware (except Precious) Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3625
+    },
+    {
+     "category": "naics_812332",
+     "title": "Industrial Launderers",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3541
+    },
+    {
+     "category": "naics_325612",
+     "title": "Polish and Other Sanitation Good Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3456
+    },
+    {
+     "category": "naics_443141",
+     "title": "Household Appliance Stores",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3405
+    },
+    {
+     "category": "naics_339994",
+     "title": "Broom, Brush, and Mop Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3367
+    },
+    {
+     "category": "naics_325320",
+     "title": "Pesticide and Other Agricultural Chemical Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3364
+    },
+    {
+     "category": "naics_722310",
+     "title": "Food Service Contractors",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3361
+    }
+   ],
+   "best_similarity": 0.4924,
+   "label_rank": 6,
+   "acceptable_rank": 3,
+   "judge": {
+    "reasoning": "The purchase is for kitchen cleaning chemicals, which are cleaning/sanitation products rather than services or kitchen equipment. Among the candidates, the best fit is manufacturing of polish and other sanitation goods.",
+    "chosen_category": "naics_325612",
+    "confidence": 0.88
+   }
+  },
+  {
+   "id": "spend_031",
+   "split": "test",
+   "description": "dishwashing liquid",
+   "label": "naics_325611",
+   "alt_labels": [],
+   "review": false,
+   "candidates": [
+    {
+     "category": "naics_325611",
+     "title": "Soap and Other Detergent Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.5204
+    },
+    {
+     "category": "naics_811192",
+     "title": "Car Washes",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4225
+    },
+    {
+     "category": "naics_812332",
+     "title": "Industrial Launderers",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3853
+    },
+    {
+     "category": "naics_812320",
+     "title": "Drycleaning and Laundry Services (except Coin-Operated)",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3637
+    },
+    {
+     "category": "naics_561720",
+     "title": "Janitorial Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.353
+    },
+    {
+     "category": "naics_443141",
+     "title": "Household Appliance Stores",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3405
+    },
+    {
+     "category": "naics_812310",
+     "title": "Coin-Operated Laundries and Drycleaners",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3404
+    },
+    {
+     "category": "naics_325612",
+     "title": "Polish and Other Sanitation Good Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3367
+    },
+    {
+     "category": "naics_311511",
+     "title": "Fluid Milk Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3304
+    },
+    {
+     "category": "naics_312111",
+     "title": "Soft Drink Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3127
+    }
+   ],
+   "best_similarity": 0.5204,
+   "label_rank": 1,
+   "acceptable_rank": 1,
+   "judge": {
+    "reasoning": "Dishwashing liquid is a detergent/cleaning product, which fits soap and other detergent manufacturing better than the unrelated service or appliance categories. It is not specifically a polish or sanitation-goods item, so the detergent category is the best match.",
+    "chosen_category": "naics_325611",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "spend_032",
+   "split": "test",
+   "description": "accounting services",
+   "label": "naics_541211",
+   "alt_labels": [
+    "naics_541219"
+   ],
+   "review": false,
+   "candidates": [
+    {
+     "category": "naics_541219",
+     "title": "Other Accounting Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.8302
+    },
+    {
+     "category": "naics_541213",
+     "title": "Tax Preparation Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.6066
+    },
+    {
+     "category": "naics_541214",
+     "title": "Payroll Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.559
+    },
+    {
+     "category": "naics_561499",
+     "title": "All Other Business Support Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.5131
+    },
+    {
+     "category": "naics_541211",
+     "title": "Offices of Certified Public Accountants",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.5095
+    },
+    {
+     "category": "naics_561611",
+     "title": "Investigation Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4907
+    },
+    {
+     "category": "naics_541310",
+     "title": "Architectural Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4895
+    },
+    {
+     "category": "naics_541618",
+     "title": "Other Management Consulting Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4888
+    },
+    {
+     "category": "naics_541340",
+     "title": "Drafting Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4842
+    },
+    {
+     "category": "naics_541613",
+     "title": "Marketing Consulting Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4824
+    }
+   ],
+   "best_similarity": 0.8302,
+   "label_rank": 5,
+   "acceptable_rank": 1,
+   "judge": {
+    "reasoning": "“Accounting services” directly matches the broad accounting category rather than a more specific service like tax preparation, payroll, or CPA office services. The best fit is the generic other accounting services code.",
+    "chosen_category": "naics_541219",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "spend_033",
+   "split": "test",
+   "description": "uniform laundry service",
+   "label": "naics_812320",
+   "alt_labels": [],
+   "review": false,
+   "candidates": [
+    {
+     "category": "naics_812320",
+     "title": "Drycleaning and Laundry Services (except Coin-Operated)",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.5981
+    },
+    {
+     "category": "naics_812310",
+     "title": "Coin-Operated Laundries and Drycleaners",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.5842
+    },
+    {
+     "category": "naics_812332",
+     "title": "Industrial Launderers",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.5634
+    },
+    {
+     "category": "naics_561720",
+     "title": "Janitorial Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.5095
+    },
+    {
+     "category": "naics_811192",
+     "title": "Car Washes",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4631
+    },
+    {
+     "category": "naics_812331",
+     "title": "Linen Supply",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4384
+    },
+    {
+     "category": "naics_561740",
+     "title": "Carpet and Upholstery Cleaning Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4173
+    },
+    {
+     "category": "naics_423850",
+     "title": "Service Establishment Equipment and Supplies Merchant Wholesalers",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4012
+    },
+    {
+     "category": "naics_315210",
+     "title": "Cut and Sew Apparel Contractors",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3915
+    },
+    {
+     "category": "naics_562998",
+     "title": "All Other Miscellaneous Waste Management Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3888
+    }
+   ],
+   "best_similarity": 0.5981,
+   "label_rank": 1,
+   "acceptable_rank": 1,
+   "judge": {
+    "reasoning": "A uniform laundry service is typically an industrial laundering service for uniforms and similar bulk textile cleaning, which fits industrial launderers better than general drycleaning or coin-operated laundries. The category also aligns more closely than linen supply because the purchase is for cleaning service, not rental/supply of linens.",
+    "chosen_category": "naics_812332",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "spend_034",
+   "split": "test",
+   "description": "pest control",
+   "label": "naics_561710",
+   "alt_labels": [],
+   "review": false,
+   "candidates": [
+    {
+     "category": "naics_561710",
+     "title": "Exterminating and Pest Control Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.6491
+    },
+    {
+     "category": "naics_325320",
+     "title": "Pesticide and Other Agricultural Chemical Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.429
+    },
+    {
+     "category": "naics_812910",
+     "title": "Pet Care (except Veterinary) Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3828
+    },
+    {
+     "category": "naics_541620",
+     "title": "Environmental Consulting Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3721
+    },
+    {
+     "category": "naics_115116",
+     "title": "Farm Management Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3663
+    },
+    {
+     "category": "naics_562910",
+     "title": "Remediation Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.363
+    },
+    {
+     "category": "naics_561730",
+     "title": "Landscaping Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3612
+    },
+    {
+     "category": "naics_561720",
+     "title": "Janitorial Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3573
+    },
+    {
+     "category": "naics_531311",
+     "title": "Residential Property Managers",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3534
+    },
+    {
+     "category": "naics_561740",
+     "title": "Carpet and Upholstery Cleaning Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3467
+    }
+   ],
+   "best_similarity": 0.6491,
+   "label_rank": 1,
+   "acceptable_rank": 1,
+   "judge": {
+    "reasoning": "The purchase description directly refers to pest control, which matches the service category for exterminating and pest control services.",
+    "chosen_category": "naics_561710",
+    "confidence": 0.99
+   }
+  },
+  {
+   "id": "spend_035",
+   "split": "test",
+   "description": "rubbish collection",
+   "label": "naics_562111",
+   "alt_labels": [],
+   "review": false,
+   "candidates": [
+    {
+     "category": "naics_562119",
+     "title": "Other Waste Collection",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.6784
+    },
+    {
+     "category": "naics_562111",
+     "title": "Solid Waste Collection",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.671
+    },
+    {
+     "category": "naics_562112",
+     "title": "Hazardous Waste Collection",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.5828
+    },
+    {
+     "category": "naics_562998",
+     "title": "All Other Miscellaneous Waste Management Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4728
+    },
+    {
+     "category": "naics_562212",
+     "title": "Solid Waste Landfill",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4275
+    },
+    {
+     "category": "naics_561440",
+     "title": "Collection Agencies",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4263
+    },
+    {
+     "category": "naics_423930",
+     "title": "Recyclable Material Merchant Wholesalers",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3945
+    },
+    {
+     "category": "naics_562213",
+     "title": "Solid Waste Combustors and Incinerators",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3926
+    },
+    {
+     "category": "naics_562211",
+     "title": "Hazardous Waste Treatment and Disposal",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3738
+    },
+    {
+     "category": "naics_484210",
+     "title": "Used Household and Office Goods Moving",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3718
+    }
+   ],
+   "best_similarity": 0.6784,
+   "label_rank": 2,
+   "acceptable_rank": 2,
+   "judge": {
+    "reasoning": "“Rubbish collection” refers to municipal or commercial collection of non-hazardous solid waste, which matches solid waste collection best. It is not hazardous waste, landfill, or a more general waste-management service.",
+    "chosen_category": "naics_562111",
+    "confidence": 0.97
+   }
+  },
+  {
+   "id": "spend_036",
+   "split": "test",
+   "description": "printing of menus",
+   "label": "naics_323111",
+   "alt_labels": [],
+   "review": false,
+   "candidates": [
+    {
+     "category": "naics_323117",
+     "title": "Books Printing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.5727
+    },
+    {
+     "category": "naics_323120",
+     "title": "Support Activites for Printing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.5485
+    },
+    {
+     "category": "naics_325910",
+     "title": "Printing Ink Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.545
+    },
+    {
+     "category": "naics_323111",
+     "title": "Commercial Printing (except Screen and Books)",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.5229
+    },
+    {
+     "category": "naics_323113",
+     "title": "Commercial Screen Printing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.5183
+    },
+    {
+     "category": "naics_424110",
+     "title": "Printing and Writing Paper Merchant Wholesalers",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4704
+    },
+    {
+     "category": "naics_541430",
+     "title": "Graphic Design Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4205
+    },
+    {
+     "category": "naics_339950",
+     "title": "Sign Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4201
+    },
+    {
+     "category": "naics_334412",
+     "title": "Bare Printed Circuit Board Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4081
+    },
+    {
+     "category": "naics_333244",
+     "title": "Printing Machinery and Equipment Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4059
+    }
+   ],
+   "best_similarity": 0.5727,
+   "label_rank": 4,
+   "acceptable_rank": 4,
+   "judge": {
+    "reasoning": "Printing menus is a commercial printing job, and menus are not books or signs. The best match among the candidates is general commercial printing rather than printing support or related manufacturing categories.",
+    "chosen_category": "naics_323111",
+    "confidence": 0.97
+   }
+  },
+  {
+   "id": "spend_039",
+   "split": "test",
+   "description": "legal fees",
+   "label": "naics_541110",
+   "alt_labels": [],
+   "review": false,
+   "candidates": [
+    {
+     "category": "naics_541199",
+     "title": "All Other Legal Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4825
+    },
+    {
+     "category": "naics_541110",
+     "title": "Offices of Lawyers",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.428
+    },
+    {
+     "category": "naics_541213",
+     "title": "Tax Preparation Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4019
+    },
+    {
+     "category": "naics_541340",
+     "title": "Drafting Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3771
+    },
+    {
+     "category": "naics_541219",
+     "title": "Other Accounting Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3503
+    },
+    {
+     "category": "naics_561312",
+     "title": "Executive Search Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.345
+    },
+    {
+     "category": "naics_561611",
+     "title": "Investigation Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3398
+    },
+    {
+     "category": "naics_525190",
+     "title": "Other Insurance Funds",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3231
+    },
+    {
+     "category": "naics_561410",
+     "title": "Document Preparation Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3206
+    },
+    {
+     "category": "naics_525990",
+     "title": "Other Financial Vehicles",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3197
+    }
+   ],
+   "best_similarity": 0.4825,
+   "label_rank": 2,
+   "acceptable_rank": 2,
+   "judge": {
+    "reasoning": "“Legal fees” most directly correspond to services provided by lawyers or a law office. Among the candidates, Offices of Lawyers is the standard match for general legal fees; All Other Legal Services is more specific to non-lawyer legal services and is less likely here.",
+    "chosen_category": "naics_541110",
+    "confidence": 0.86
+   }
+  },
+  {
+   "id": "spend_040",
+   "split": "test",
+   "description": "business insurance premium",
+   "label": "naics_524126",
+   "alt_labels": [],
+   "review": false,
+   "candidates": [
+    {
+     "category": "naics_525190",
+     "title": "Other Insurance Funds",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4509
+    },
+    {
+     "category": "naics_524210",
+     "title": "Insurance Agencies and Brokerages",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4195
+    },
+    {
+     "category": "naics_524298",
+     "title": "All Other Insurance Related Activities",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4065
+    },
+    {
+     "category": "naics_524114",
+     "title": "Direct Health and Medical Insurance Carriers",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.39
+    },
+    {
+     "category": "naics_524126",
+     "title": "Direct Property and Casualty Insurance Carriers",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3736
+    },
+    {
+     "category": "naics_524113",
+     "title": "Direct Life Insurance Carriers",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3712
+    },
+    {
+     "category": "naics_524130",
+     "title": "Reinsurance Carriers",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3703
+    },
+    {
+     "category": "naics_524128",
+     "title": "Other Direct Insurance (except Life, Health, and Medical) Carriers",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.365
+    },
+    {
+     "category": "naics_561499",
+     "title": "All Other Business Support Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3447
+    },
+    {
+     "category": "naics_541350",
+     "title": "Building Inspection Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3383
+    }
+   ],
+   "best_similarity": 0.4509,
+   "label_rank": 5,
+   "acceptable_rank": 5,
+   "judge": {
+    "reasoning": "A business insurance premium is the cost of purchasing insurance coverage, not an agency/brokerage service or an insurance-related support activity. Among the candidates, the direct property and casualty insurance carrier category best fits a typical business insurance policy such as general liability or commercial property insurance.",
+    "chosen_category": "naics_524126",
+    "confidence": 0.84
+   }
+  },
+  {
+   "id": "spend_041",
+   "split": "test",
+   "description": "repair of the walk-in cold room",
+   "label": "naics_811310",
+   "alt_labels": [
+    "naics_238220"
+   ],
+   "review": false,
+   "candidates": [
+    {
+     "category": "naics_493120",
+     "title": "Refrigerated Warehousing and Storage",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4789
+    },
+    {
+     "category": "naics_811213",
+     "title": "Communication Equipment Repair and Maintenance",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3966
+    },
+    {
+     "category": "naics_423740",
+     "title": "Refrigeration Equipment and Supplies Merchant Wholesalers",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.393
+    },
+    {
+     "category": "naics_811412",
+     "title": "Appliance Repair and Maintenance",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3855
+    },
+    {
+     "category": "naics_811430",
+     "title": "Footwear and Leather Goods Repair",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3823
+    },
+    {
+     "category": "naics_333415",
+     "title": "Air-Conditioning and Warm Air Heating Equipment and Commercial and Industrial Refrigeration Equipment Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.379
+    },
+    {
+     "category": "naics_811211",
+     "title": "Consumer Electronics Repair and Maintenance",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3659
+    },
+    {
+     "category": "naics_811490",
+     "title": "Other Personal and Household Goods Repair and Maintenance",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3637
+    },
+    {
+     "category": "naics_337215",
+     "title": "Showcase, Partition, Shelving, and Locker Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3623
+    },
+    {
+     "category": "naics_811219",
+     "title": "Other Electronic and Precision Equipment Repair and Maintenance",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3617
+    }
+   ],
+   "best_similarity": 0.4789,
+   "label_rank": null,
+   "acceptable_rank": null,
+   "judge": {
+    "reasoning": "A walk-in cold room is commercial refrigeration equipment, and the purchase is for repairing that equipment. Among the candidates, the only repair category that fits refrigeration/appliance work is appliance repair and maintenance, though it is somewhat broad.",
+    "chosen_category": "naics_811412",
+    "confidence": 0.74
+   }
+  },
+  {
+   "id": "spend_047",
+   "split": "test",
+   "description": "commercial refrigerator",
+   "label": "naics_333415",
+   "alt_labels": [],
+   "review": false,
+   "candidates": [
+    {
+     "category": "naics_423740",
+     "title": "Refrigeration Equipment and Supplies Merchant Wholesalers",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.5796
+    },
+    {
+     "category": "naics_493120",
+     "title": "Refrigerated Warehousing and Storage",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.5685
+    },
+    {
+     "category": "naics_333415",
+     "title": "Air-Conditioning and Warm Air Heating Equipment and Commercial and Industrial Refrigeration Equipment Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4543
+    },
+    {
+     "category": "naics_424420",
+     "title": "Packaged Frozen Food Merchant Wholesalers",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4194
+    },
+    {
+     "category": "naics_311412",
+     "title": "Frozen Specialty Food Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4116
+    },
+    {
+     "category": "naics_423440",
+     "title": "Other Commercial Equipment Merchant Wholesalers",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4115
+    },
+    {
+     "category": "naics_327213",
+     "title": "Glass Container Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3979
+    },
+    {
+     "category": "naics_311812",
+     "title": "Commercial Bakeries",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3969
+    },
+    {
+     "category": "naics_311520",
+     "title": "Ice Cream and Frozen Dessert Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3953
+    },
+    {
+     "category": "naics_443141",
+     "title": "Household Appliance Stores",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3933
+    }
+   ],
+   "best_similarity": 0.5796,
+   "label_rank": 3,
+   "acceptable_rank": 3,
+   "judge": {
+    "reasoning": "A commercial refrigerator is a piece of commercial/industrial refrigeration equipment, which best matches the manufacturing category for commercial and industrial refrigeration equipment. The merchant wholesaler category is about selling such equipment, not the equipment itself.",
+    "chosen_category": "naics_333415",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "spend_048",
+   "split": "test",
+   "description": "gas range",
+   "label": null,
+   "alt_labels": [],
+   "review": false,
+   "candidates": [
+    {
+     "category": "naics_221210",
+     "title": "Natural Gas Distribution",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.5073
+    },
+    {
+     "category": "naics_325120",
+     "title": "Industrial Gas Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.5007
+    },
+    {
+     "category": "naics_211130",
+     "title": "Natural Gas Extraction",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4855
+    },
+    {
+     "category": "naics_333994",
+     "title": "Industrial Process Furnace and Oven Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3901
+    },
+    {
+     "category": "naics_447190",
+     "title": "Other Gasoline Stations",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3734
+    },
+    {
+     "category": "naics_486210",
+     "title": "Pipeline Transportation of Natural Gas",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.362
+    },
+    {
+     "category": "naics_333912",
+     "title": "Air and Gas Compressor Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3473
+    },
+    {
+     "category": "naics_336310",
+     "title": "Motor Vehicle Gasoline Engine and Engine Parts Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3403
+    },
+    {
+     "category": "naics_333414",
+     "title": "Heating Equipment (except Warm Air Furnaces) Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3217
+    },
+    {
+     "category": "naics_447110",
+     "title": "Gasoline Stations with Convenience Stores",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3047
+    }
+   ],
+   "best_similarity": 0.5073,
+   "label_rank": null,
+   "acceptable_rank": null,
+   "judge": {
+    "reasoning": "A gas range is a household cooking appliance, but none of the candidates cover consumer appliance retail or manufacturing of ranges/stoves. The closest manufacturing option is heating equipment, yet that still does not clearly match a gas range, so none fit well enough.",
+    "chosen_category": null,
+    "confidence": 0.92
+   }
+  },
+  {
+   "id": "spend_049",
+   "split": "test",
+   "description": "miscellaneous supplies",
+   "label": null,
+   "alt_labels": [],
+   "review": false,
+   "candidates": [
+    {
+     "category": "naics_423990",
+     "title": "Other Miscellaneous Durable Goods Merchant Wholesalers",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.5833
+    },
+    {
+     "category": "naics_339999",
+     "title": "All Other Miscellaneous Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.5831
+    },
+    {
+     "category": "naics_424990",
+     "title": "Other Miscellaneous Nondurable Goods Merchant Wholesalers",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.58
+    },
+    {
+     "category": "naics_333999",
+     "title": "All Other Miscellaneous General Purpose Machinery Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.5538
+    },
+    {
+     "category": "naics_562998",
+     "title": "All Other Miscellaneous Waste Management Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.5532
+    },
+    {
+     "category": "naics_423840",
+     "title": "Industrial Supplies Merchant Wholesalers",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.5417
+    },
+    {
+     "category": "naics_335999",
+     "title": "All Other Miscellaneous Electrical Equipment and Component Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.533
+    },
+    {
+     "category": "naics_325998",
+     "title": "All Other Miscellaneous Chemical Product and Preparation Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.5317
+    },
+    {
+     "category": "naics_311999",
+     "title": "All Other Miscellaneous Food Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.5312
+    },
+    {
+     "category": "naics_327999",
+     "title": "All Other Miscellaneous Nonmetallic Mineral Product Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.5227
+    }
+   ],
+   "best_similarity": 0.5833,
+   "label_rank": null,
+   "acceptable_rank": null,
+   "judge": {
+    "reasoning": "The purchase description is too vague to identify a specific goods category. “Miscellaneous supplies” could refer to many different types of supplies, and none of the candidates clearly matches without more detail.",
+    "chosen_category": null,
+    "confidence": 0.98
+   }
+  },
+  {
+   "id": "spend_052",
+   "split": "test",
+   "description": "various items",
+   "label": null,
+   "alt_labels": [],
+   "review": false,
+   "candidates": [
+    {
+     "category": "naics_424310",
+     "title": "Piece Goods, Notions, and Other Dry Goods Merchant Wholesalers",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4302
+    },
+    {
+     "category": "naics_424990",
+     "title": "Other Miscellaneous Nondurable Goods Merchant Wholesalers",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4254
+    },
+    {
+     "category": "naics_423990",
+     "title": "Other Miscellaneous Durable Goods Merchant Wholesalers",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.4229
+    },
+    {
+     "category": "naics_339999",
+     "title": "All Other Miscellaneous Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3933
+    },
+    {
+     "category": "naics_812990",
+     "title": "All Other Personal Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3829
+    },
+    {
+     "category": "naics_453310",
+     "title": "Used Merchandise Stores",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3751
+    },
+    {
+     "category": "naics_333999",
+     "title": "All Other Miscellaneous General Purpose Machinery Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3736
+    },
+    {
+     "category": "naics_452319",
+     "title": "All Other General Merchandise Stores",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3727
+    },
+    {
+     "category": "naics_311999",
+     "title": "All Other Miscellaneous Food Manufacturing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3686
+    },
+    {
+     "category": "naics_532289",
+     "title": "All Other Consumer Goods Rental",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3684
+    }
+   ],
+   "best_similarity": 0.4302,
+   "label_rank": null,
+   "acceptable_rank": null,
+   "judge": {
+    "reasoning": "The description \"various items\" is too vague to identify whether the purchase was goods, services, or a specific type of merchandise. None of the candidate categories can be justified from this information alone.",
+    "chosen_category": null,
+    "confidence": 0.03
+   }
+  },
+  {
+   "id": "spend_054",
+   "split": "test",
+   "description": "petty cash reimbursement",
+   "label": null,
+   "alt_labels": [],
+   "review": false,
+   "candidates": [
+    {
+     "category": "naics_812199",
+     "title": "Other Personal Care Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3634
+    },
+    {
+     "category": "naics_524291",
+     "title": "Claims Adjusting",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3462
+    },
+    {
+     "category": "naics_541214",
+     "title": "Payroll Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3354
+    },
+    {
+     "category": "naics_812990",
+     "title": "All Other Personal Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3229
+    },
+    {
+     "category": "naics_811490",
+     "title": "Other Personal and Household Goods Repair and Maintenance",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3181
+    },
+    {
+     "category": "naics_561320",
+     "title": "Temporary Help Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.318
+    },
+    {
+     "category": "naics_532284",
+     "title": "Recreational Goods Rental",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3069
+    },
+    {
+     "category": "naics_532111",
+     "title": "Passenger Car Rental",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.3066
+    },
+    {
+     "category": "naics_522220",
+     "title": "Sales Financing",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.298
+    },
+    {
+     "category": "naics_812910",
+     "title": "Pet Care (except Veterinary) Services",
+     "unit": "kg CO2e/2022 USD, purchaser price",
+     "year": 2022,
+     "similarity": 0.2948
+    }
+   ],
+   "best_similarity": 0.3634,
+   "label_rank": null,
+   "acceptable_rank": null,
+   "judge": {
+    "reasoning": "“Petty cash reimbursement” is an accounting/payment description, not a purchase of a specific good or service. None of the listed service categories clearly match what was bought.",
+    "chosen_category": null,
+    "confidence": 0.95
+   }
+  }
+ ],
+ "usage": [
+  {
+   "prompt_tokens": 4,
+   "total_tokens": 4
+  },
+  {
+   "input_tokens": 476,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 67,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 543
+  },
+  {
+   "prompt_tokens": 3,
+   "total_tokens": 3
+  },
+  {
+   "input_tokens": 468,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 73,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 541
+  },
+  {
+   "prompt_tokens": 4,
+   "total_tokens": 4
+  },
+  {
+   "input_tokens": 467,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 78,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 545
+  },
+  {
+   "prompt_tokens": 3,
+   "total_tokens": 3
+  },
+  {
+   "input_tokens": 478,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 78,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 556
+  },
+  {
+   "prompt_tokens": 2,
+   "total_tokens": 2
+  },
+  {
+   "input_tokens": 460,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 89,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 549
+  },
+  {
+   "prompt_tokens": 5,
+   "total_tokens": 5
+  },
+  {
+   "input_tokens": 471,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 63,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 534
+  },
+  {
+   "prompt_tokens": 3,
+   "total_tokens": 3
+  },
+  {
+   "input_tokens": 474,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 92,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 566
+  },
+  {
+   "prompt_tokens": 5,
+   "total_tokens": 5
+  },
+  {
+   "input_tokens": 491,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 104,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 595
+  },
+  {
+   "prompt_tokens": 4,
+   "total_tokens": 4
+  },
+  {
+   "input_tokens": 465,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 83,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 548
+  },
+  {
+   "prompt_tokens": 2,
+   "total_tokens": 2
+  },
+  {
+   "input_tokens": 482,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 63,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 545
+  },
+  {
+   "prompt_tokens": 2,
+   "total_tokens": 2
+  },
+  {
+   "input_tokens": 463,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 71,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 534
+  },
+  {
+   "prompt_tokens": 4,
+   "total_tokens": 4
+  },
+  {
+   "input_tokens": 496,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 64,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 560
+  },
+  {
+   "prompt_tokens": 4,
+   "total_tokens": 4
+  },
+  {
+   "input_tokens": 487,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 71,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 558
+  },
+  {
+   "prompt_tokens": 3,
+   "total_tokens": 3
+  },
+  {
+   "input_tokens": 474,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 75,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 549
+  },
+  {
+   "prompt_tokens": 3,
+   "total_tokens": 3
+  },
+  {
+   "input_tokens": 450,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 65,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 515
+  },
+  {
+   "prompt_tokens": 3,
+   "total_tokens": 3
+  },
+  {
+   "input_tokens": 481,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 87,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 568
+  },
+  {
+   "prompt_tokens": 2,
+   "total_tokens": 2
+  },
+  {
+   "input_tokens": 462,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 49,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 511
+  },
+  {
+   "prompt_tokens": 4,
+   "total_tokens": 4
+  },
+  {
+   "input_tokens": 469,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 70,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 539
+  },
+  {
+   "prompt_tokens": 3,
+   "total_tokens": 3
+  },
+  {
+   "input_tokens": 461,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 62,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 523
+  },
+  {
+   "prompt_tokens": 2,
+   "total_tokens": 2
+  },
+  {
+   "input_tokens": 447,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 79,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 526
+  },
+  {
+   "prompt_tokens": 3,
+   "total_tokens": 3
+  },
+  {
+   "input_tokens": 477,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 87,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 564
+  },
+  {
+   "prompt_tokens": 7,
+   "total_tokens": 7
+  },
+  {
+   "input_tokens": 500,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 78,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 578
+  },
+  {
+   "prompt_tokens": 2,
+   "total_tokens": 2
+  },
+  {
+   "input_tokens": 483,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 69,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 552
+  },
+  {
+   "prompt_tokens": 2,
+   "total_tokens": 2
+  },
+  {
+   "input_tokens": 471,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 73,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 544
+  },
+  {
+   "prompt_tokens": 3,
+   "total_tokens": 3
+  },
+  {
+   "input_tokens": 497,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 61,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 558
+  },
+  {
+   "prompt_tokens": 3,
+   "total_tokens": 3
+  },
+  {
+   "input_tokens": 487,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 63,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 550
+  },
+  {
+   "prompt_tokens": 4,
+   "total_tokens": 4
+  },
+  {
+   "input_tokens": 458,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    }
+   },
+   "output_tokens": 57,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 515
+  }
+ ]
+}

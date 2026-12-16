@@ -4,8 +4,9 @@ Written for someone who was not there: the design decisions and their reasons, t
 found and what caught them, and the evidence behind every number. Environment details and
 career notes live in the local build log, not here.
 
-**Status (2026-12-16):** built and measured on the **dev split**. The test split has **not**
-been run. The author reviewed the seven labels flagged `REVIEW` on 2026-12-16, after the dev
+**Status (2026-12-16):** built, thresholds frozen on dev, and the **test split run once** (at
+commit `800ad1d`, clean tree). Test accuracy is clearly lower than dev: see "Evidence (test
+split)". The author reviewed the seven labels flagged `REVIEW` on 2026-12-16, after the dev
 results had been seen; what changed, and what it did to the dev numbers, is in "The label
 review" below. Every number in this record is on the key as reviewed.
 
@@ -157,6 +158,46 @@ not an error. Reading the page was not the limiting step on this set.
 once over the 6 matched rows, in 4 turns, and listed the 3 put-back items as not in the total.
 Every required disclosure was present and the audits flagged nothing. One run.
 
+## Evidence (test split, run once at the frozen thresholds)
+
+Run once, after the commit, with no setting changed (`spend_test_20261216T103254Z.json`,
+`ledger_test_20261216T103421Z.json`, commit `800ad1d`, clean tree). 27 items: 23 categorisable
+and 4 vague.
+
+| | Dev | Test |
+|---|---|---|
+| Exact match, of 23 categorisable | 15 | **10** |
+| Acceptable (an alternate the author accepts) | 0 | 1 |
+| Wrong | 0 | **1** |
+| Put back (misses) | 8 | **11** |
+| Vague items put back (correct), of 4 | 4 | 4 |
+| Author's label among the 10 candidates | 19 | 21 |
+| Judge picked the label or an alternate, before any threshold | 18 | 17 |
+
+- **The drop comes from the confidence threshold, not retrieval.** The label was among the
+  candidates more often than on dev (21 of 23). The judge's pick was a correct category for 17
+  of 23 before any threshold. Of the 11 items put back, **6** were correct picks at confidence
+  0.78 to 0.88 that 0.90 held back (bean sprouts, white sugar, paper cups, kitchen cleaning
+  chemicals, legal fees, business insurance), and **5** were wrong picks that 0.90 rightly stopped
+  (pork belly, beer kegs, fresh noodles, hamburger buns, walk-in cold-room repair). So 0.90
+  prevented 5 wrong matches on test and cost 6 right ones.
+- **The one wrong match** was "uniform laundry service", matched to the linen and uniform supply
+  category at confidence exactly 0.90, which the threshold lets through. After the review the
+  author accepts only the owned-uniform code for it. Its factor equals the labelled code's, so
+  the total is unaffected.
+- **0.90 was chosen on 27 items and the test shows what that cost.** On dev, no wrong match was
+  worth 8 put-back items; on test, it is 11. The judge's confidence is not well enough
+  calibrated to separate right from wrong picks cleanly at any single threshold. The thresholds
+  were **not** re-tuned on test (that would use the test split to choose). A fair retuning needs
+  more labelled items, with a new held-out set.
+
+Ledgers, test (3 ledgers, 27 rows, both layouts): all 3 classified, **27 of 27 rows exact**, 0
+extra rows, page totals 3 of 3. The chain total was **7,489.29 kg CO2e** from 12 matched rows,
+against **17,336.96** at the author's labels; the gap of **9,847.67 kg** is the 11 categorisable
+items put back, and the tool's total equals its recomputation. The accounting-services row
+(acceptable) and the uniform-laundry row (wrong) used a factor equal to the labelled one, so
+neither moves the total.
+
 ## The label review
 
 The author reviewed the seven labels flagged `REVIEW` on 2026-12-16 and changed the worksheet,
@@ -198,7 +239,8 @@ number for that item. The test split's labels were changed before any test resul
 
 ## What is open
 
-1. **The test split is unrun.** The labels are now reviewed, so it can be run, once.
+1. **The test result is below dev and the thresholds are untouched.** Whether to loosen 0.90,
+   and by how much, is a decision for a new, larger, held-out set, not for this one.
 2. **27 dev items, one labeller.** The frozen thresholds are cautious, not optimal. The
    ledger eval re-uses the same 54 items, so it does not add independent matching evidence; it
    adds the reading and the total.
