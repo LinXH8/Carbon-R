@@ -175,6 +175,90 @@
       "reason": "A value the author wrote into a test or a document of this project (a confidence grid value or a test threshold). Equals a peer figure by coincidence, is not one; since relabelled as a percentage but still present in commit d3a5d63",
       "reviewed_by": "Lin Xiang Hong",
       "reviewed_on": "2026-12-17"
+    },
+    {
+      "path": "data/evals/spend_items.json",
+      "figure": "154",
+      "reason": "An item id in the spend answer key or a run file derived from it ('spend_118', 'spend_120', 'spend_154', 'spend_187'). The digits are a sequence number, not a figure. Equals a peer figure by coincidence, is not one",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-17"
+    },
+    {
+      "path": "data/evals/spend_items.json",
+      "figure": "187",
+      "reason": "An item id in the spend answer key or a run file derived from it ('spend_118', 'spend_120', 'spend_154', 'spend_187'). The digits are a sequence number, not a figure. Equals a peer figure by coincidence, is not one",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-17"
+    },
+    {
+      "path": "data/evals/runs/suggest_final_20261217T082626Z.json",
+      "figure": "154",
+      "reason": "An item id in the spend answer key or a run file derived from it ('spend_118', 'spend_120', 'spend_154', 'spend_187'). The digits are a sequence number, not a figure. Equals a peer figure by coincidence, is not one",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-17"
+    },
+    {
+      "path": "data/evals/runs/suggest_final_20261217T082626Z.json",
+      "figure": "187",
+      "reason": "An item id in the spend answer key or a run file derived from it ('spend_118', 'spend_120', 'spend_154', 'spend_187'). The digits are a sequence number, not a figure. Equals a peer figure by coincidence, is not one",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-17"
+    },
+    {
+      "path": "data/evals/runs/suggest_seen_20261217T072304Z.json",
+      "figure": "118",
+      "reason": "An item id in the spend answer key or a run file derived from it ('spend_118', 'spend_120', 'spend_154', 'spend_187'). The digits are a sequence number, not a figure. Equals a peer figure by coincidence, is not one",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-17"
+    },
+    {
+      "path": "data/evals/runs/suggest_seen_20261217T072304Z.json",
+      "figure": "120",
+      "reason": "An item id in the spend answer key or a run file derived from it ('spend_118', 'spend_120', 'spend_154', 'spend_187'). The digits are a sequence number, not a figure. Equals a peer figure by coincidence, is not one",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-17"
+    },
+    {
+      "path": "data/evals/runs/suggest_seen_20261217T073647Z.json",
+      "figure": "118",
+      "reason": "An item id in the spend answer key or a run file derived from it ('spend_118', 'spend_120', 'spend_154', 'spend_187'). The digits are a sequence number, not a figure. Equals a peer figure by coincidence, is not one",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-17"
+    },
+    {
+      "path": "data/evals/runs/suggest_seen_20261217T073647Z.json",
+      "figure": "120",
+      "reason": "An item id in the spend answer key or a run file derived from it ('spend_118', 'spend_120', 'spend_154', 'spend_187'). The digits are a sequence number, not a figure. Equals a peer figure by coincidence, is not one",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-17"
+    },
+    {
+      "path": "data/evals/runs/suggest_final_20261217T082626Z.json",
+      "figure": "878",
+      "reason": "A measured count in a suggest-and-confirm eval run file: an API token-usage figure ('total_tokens'). Equals a peer figure by coincidence, is not one",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-17"
+    },
+    {
+      "path": "data/evals/runs/suggest_final_20261217T082626Z.json",
+      "figure": "898",
+      "reason": "A measured count in a suggest-and-confirm eval run file: an API token-usage figure ('total_tokens'). Equals a peer figure by coincidence, is not one",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-17"
+    },
+    {
+      "path": "data/evals/runs/suggest_final_20261217T082626Z.json",
+      "figure": "943",
+      "reason": "A measured count in a suggest-and-confirm eval run file: an API token-usage figure ('total_tokens'). Equals a peer figure by coincidence, is not one",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-17"
+    },
+    {
+      "path": "data/evals/runs/suggest_seen_20261217T072304Z.json",
+      "figure": "943",
+      "reason": "A measured count in a suggest-and-confirm eval run file: an API token-usage figure ('total_tokens'). Equals a peer figure by coincidence, is not one",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-17"
     }
   ]
 }

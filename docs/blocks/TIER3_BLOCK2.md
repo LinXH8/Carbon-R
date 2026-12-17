@@ -91,6 +91,58 @@ them with the sum of the rows Python typed, which is how a skipped or invented r
   copied from a planning figure is not a key; the eval computes the expected total itself
   (below), as the synthgen spec requires for every expected figure.
 
+## The item sets, and how each was used
+
+216 invented purchases for a restaurant kitchen (`data/evals/spend_items.json`), all hand-labelled by
+the author from the EPA file's category titles. A label is a 6-digit NAICS code or `NONE` (the
+description cannot be categorised), with optional accepted alternates; nothing was suggested to the
+author and none came from model output (rule 4). Amounts, currencies and dates are generator inputs
+from seeded random draws, not labels.
+
+| Split | Items | Categorisable / vague | Labelled | Used for | Run file(s) |
+|---|---|---|---|---|---|
+| `dev` | 27 | 23 / 4 | 2026-12-16 | Choosing the first matcher's thresholds | `spend_dev_20261216T100025Z` |
+| `test` | 27 | 23 / 4 | 2026-12-16 | First matcher, run once: 10 of 23 exact (dev: 15). Then counted as seen | `spend_test_20261216T103254Z` |
+| `holdout` | 81 | 66 / 15 | 2026-12-16, after the test result | First matcher on unseen items, run once: 29 of 66 exact, 8 confident errors, failed its adequacy check. Then counted as seen | `spend_holdout_20261216T173316Z` |
+| `final` | 81 | 59 / 22 | 2026-12-17 | The redesigned matcher, run once: M1 86%, M3 22 of 22 | `suggest_final_20261217T082626Z` |
+| **Total** | **216** | **171 / 45** | | | |
+
+Groups of splits:
+
+- **`pool`** = dev + test (54 items: 46 / 8). The retune of the first matcher swept confidence on it
+  (`spend_pool_20261216T112940Z`) and kept 0.90. Results on it are tuning results.
+- **`seen`** = dev + test + holdout (135 items: 112 / 23). Everything the redesign was built and tuned
+  on, including the choice between two judge prompts (`suggest_seen_20261217T072304Z`, the frozen
+  prompt; `suggest_seen_20261217T073647Z`, the rejected one).
+- **`final`** was never used to build or choose anything. It was run once on the frozen design
+  (`724c271`, clean tree). The eval refuses the split until `SUGGESTION_DESIGN_FROZEN` is True.
+
+How the sets came about, in order, and why each was needed:
+
+1. `dev` and `test` were a seeded shuffle of the first 54 purchases (seed 20261216), so the split could
+   not be steered by how a model did on an item.
+2. The first test result was lower than dev, so `test` could no longer be held out. The author chose
+   a larger held-out set: `holdout`, 81 new purchases written before any model saw them.
+3. `holdout` exposed the first matcher's failure and was then spent. The redesign needed a set nothing
+   had touched: `final`, 81 more new purchases, with `label_source` recorded per item.
+4. Each time a set was spent it joined the development data, and a new unseen one was made. The gate
+   that enforces this is in code (`factor_match.split_gate` for the first matcher, and the frozen flag
+   for the redesign).
+
+Label provenance and review:
+
+- **`label_source`** (Census index lookup, or the author's own reading) is recorded for the `final`
+  set only: 44 from the index and 37 their own (22 of those `NONE`). For the earlier sets the nearest
+  record is whether the author's note cites the index (11 of 112 categorisable seen items).
+- The author reviewed seven flagged labels on 2026-12-16, after the dev results had been seen; this
+  changed two dev scores' basis (see "The label review"). `labelled_on` is recorded per item for the
+  `holdout` and `final` rows, from each worksheet's save date.
+
+Ledger documents: 15 synthetic ledger PDFs (9 rows each, two layouts) exist for the 135 seen items,
+generated from the key (`synthgen/ledger.py`). None were generated for `final`. Ledger runs measured
+row reading and the first matcher's total only: `ledger_dev_20261216T100150Z`,
+`ledger_test_20261216T103421Z`, `ledger_holdout_20261216T173747Z`.
+
 ## The thresholds, and how they were chosen
 
 The values were chosen from the dev results by applying one principle, that a wrong figure is

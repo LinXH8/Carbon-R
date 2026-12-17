@@ -483,6 +483,16 @@ EPA v1.3.0), converted to US dollars at the spend-date rate, and multiplied in P
 key is hand-labelled by one person (the author) from the EPA file's titles: 216 invented purchases
 for a restaurant kitchen. A label of `NONE` means the description cannot be categorised.
 
+| Item set (216 invented purchases, one labeller) | Items (categorisable / vague) | Role |
+|---|---|---|
+| dev | 27 (23 / 4) | chose the first matcher's thresholds |
+| test | 27 (23 / 4) | first matcher, run once; then counted as seen |
+| holdout | 81 (66 / 15) | first matcher on unseen items, run once: failed |
+| final | 81 (59 / 22) | redesigned matcher, run once, never built or tuned on |
+
+Each spent set joined the development data and a fresh one was made; the full account, with run
+files and label provenance, is in [TIER3_BLOCK2.md](docs/blocks/TIER3_BLOCK2.md).
+
 **The first design failed and was replaced.** It let a judging model choose the category alone,
 gated by the model's own confidence. On 81 held-out items nothing was tuned on, it matched 29 of 66
 exactly, matched 5 wrongly and 3 vague items that should have been refused, and all 8 errors carried
