@@ -28,13 +28,14 @@ insert into spend_items (
     session_id, description, amount, currency, spent_on,
     fx_rate, fx_rate_date, fx_provider, amount_usd,
     status, refusal_level, chosen_category, category_unit, category_year,
-    confidence, reasoning, candidates, embedding_model, judge_model, thresholds_frozen
+    confidence, reasoning, candidates, embedding_model, judge_model, thresholds_frozen,
+    suggestions, needs_to_know
 ) values (
     %(session_id)s, %(description)s, %(amount)s, %(currency)s, %(spent_on)s,
     %(fx_rate)s, %(fx_rate_date)s, %(fx_provider)s, %(amount_usd)s,
     %(status)s, %(refusal_level)s, %(chosen_category)s, %(category_unit)s, %(category_year)s,
     %(confidence)s, %(reasoning)s, %(candidates)s, %(embedding_model)s, %(judge_model)s,
-    %(thresholds_frozen)s
+    %(thresholds_frozen)s, %(suggestions)s, %(needs_to_know)s
 )
 returning id
 """
@@ -49,15 +50,28 @@ def build_row(
     currency: str | None = None,
     spent_on: date | None = None,
     spend: ToolResult | None = None,
+    confirmed: bool = False,
     embedding_model: str | None = None,
     judge_model: str | None = None,
 ) -> dict[str, Any]:
-    """The log row for one matching attempt. Pure. `spend` is the `spend_activity` result."""
+    """The log row for one matching attempt. Pure. `spend` is the `spend_activity` result.
+
+    Three outcomes: `confirmed` (the user chose a category and a factor was fetched),
+    `suggested` (categories were put to the user, nothing chosen yet), and `needs_category`
+    (nothing could be suggested). `matched` is the earlier design's status and is no longer
+    written."""
     data = match.data or {}
     fx = (spend.data or {}).get("fx") if spend is not None and spend.status == "ok" else None
     matched = match.status == "ok"
     factor = data.get("factor") or {}
     candidates = data.get("candidates")
+    suggestions = data.get("suggestions")
+    if matched:
+        status = "confirmed"
+    elif suggestions:
+        status = "suggested"
+    else:
+        status = "needs_category"
 
     row: dict[str, Any] = {
         "session_id": session_id,
@@ -69,17 +83,19 @@ def build_row(
         "fx_rate_date": date.fromisoformat(fx["rate_date"]) if fx else None,
         "fx_provider": fx["provider"] if fx else None,
         "amount_usd": Decimal(fx["converted_amount"]) if fx else None,
-        "status": "matched" if matched else "needs_category",
-        "refusal_level": None if matched else data.get("refusal_level"),
+        "status": status,
+        "refusal_level": "declined" if status == "needs_category" else None,
         "chosen_category": data.get("chosen_category") if matched else None,
         "category_unit": factor.get("unit") if matched else None,
         "category_year": factor.get("year_used") if matched else None,
-        "confidence": data.get("confidence" if matched else "judge_confidence"),
-        "reasoning": data.get("reasoning" if matched else "judge_reasoning"),
+        "confidence": None,
+        "reasoning": data.get("judge_reasoning"),
         "candidates": Jsonb(candidates) if candidates is not None else None,
         "embedding_model": embedding_model,
         "judge_model": judge_model,
-        "thresholds_frozen": data.get("thresholds_frozen"),
+        "thresholds_frozen": None,
+        "suggestions": Jsonb(suggestions) if suggestions else None,
+        "needs_to_know": data.get("needs_to_know"),
     }
     return row
 

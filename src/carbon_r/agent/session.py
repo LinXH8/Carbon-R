@@ -49,6 +49,10 @@ class Session:
     activities: dict[str, dict] = field(default_factory=dict)
     factors: dict[str, dict] = field(default_factory=dict)
     calculations: dict[str, dict] = field(default_factory=dict)
+    # Spend matching: the candidate categories shown to the user for each description (keyed by
+    # the description, normalised). A category is accepted as the user's confirmation only if it
+    # is in this list, so the agent cannot confirm a category nobody was offered.
+    offered: dict[str, list[str]] = field(default_factory=dict)
 
     # Every tool result produced in this session, in order. The audit checks the model's
     # reply against the numbers in here, so it must record EVERY result, including the

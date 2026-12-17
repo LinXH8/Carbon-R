@@ -53,7 +53,8 @@ from carbon_r.tools.base import ToolResult, error, ok
 from carbon_r.tools.calculate import calculate_emissions as _calculate_emissions
 from carbon_r.tools.company_year import allocate_scope3 as _allocate_scope3
 from carbon_r.tools.extract import extract_from_document as _extract_from_document
-from carbon_r.tools.factor_match import match_factor_category as _match_factor_category
+from carbon_r.tools.factor_suggest import confirm_factor_category as _confirm_factor_category
+from carbon_r.tools.factor_suggest import suggest_factor_categories as _suggest_factor_categories
 from carbon_r.tools.factors import lookup_emission_factor as _lookup_emission_factor
 from carbon_r.tools.methodology import search_methodology as _search_methodology
 from carbon_r.tools.peer import search_peer_disclosures as _search_peer_disclosures
@@ -87,7 +88,8 @@ class Toolkit:
         search: Callable[..., ToolResult] = _search_methodology,
         search_peers: Callable[..., ToolResult] = _search_peer_disclosures,
         lookup_peers: Callable[..., ToolResult] = _lookup_peer_disclosure,
-        match_category: Callable[..., ToolResult] = _match_factor_category,
+        suggest: Callable[..., ToolResult] = _suggest_factor_categories,
+        confirm: Callable[..., ToolResult] = _confirm_factor_category,
         spend: Callable[..., ToolResult] = _spend_activity,
         allocate: Callable[..., ToolResult] = _allocate_scope3,
         log_spend: Callable[..., ToolResult] = _record_spend_item,
@@ -99,7 +101,8 @@ class Toolkit:
         self._search = search
         self._search_peers = search_peers
         self._lookup_peers = lookup_peers
-        self._match_category = match_category
+        self._suggest = suggest
+        self._confirm = confirm
         self._spend = spend
         self._allocate = allocate
         self._log_spend = log_spend
@@ -229,10 +232,12 @@ class Toolkit:
         )
         return (
             f"{len(rows)} purchase row(s): {listing}. Call match_spend_item once per row, with "
-            "the description, amount, currency and date exactly as listed here. Then pass every "
-            "matched row's activity_ref and factor_ref to ONE calculate_emissions call. Rows "
-            "that come back as 'please categorise' are not in the total: list each one and say "
-            "so. Never add the amounts yourself."
+            "the description, amount, currency and date exactly as listed here and "
+            "confirmed_category left out, then show the user each row's suggested categories "
+            "and let THEM choose. Only after the user has chosen do you call match_spend_item "
+            "again with their choice, and then pass every confirmed row's activity_ref and "
+            "factor_ref to ONE calculate_emissions call. A row the user has not confirmed is not "
+            "in the total: list each one and say so. Never add the amounts yourself."
         )
 
     def lookup_emission_factor(self, args: LookupFactorArgs) -> ToolResult:
@@ -372,13 +377,18 @@ class Toolkit:
         return result.model_copy(update={"message": result.message + note}) if note else result
 
     def match_spend_item(self, args: MatchSpendItemArgs) -> ToolResult:
-        """One purchase to a stored activity and factor. Python converts; the model never does.
+        """One purchase, categorised by the USER. Python converts; the model never does.
 
-        The category is chosen and checked by `match_factor_category`, the amount is turned
-        into US dollars by `spend_activity`, and both are stored under handles so
-        `calculate_emissions` can pair them like any other activity. An item the match cannot
-        place comes back as no_results and is logged as needing a category, so the log shows
-        what was put back as well as what was matched.
+        Two steps, because no category enters a total unless a person confirmed it:
+
+        1. Without `confirmed_category`: suggest up to three categories and put them to the user
+           (a `no_results` that says so, with no handles). The candidates offered are kept in the
+           session.
+        2. With `confirmed_category`: accept it only if it was among the candidates offered for
+           this description, fetch the factor by exact SQL, convert the amount to US dollars,
+           and store both under handles so `calculate_emissions` can pair them.
+
+        Every call is logged, so the log shows what was suggested and what was confirmed.
         """
         try:
             amount = Decimal(args.amount.strip())
@@ -391,10 +401,26 @@ class Toolkit:
         if amount < 0:
             return error("A spend amount cannot be negative.")
 
-        match = self._match_category(args.description)
+        key = " ".join(args.description.split()).casefold()
+        confirmed = (args.confirmed_category or "").strip() or None
         spend = None
-        if match.status == "ok":
-            spend = self._spend(args.description, amount, args.currency, spent_on)
+
+        if confirmed is None:
+            match = self._suggest(args.description)
+            if match.data and match.data.get("candidates"):
+                self.session.offered[key] = [c["category"] for c in match.data["candidates"]]
+        else:
+            offered = self.session.offered.get(key)
+            if offered is None:
+                return error(
+                    f"No categories were suggested for {args.description!r} in this session. "
+                    "Call match_spend_item without confirmed_category first, show the user the "
+                    "suggestions, and pass the category they choose."
+                )
+            match = self._confirm(args.description, confirmed, offered)
+            if match.status == "ok":
+                spend = self._spend(args.description, amount, args.currency, spent_on)
+
         # The log never changes the answer: a failed write is ignored here.
         self._log_spend(
             self.session.session_id,
@@ -404,6 +430,7 @@ class Toolkit:
             currency=args.currency,
             spent_on=spent_on,
             spend=spend,
+            confirmed=confirmed is not None,
         )
 
         if match.status != "ok" or match.data is None:

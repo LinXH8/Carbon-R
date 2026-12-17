@@ -185,6 +185,13 @@ class MatchSpendItemArgs(BaseModel):
         description="The date the money was spent, YYYY-MM-DD. If the user gave no date, "
         "ask for it; do not assume one."
     )
+    confirmed_category: str | None = Field(
+        default=None,
+        description="Leave null the first time: the tool then returns suggested categories "
+        "for the USER to choose from. Once the user has said which category it is, call again "
+        "with that category id exactly as listed. Never fill this in yourself or because a "
+        "suggestion looks right; only the user's own choice counts.",
+    )
 
 
 class AllocateScope3Args(BaseModel):
@@ -264,12 +271,13 @@ TOOL_DESCRIPTIONS: dict[str, str] = {
         "calculation."
     ),
     "match_spend_item": (
-        "Spend-based Scope 3: take one purchase (what was bought, the amount, currency and "
-        "date), have its category chosen from the US EPA supply-chain categories and checked, "
-        "convert the amount to US dollars at the spend-date rate in Python, and return an "
-        "activity handle and a factor handle for calculate_emissions. If the item cannot be "
-        "categorised with enough confidence it returns no_results asking the user to "
-        "categorise it; it never guesses. The result is indicative, with high uncertainty."
+        "Spend-based Scope 3, in two steps per purchase. First call (confirmed_category left "
+        "null): returns up to three suggested US EPA supply-chain categories, and a question "
+        "when the description does not settle it, as a no_results for you to put to the USER; "
+        "nothing is calculated. Second call, with the category the user chose: converts the "
+        "amount to US dollars at the spend-date rate in Python, fetches the factor, and returns "
+        "an activity handle and a factor handle for calculate_emissions. You never choose the "
+        "category. The result is indicative, with high uncertainty."
     ),
     "allocate_scope3": (
         "Allocate a Scope 3 spend-based calculation to one customer by revenue share, in "

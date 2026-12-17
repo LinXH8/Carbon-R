@@ -1,5 +1,11 @@
 """The purchase-ledger eval: read the page, categorise the rows, total the Scope 3.
 
+SUPERSEDED (2026-12-17): this script drives the previous matcher (`match_factor_category`,
+auto-accept by confidence) through `Toolkit(match_category=...)`, which the redesign removed. It
+produced the recorded dev, test and held-out ledger runs at the commits those files name, and
+does not run against the current toolkit. The reading half is unchanged; the categorising and
+total halves are rewritten for suggest-and-confirm in the redesign's eval.
+
     uv run python scripts/eval_ledgers.py --split dev            (or: make eval-ledgers)
     uv run python scripts/eval_ledgers.py --split test             once, after the label review
 

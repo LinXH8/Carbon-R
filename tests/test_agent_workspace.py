@@ -339,9 +339,39 @@ def test_a_split_bill_names_each_activitys_year(session):
 
 
 # --- spend-based Scope 3 tools (Tier 3 Block 2) -----------------------------------------
+#
+# The matcher suggests and a person confirms. Nothing is stored, and no figure can exist, for an
+# item the user has not confirmed a category for.
 
 
-def _spend_kit(session, *, match, spend=None, logged=None):
+def _suggested(categories=("naics_311211", "naics_311212", "naics_311111")):
+    from carbon_r.tools.base import no_results
+
+    return no_results(
+        "Suggested categories, awaiting the user's confirmation",
+        {
+            "awaiting_confirmation": True,
+            "suggestions": [{"category": c, "title": c, "reason": "fits"} for c in categories[:3]],
+            "needs_to_know": None,
+            "candidates": [{"category": c} for c in categories],
+        },
+    )
+
+
+def _confirmed(category="naics_311211"):
+    from carbon_r.tools.base import ok as _ok
+
+    return _ok(
+        {
+            "chosen_category": category,
+            "confirmed_by_user": True,
+            "factor": {"category": category, "factor": "0.55"},
+        },
+        "categorised, confirmed by the user",
+    )
+
+
+def _spend_kit(session, *, suggest=None, confirm=None, spend=None, logged=None):
     from carbon_r.tools.base import ok as _ok
 
     def log(session_id, description, result, **context):
@@ -351,22 +381,10 @@ def _spend_kit(session, *, match, spend=None, logged=None):
 
     return Toolkit(
         session,
-        match_category=lambda description: match,
+        suggest=suggest or (lambda description: _suggested()),
+        confirm=confirm or (lambda description, category, offered: _confirmed(category)),
         spend=spend or (lambda *a, **k: _ok({}, "x")),
         log_spend=log,
-    )
-
-
-def _matched():
-    from carbon_r.tools.base import ok as _ok
-
-    return _ok(
-        {
-            "chosen_category": "naics_311211",
-            "confidence": 0.93,
-            "factor": {"category": "naics_311211", "factor": "0.55"},
-        },
-        "matched",
     )
 
 
@@ -385,35 +403,99 @@ def _spend_ok(description, amount, currency, spent_on):
 SPEND_ARGS = (
     '{"description": "flour", "amount": "1000", "currency": "SGD", "spent_on": "2025-03-03"}'
 )
+CONFIRM_ARGS = SPEND_ARGS[:-1] + ', "confirmed_category": "naics_311211"}'
 
 
-def test_a_matched_spend_is_stored_under_handles_the_calculation_can_use():
+def test_the_first_call_only_suggests_and_stores_nothing():
     session = create_session()
-    kit = _spend_kit(session, match=_matched(), spend=_spend_ok)
+    kit = _spend_kit(session, spend=_spend_ok)
     result = kit.dispatch("match_spend_item", SPEND_ARGS)
+    assert result.status == "no_results"
+    assert result.data["awaiting_confirmation"] is True
+    assert session.activities == {} and session.factors == {}
+
+
+def test_the_candidates_offered_are_remembered_for_the_description():
+    session = create_session()
+    _spend_kit(session).dispatch("match_spend_item", SPEND_ARGS)
+    assert session.offered["flour"] == ["naics_311211", "naics_311212", "naics_311111"]
+
+
+def test_a_confirmed_spend_is_stored_under_handles_the_calculation_can_use():
+    session = create_session()
+    kit = _spend_kit(session, spend=_spend_ok)
+    kit.dispatch("match_spend_item", SPEND_ARGS)
+    result = kit.dispatch("match_spend_item", CONFIRM_ARGS)
     assert result.status == "ok"
     ref, factor_ref = result.data["activity_ref"], result.data["factor_ref"]
     assert session.activities[ref]["unit"] == "USD"
     assert session.activities[ref]["document_id"] == "spend_item"
     assert session.factors[factor_ref]["category"] == "naics_311211"
+    assert result.data["confirmed_by_user"] is True
 
 
-def test_an_item_put_back_is_returned_and_logged_and_stores_nothing():
-    from carbon_r.tools.base import no_results
+def test_a_confirmation_before_any_suggestion_is_refused():
+    """The agent cannot confirm a category the user was never shown."""
+    session = create_session()
+    result = _spend_kit(session, spend=_spend_ok).dispatch("match_spend_item", CONFIRM_ARGS)
+    assert result.status == "error"
+    assert "without confirmed_category first" in result.message
+    assert session.activities == {} and session.factors == {}
+
+
+def test_a_category_that_was_not_offered_is_refused_by_the_confirm_step():
+    from carbon_r.tools.factor_suggest import confirm_factor_category
+
+    result = confirm_factor_category("flour", "naics_999999", ["naics_311211"])
+    assert result.status == "error"
+    assert "not one of the categories offered" in result.message
+
+
+def test_the_offered_list_is_what_the_confirm_step_is_given():
+    session = create_session()
+    seen: list = []
+
+    def confirm(description, category, offered):
+        seen.append(list(offered))
+        return _confirmed(category)
+
+    kit = _spend_kit(session, confirm=confirm, spend=_spend_ok)
+    kit.dispatch("match_spend_item", SPEND_ARGS)
+    kit.dispatch("match_spend_item", CONFIRM_ARGS)
+    assert seen == [["naics_311211", "naics_311212", "naics_311111"]]
+
+
+def test_the_description_is_matched_ignoring_case_and_spacing():
+    session = create_session()
+    kit = _spend_kit(session, spend=_spend_ok)
+    kit.dispatch("match_spend_item", SPEND_ARGS.replace('"flour"', '"  Flour "'))
+    assert kit.dispatch("match_spend_item", CONFIRM_ARGS).status == "ok"
+
+
+def test_a_conversion_failure_after_confirmation_stores_nothing():
+    from carbon_r.tools.base import error as _error
 
     session = create_session()
-    logged: list = []
-    kit = _spend_kit(session, match=no_results("Please categorise this item"), logged=logged)
-    result = kit.dispatch("match_spend_item", SPEND_ARGS)
-    assert result.status == "no_results"
+    kit = _spend_kit(session, spend=lambda *a, **k: _error("no FX rate"))
+    kit.dispatch("match_spend_item", SPEND_ARGS)
+    assert kit.dispatch("match_spend_item", CONFIRM_ARGS).status == "error"
     assert session.activities == {} and session.factors == {}
-    assert logged and logged[0][2] == "no_results"
+
+
+def test_each_step_is_logged_with_whether_it_was_a_confirmation():
+    session = create_session()
+    logged: list = []
+    kit = _spend_kit(session, spend=_spend_ok, logged=logged)
+    kit.dispatch("match_spend_item", SPEND_ARGS)
+    kit.dispatch("match_spend_item", CONFIRM_ARGS)
+    assert [entry[3]["confirmed"] for entry in logged] == [False, True]
+    assert [entry[2] for entry in logged] == ["no_results", "ok"]
 
 
 def test_the_log_records_the_session_and_the_users_amount():
     session = create_session()
     logged: list = []
-    kit = _spend_kit(session, match=_matched(), spend=_spend_ok, logged=logged)
+    kit = _spend_kit(session, spend=_spend_ok, logged=logged)
     kit.dispatch("match_spend_item", SPEND_ARGS)
     session_id, description, status, context = logged[0]
     assert session_id == session.session_id and description == "flour"
@@ -426,15 +508,17 @@ def test_a_log_failure_never_changes_the_answer():
     session = create_session()
     kit = Toolkit(
         session,
-        match_category=lambda d: _matched(),
+        suggest=lambda d: _suggested(),
+        confirm=lambda d, c, o: _confirmed(c),
         spend=_spend_ok,
         log_spend=lambda *a, **k: _error("db down"),
     )
-    assert kit.dispatch("match_spend_item", SPEND_ARGS).status == "ok"
+    kit.dispatch("match_spend_item", SPEND_ARGS)
+    assert kit.dispatch("match_spend_item", CONFIRM_ARGS).status == "ok"
 
 
 def test_a_bad_amount_or_date_is_an_error_not_a_guess():
-    kit = _spend_kit(create_session(), match=_matched(), spend=_spend_ok)
+    kit = _spend_kit(create_session(), spend=_spend_ok)
     bad_amount = SPEND_ARGS.replace('"1000"', '"S$1,000"')
     bad_date = SPEND_ARGS.replace("2025-03-03", "last Tuesday")
     assert kit.dispatch("match_spend_item", bad_amount).status == "error"
@@ -442,7 +526,7 @@ def test_a_bad_amount_or_date_is_an_error_not_a_guess():
 
 
 def test_allocation_needs_a_calculation_the_session_holds():
-    kit = _spend_kit(create_session(), match=_matched())
+    kit = _spend_kit(create_session())
     result = kit.dispatch(
         "allocate_scope3",
         '{"calculation_ref": "calc_9", "contract_revenue_sgd": "1", '
@@ -459,7 +543,7 @@ def test_allocation_carries_the_calculations_disclosures():
         "kg_co2e_exact": "399",
         "disclosures": {"spend_based": True, "dollar_year_unadjusted": True, "not_assured": True},
     }
-    kit = _spend_kit(session, match=_matched())
+    kit = _spend_kit(session)
     result = kit.dispatch(
         "allocate_scope3",
         '{"calculation_ref": "calc_1", "contract_revenue_sgd": "40000", '
