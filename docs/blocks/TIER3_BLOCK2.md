@@ -275,6 +275,47 @@ the design is frozen and committed; built and tuned on the 135 seen items only):
   questions, not whether a person confirms correctly. A total "if the user picks the key's code
   whenever it is among the 3" is reported as an upper bound, labelled as one.
 
+## Redesign: development on the seen items, and the freeze
+
+Built and tuned on the 135 items already seen (dev, test and the first held-out set); the final
+set was not touched. The Census index file (`2017_NAICS_Index_File.xlsx`, SOURCES row 20) was
+loaded: 19,723 of its 20,082 terms map to an EPA category and were embedded (165k tokens), covering
+1,014 of the 1,016 categories. Two development runs, same 135 items, `suggest_seen_20261217T072304Z`
+and `suggest_seen_20261217T073647Z`:
+
+| 112 categorisable + 23 vague | Run 1 (frozen) | Run 2 |
+|---|---|---|
+| M1: accepted code among the 3 shown (target 85%) | 104 of 112 (93%) | 102 of 112 (91%) |
+| M3: vague items asked, no default (target 80%) | 23 of 23 (100%) | 20 of 23 (87%) |
+| Default correct, where one was shown (bar 75%) | 26 of 28 (93%) | 71 of 82 (87%) |
+| Categorisable items given a default | 28 | 82 |
+| Wrong defaults, and vague items given one | 2 and 0 | 11 and 3 |
+| Ordinary items asked a question | 84 | 30 |
+| Of those, questions that changed nothing (the first suggestion was already right) | 61 | 21 |
+
+- **Before the index** (titles only, the previous retrieval): an accepted code was within the top 3
+  for 64% of these items and the judge's single pick was right for 71%. With the index it is 93%.
+  An accepted code is among the 10 candidates for 111 of 112 items; the misses are the judge's
+  ranking, not retrieval.
+- **Run 2 changed one thing:** the judge was told not to ask about the seller or sales channel
+  (retail, wholesaler) and not to ask when its first suggestion clearly fits. 43 of run 1's 84
+  questions were about the seller, and 61 of the 84 were unnecessary. Run 2 asked far fewer, but it
+  also pre-selected far more answers, and some were wrong.
+- **The trade-off is friction against how easily a wrong category can pass.** Pricing it with the
+  author's weighting (a wrong or vague default accepted counts 5, an item the user must choose
+  counts 1), in the worst case where every default is accepted unread: run 1 costs 94, run 2
+  costs 100. At a weighting of 3 run 2 is cheaper (72 against 90), at 10 run 1 is (104 against
+  170). So it is a product decision and not an accuracy one.
+- **The author chose run 1** (2026-12-17), the original prompt: asking too much is visible and
+  costs seconds, a wrong category is silent in a total, and being asked is the safeguard.
+  Run 2's prompt is not in the code. Its run file is kept as the record.
+- **Frozen:** `SUGGESTION_DESIGN_FROZEN = True`, top 10 candidates, three suggestions, the run 1
+  judge instruction (fingerprint `a8cfc9068e5c9a53`). Nothing further is tuned. The final set is
+  run once next, with the criteria committed above, and reported whatever it shows.
+- **Not independent evidence:** these runs are on items that informed the design, and 112 of the
+  items were used to choose between two prompts. They show the design works; the final set shows
+  how well.
+
 ## The retune: selection rule (written and committed before the pool sweep)
 
 The author labelled the 81 held-out items on 2026-12-16 (every row labelled, 15 `NONE`, no

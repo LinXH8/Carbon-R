@@ -105,8 +105,10 @@ class SpendKey(BaseModel):
         return self
 
     def split(self, name: str) -> list[SpendItem]:
-        """One split, or `pool`: dev and test together, the tuning set once test has been seen."""
-        wanted = ("dev", "test") if name == "pool" else (name,)
+        """One split, or a group: `pool` (dev + test) or `seen` (dev + test + holdout: everything
+        the redesigned matcher may be built and tuned on)."""
+        groups = {"pool": ("dev", "test"), "seen": ("dev", "test", "holdout")}
+        wanted = groups.get(name, (name,))
         return [i for i in self.items if i.split in wanted]
 
     def by_id(self) -> dict[str, SpendItem]:

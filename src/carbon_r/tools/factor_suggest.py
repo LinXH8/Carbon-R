@@ -49,7 +49,7 @@ from carbon_r.tools.factors import lookup_emission_factor
 
 TOP_K = 10
 SUGGESTIONS_SHOWN = 3
-SUGGESTION_DESIGN_FROZEN = False
+SUGGESTION_DESIGN_FROZEN = True
 
 # The EPA rows are published for 2022 and in one unit string; the same constants the previous
 # matcher used, restated here so this module does not depend on the one it replaces.

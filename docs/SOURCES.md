@@ -31,6 +31,7 @@ Source texts are stored only in the private database: the Supabase public API is
 | 17 | [Straits Times Index constituents](https://www.sgx.com/indices/products/sti) | SGX | That the 12 peer companies are STI constituents | 2026-11-10 | **verified from primary** (all 12 listed) |
 | 18 | [Supply Chain GHG Emission Factors v1.3 by NAICS-6](https://doi.org/10.23719/1531143) (CO2e file) | US EPA ORD | Spend-based Scope 3 factors (`jurisdiction='US'`) | 2026-12-14 | **verified from primary** (file and documentation read; values not yet loaded) |
 | 19 | [Frankfurter exchange-rate API](https://frankfurter.dev) (ECB reference rates, `providers=ecb`) | Frankfurter (rates: European Central Bank) | `convert_currency`: spend-date SGD to USD | 2026-12-15 | **service documentation read; ECB's own terms not read** |
+| 20 | [2017 NAICS Index File](https://www.census.gov/naics/) (`2017_NAICS_Index_File.xlsx`) | US Census Bureau | Category suggestion for spend-based Scope 3: plain-language terms mapped to 2017 NAICS codes | 2026-12-17 | **file read; the page's usage terms not yet seen** |
 
 ---
 
@@ -349,6 +350,40 @@ Saturday 2024-05-18 returns `"date":"2024-05-17"`, so the rate's own date is in 
 - The ECB's own terms of use (linked from Frankfurter's ECB page) have **not** been read.
   Until they are, this row is not `verified from primary` for the data's terms.
 - No fallback to another rate source.
+
+---
+
+## 20. US Census 2017 NAICS Index File — file read, usage terms not yet seen
+
+Used by `suggest_factor_categories` to find the category a purchase description belongs to: each
+plain-language term ("Ketchup, canning") points at the 2017 NAICS code the industry files it under.
+The EPA factors (section 18) are filed under the same 2017 codes, so a term maps straight to an
+EPA category. The author downloaded the file from the Census Bureau's NAICS site on 2026-12-17.
+
+**What the file is (read from the file itself)**
+
+- `2017_NAICS_Index_File.xlsx`, one sheet `2017NAICS`, SHA-256
+  `fb3b428300f698aa3d623e1a0edc50aaa3b729e930b7cdc22851825f487fb1ac`.
+- Header `NAICS17` and `INDEX ITEM DESCRIPTION`; 20,082 term rows.
+- Of those, 19,723 map to one of the 1,016 EPA categories and are loaded; 359 map to codes the
+  EPA file does not have and are dropped and counted. 1,014 of the 1,016 EPA categories have at
+  least one term.
+
+**What is not yet established.** The Census page's own usage statement (licence, citation
+wording) has not been seen: the author took the file without a screenshot of the page. US
+Census Bureau publications are US Government works, but that is the Bureau's general position and
+not a statement read for this file. Until the page is read this row is not `verified from
+primary`. The terms are classification labels, not numeric or regulatory values; nothing from
+the file reaches a figure except by pointing at a category whose factor comes from section 18.
+
+**Decisions recorded**
+
+- Only the terms are embedded; they are held in `factor_category_index_terms` (migration 0013),
+  which carries no factor value. The file is not committed (`data/raw/` is git-ignored).
+- The author's own labels for some items were taken from this same index. The final held-out
+  set records where each label came from (`label_source`) and results are reported for the two
+  groups separately, so the matcher is not credited for finding answers in the source the answers
+  were written from.
 
 ---
 
