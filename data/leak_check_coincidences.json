@@ -91,6 +91,90 @@
       "reason": "A measured count in the spend-matching test run (an API token-usage figure). Equals a peer figure by coincidence, is not one",
       "reviewed_by": "Lin Xiang Hong",
       "reviewed_on": "2026-12-16"
+    },
+    {
+      "path": "data/evals/spend_items.json",
+      "figure": "118",
+      "reason": "An item id in the spend answer key or a run file derived from it ('spend_118' / 'spend_120'). The digits are a sequence number, not a figure. Equals a peer figure by coincidence, is not one",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-17"
+    },
+    {
+      "path": "data/evals/spend_items.json",
+      "figure": "120",
+      "reason": "An item id in the spend answer key or a run file derived from it ('spend_118' / 'spend_120'). The digits are a sequence number, not a figure. Equals a peer figure by coincidence, is not one",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-17"
+    },
+    {
+      "path": "data/evals/runs/spend_holdout_20261216T173316Z.json",
+      "figure": "118",
+      "reason": "An item id in the spend answer key or a run file derived from it ('spend_118' / 'spend_120'). The digits are a sequence number, not a figure. Equals a peer figure by coincidence, is not one",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-17"
+    },
+    {
+      "path": "data/evals/runs/spend_holdout_20261216T173316Z.json",
+      "figure": "120",
+      "reason": "An item id in the spend answer key or a run file derived from it ('spend_118' / 'spend_120'). The digits are a sequence number, not a figure. Equals a peer figure by coincidence, is not one",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-17"
+    },
+    {
+      "path": "data/evals/runs/ledger_holdout_20261216T173747Z.json",
+      "figure": "118",
+      "reason": "An item id in the spend answer key or a run file derived from it ('spend_118' / 'spend_120'). The digits are a sequence number, not a figure. Equals a peer figure by coincidence, is not one",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-17"
+    },
+    {
+      "path": "data/evals/runs/ledger_holdout_20261216T173747Z.json",
+      "figure": "120",
+      "reason": "An item id in the spend answer key or a run file derived from it ('spend_118' / 'spend_120'). The digits are a sequence number, not a figure. Equals a peer figure by coincidence, is not one",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-17"
+    },
+    {
+      "path": "data/evals/runs/spend_pool_20261216T112940Z.json",
+      "figure": "0.36",
+      "reason": "A measured model output: the judge's self-reported confidence for one item in a spend-matching eval run. Equals a peer figure by coincidence, is not one",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-17"
+    },
+    {
+      "path": "data/evals/runs/spend_pool_20261216T112940Z.json",
+      "figure": "0.9",
+      "reason": "A measured model output: the judge's self-reported confidence for one item in a spend-matching eval run. Equals a peer figure by coincidence, is not one",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-17"
+    },
+    {
+      "path": "data/evals/runs/spend_holdout_20261216T173316Z.json",
+      "figure": "0.9",
+      "reason": "A measured model output: the judge's self-reported confidence for one item in a spend-matching eval run. Equals a peer figure by coincidence, is not one",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-17"
+    },
+    {
+      "path": "data/evals/runs/spend_holdout_20261216T173316Z.json",
+      "figure": "0.02",
+      "reason": "A measured model output: the judge's self-reported confidence for one item in a spend-matching eval run. Equals a peer figure by coincidence, is not one ('misc', 0.02)",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-17"
+    },
+    {
+      "path": "tests/test_holdout.py",
+      "figure": "0.9",
+      "reason": "A value the author wrote into a test or a document of this project (a confidence grid value or a test threshold). Equals a peer figure by coincidence, is not one; since changed in the working tree but still present in commit 110130b",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-17"
+    },
+    {
+      "path": "docs/blocks/TIER3_BLOCK2.md",
+      "figure": "0.70",
+      "reason": "A value the author wrote into a test or a document of this project (a confidence grid value or a test threshold). Equals a peer figure by coincidence, is not one; since relabelled as a percentage but still present in commit d3a5d63",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-17"
     }
   ]
 }

@@ -27,6 +27,9 @@ LABELLING_DIR = PROJECT_ROOT / "data" / "generated" / "spend_labelling"
 WORKSHEET = LABELLING_DIR / "spend_items_worksheet.csv"
 # The held-out set, labelled after the first test result existed. Optional: absent until made.
 HOLDOUT_WORKSHEET = LABELLING_DIR / "spend_items_holdout_worksheet_filled.csv"
+# The final set, for the redesigned matcher. Optional until the author has labelled it. Its rows
+# also carry `label_source` (index or own), required here.
+FINAL_WORKSHEET = LABELLING_DIR / "spend_items_final_worksheet_filled.csv"
 LABELLED_BY = "Lin Xiang Hong"
 LABELLED_ON = date(2026, 12, 16)
 LABEL_SOURCE = (
@@ -37,8 +40,10 @@ LABEL_SOURCE = (
 
 
 def read_worksheet(path=WORKSHEET) -> list[dict]:
+    """The rows, each tagged with the day the file was last saved: when it was labelled."""
+    saved = date.fromtimestamp(path.stat().st_mtime)
     with path.open(encoding="utf-8-sig", newline="") as handle:
-        return list(csv.DictReader(handle))
+        return [row | {"_labelled_on": saved} for row in csv.DictReader(handle)]
 
 
 def build(rows: list[dict], known_codes: set[str], labelled_on: date | None = None) -> SpendKey:
@@ -54,6 +59,9 @@ def build(rows: list[dict], known_codes: set[str], labelled_on: date | None = No
             if c not in known_codes:
                 raise ValueError(f"{row['id']}: {c} is not an EPA category in the literals")
         note = row["note"].strip()
+        source = (row.get("label_source") or "").strip().lower()
+        if row["split"] == "final" and source not in ("index", "own"):
+            raise ValueError(f"{row['id']}: label_source must be 'index' or 'own', got {source!r}")
         items.append(
             SpendItem(
                 id=row["id"],
@@ -66,7 +74,12 @@ def build(rows: list[dict], known_codes: set[str], labelled_on: date | None = No
                 alt_codes=alts,
                 note=note,
                 review=note.startswith("REVIEW:"),
-                labelled_on=labelled_on if row["split"] == "holdout" else None,
+                labelled_on=(
+                    row.get("_labelled_on") or labelled_on
+                    if row["split"] in ("holdout", "final")
+                    else None
+                ),
+                label_source=source or None,
             )
         )
     return SpendKey(
@@ -86,6 +99,8 @@ def main() -> int:
         rows = read_worksheet()
         if HOLDOUT_WORKSHEET.exists():
             rows += read_worksheet(HOLDOUT_WORKSHEET)
+        if FINAL_WORKSHEET.exists():
+            rows += read_worksheet(FINAL_WORKSHEET)
         key = build(rows, known, labelled_on=date.today())
     except ValueError as exc:
         print(f"REFUSED: {exc}", file=sys.stderr)
@@ -94,11 +109,12 @@ def main() -> int:
         json.dumps(key.model_dump(mode="json"), indent=1, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
-    dev, test, holdout = (len(key.split(s)) for s in ("dev", "test", "holdout"))
+    dev, test, holdout, final = (len(key.split(s)) for s in ("dev", "test", "holdout", "final"))
     none = sum(not i.categorisable for i in key.items)
     review = sum(i.review for i in key.items)
     print(
-        f"wrote {len(key.items)} items ({dev} dev, {test} test, {holdout} holdout) to "
+        f"wrote {len(key.items)} items ({dev} dev, {test} test, {holdout} holdout, "
+        f"{final} final) to "
         f"{SPEND_KEY_PATH.relative_to(PROJECT_ROOT)}; {none} not categorisable, "
         f"{review} marked REVIEW"
     )

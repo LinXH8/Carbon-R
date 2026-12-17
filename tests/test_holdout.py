@@ -197,3 +197,38 @@ def test_only_rows_at_the_fixed_floor_are_considered():
 
     sweep = [summary(0.6, floor=0.0), summary(0.91, wrong=1, floor=0.30)]
     assert pick(sweep, 0.30)["confidence"] == 0.91
+
+
+# --- the final set ----------------------------------------------------------------------
+
+
+def test_the_final_set_is_81_new_items_with_a_label_source_column():
+    from make_final_worksheet import DESCRIPTIONS as FINAL
+    from make_final_worksheet import build as build_final
+
+    assert len(FINAL) == 81
+    assert not set(FINAL) & (set(FIRST_SET) | set(DESCRIPTIONS))
+    rows = build_final()
+    assert rows[0]["id"] == "spend_136" and rows[-1]["id"] == "spend_216"
+    assert {r["split"] for r in rows} == {"final"}
+    assert all(r["label_source"] == r["naics_code"] == "" for r in rows)
+
+
+def test_a_final_row_without_a_label_source_is_refused():
+    row = {
+        "id": "spend_136",
+        "split": "final",
+        "description": "x",
+        "amount": "1.00",
+        "currency": "SGD",
+        "spent_on": "2025-03-01",
+        "naics_code": "311211",
+        "alt_codes": "",
+        "note": "",
+        "label_source": "",
+    }
+    with pytest.raises(ValueError, match="label_source"):
+        build_key([row], {"311211"}, labelled_on=date(2027, 1, 5))
+    key = build_key([row | {"label_source": "Index"}], {"311211"}, labelled_on=date(2027, 1, 5))
+    assert key.items[0].label_source == "index"
+    assert key.items[0].labelled_on == date(2027, 1, 5)

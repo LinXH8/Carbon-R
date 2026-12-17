@@ -50,7 +50,7 @@ def build_ledgers(key: SpendKey, seed: int = DEFAULT_SEED) -> list[PurchaseLedge
     """Every ledger, dev first then test, numbered in that order. Deterministic for a seed."""
     ledgers: list[PurchaseLedger] = []
     number = 0
-    for split in ("dev", "test", "holdout"):
+    for split in ("dev", "test", "holdout", "final"):
         items = sorted(key.split(split), key=lambda i: i.id)
         for start in range(0, len(items), ROWS_PER_LEDGER):
             chunk = items[start : start + ROWS_PER_LEDGER]

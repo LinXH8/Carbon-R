@@ -41,7 +41,7 @@ class SpendItem(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
 
     id: str = Field(pattern=r"^spend_\d{3}$")
-    split: Literal["dev", "test", "holdout"]
+    split: Literal["dev", "test", "holdout", "final"]
     description: str = Field(min_length=1)
     amount: Decimal = Field(gt=0)
     currency: Literal["SGD", "USD"]
@@ -57,6 +57,12 @@ class SpendItem(BaseModel):
     # Set for items labelled after the key's own date, so it is on record that a split was
     # labelled after an earlier split's results existed.
     labelled_on: date | None = None
+    # Where the author found the label: `index` (looked up in the Census NAICS index) or `own`
+    # (their own reading of the category titles). Matters once the matcher searches that same
+    # index: items labelled from it are easier for the matcher than their label alone shows, so
+    # results are reported for the two groups separately. None for items labelled before the
+    # field existed.
+    label_source: Literal["index", "own"] | None = None
 
     @property
     def categorisable(self) -> bool:

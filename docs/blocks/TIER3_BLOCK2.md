@@ -226,6 +226,55 @@ any of it is done.
   pool shows no setting that keeps wrong matches low without putting most items back, the
   honest conclusion is that confidence alone is not a good enough gate.
 
+## Redesign: suggest, ask, confirm (decided 2026-12-17; criteria fixed before building the eval)
+
+The held-out result showed that the judge's confidence cannot gate a silent match. The author chose
+to stop matching silently. The design:
+
+- **No category enters a total unless the user confirmed it.** `match_spend_item` returns up to 3
+  ranked suggestions, the best pre-selected, each with the reason. The user accepts or changes; only
+  then does a second call (with the confirmed category) fetch the factor and store the handles. The
+  confirmed category must be one that was offered for that item in the session (the agent cannot
+  invent one), and the audit log records that a person confirmed it.
+- **Retrieval searches the Census NAICS index as well as the titles.** Each of the roughly 20,000
+  plain-language terms ("ketchup", "chopsticks") points to a NAICS code; the search scores a
+  category by its best-matching title or term and shows which term matched. Only codes in the EPA
+  file are kept. The Census file is a primary source and is read and recorded before it is used
+  (rule 5).
+- **The judge is asked what would settle it.** Besides ranking, it says, when two or more candidates
+  fit, the one fact that would choose between them ("commercial or household?"), and the tool puts
+  that question to the user. A description that fits nothing gets no default.
+- **The model still never converts a currency or fetches a factor value.** Confirmation changes who
+  decides the category, not who does the arithmetic.
+
+**Caveat, to be stated with every result:** the author's labels for some items came from the same
+index the matcher now searches. Items labelled that way are easier than their label alone shows. The
+fresh final set records where each label came from (`label_source`: `index` or `own`), and results
+are reported for both groups; the `own` group is the fair test. For the 135 items already seen, the
+nearest record is whether the author's note cites the index (11 of the 112 categorisable items).
+
+**Baselines, on the 135 items already seen (112 categorisable), titles-only search:** an accepted
+code is the top retrieval result for 43%, within the top 3 for 64%, the top 5 for 76%, the top 10
+for 89%; the judge's single pick was an accepted code for 71%.
+
+**What is measured on the final set** (81 new purchases, labelled by the author, run once, after
+the design is frozen and committed; built and tuned on the 135 seen items only):
+
+- **M1, suggestion coverage:** the share of categorisable items with an accepted code among the 3
+  suggestions shown. **Success needs 85% or more.**
+- **M2, default correct:** the share where the pre-selected first suggestion is an accepted code.
+  Reported; 75% or more is the bar for calling the default good.
+- **M3, vague items:** the share of `NONE` items where the tool asks what it needs to know and shows
+  no pre-selected default. **Success needs 80% or more.**
+- **M4, no silent match:** no item reaches a total without a recorded confirmation. Checked by
+  tests, not by a score.
+- All of M1 to M3 reported separately for `index` and `own` labels.
+- **The design succeeds if M1 and M3 are met.** If not, the result is reported as it is and the
+  final set is not used to adjust anything.
+- **What this does not measure:** a human's behaviour. The eval scores the suggestions and the
+  questions, not whether a person confirms correctly. A total "if the user picks the key's code
+  whenever it is among the 3" is reported as an upper bound, labelled as one.
+
 ## The retune: selection rule (written and committed before the pool sweep)
 
 The author labelled the 81 held-out items on 2026-12-16 (every row labelled, 15 `NONE`, no

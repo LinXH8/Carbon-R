@@ -15,7 +15,8 @@
    "alt_codes": [],
    "note": "",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_002",
@@ -28,7 +29,8 @@
    "alt_codes": [],
    "note": "",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_003",
@@ -41,7 +43,8 @@
    "alt_codes": [],
    "note": "",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_004",
@@ -56,7 +59,8 @@
    ],
    "note": "Alt covers pork cut from bought-in carcasses",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_005",
@@ -69,7 +73,8 @@
    "alt_codes": [],
    "note": "Frozen means processed, so not shrimp farming or fishing",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_006",
@@ -82,7 +87,8 @@
    "alt_codes": [],
    "note": "Filleting is processing, so not fish farming or fishing",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_007",
@@ -97,7 +103,8 @@
    ],
    "note": "Alt covers oil refined at the oilseed crushing plant",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_008",
@@ -110,7 +117,8 @@
    "alt_codes": [],
    "note": "Milled rice, so not rice farming",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_009",
@@ -123,7 +131,8 @@
    "alt_codes": [],
    "note": "Soy sauce is a prepared sauce",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_010",
@@ -138,7 +147,8 @@
    ],
    "note": "Alt covers greenhouse or indoor-grown greens",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_011",
@@ -153,7 +163,8 @@
    ],
    "note": "Census index lists bean sprouts grown under cover here",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_012",
@@ -166,7 +177,8 @@
    "alt_codes": [],
    "note": "Census index lists tofu here",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_013",
@@ -179,7 +191,8 @@
    "alt_codes": [],
    "note": "",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_014",
@@ -194,7 +207,8 @@
    ],
    "note": "Cane assumed; alt is beet sugar",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_015",
@@ -207,7 +221,8 @@
    "alt_codes": [],
    "note": "",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_016",
@@ -220,7 +235,8 @@
    "alt_codes": [],
    "note": "Read as tea for brewing, not raw crop",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_017",
@@ -233,7 +249,8 @@
    "alt_codes": [],
    "note": "",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_018",
@@ -246,7 +263,8 @@
    "alt_codes": [],
    "note": "",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_019",
@@ -259,7 +277,8 @@
    "alt_codes": [],
    "note": "",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_020",
@@ -272,7 +291,8 @@
    "alt_codes": [],
    "note": "Reviewed by Aaron 2026-12-16: fresh noodles only; dry pasta (311824) not accepted",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_021",
@@ -287,7 +307,8 @@
    ],
    "note": "Alt covers buns from a retail bakery",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_022",
@@ -302,7 +323,8 @@
    ],
    "note": "Alt covers non-folding paperboard food containers",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_023",
@@ -317,7 +339,8 @@
    ],
    "note": "Alt covers polystyrene foam boxes",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_024",
@@ -330,7 +353,8 @@
    "alt_codes": [],
    "note": "",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_025",
@@ -343,7 +367,8 @@
    "alt_codes": [],
    "note": "No specific category for chopsticks; residual wood products",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_026",
@@ -358,7 +383,8 @@
    ],
    "note": "Alt covers firms that cut bought-in foil into rolls",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_027",
@@ -373,7 +399,8 @@
    ],
    "note": "Alt covers non-packaging plastic film",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_028",
@@ -386,7 +413,8 @@
    "alt_codes": [],
    "note": "",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_029",
@@ -399,7 +427,8 @@
    "alt_codes": [],
    "note": "",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_030",
@@ -414,7 +443,8 @@
    ],
    "note": "Reviewed by Aaron 2026-12-16: mainly sanitisers and degreasers; detergents also accepted",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_031",
@@ -427,7 +457,8 @@
    "alt_codes": [],
    "note": "",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_032",
@@ -442,7 +473,8 @@
    ],
    "note": "Reviewed by Aaron 2026-12-16: certified accounting firm as main; general accounting also accepted",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_033",
@@ -455,7 +487,8 @@
    "alt_codes": [],
    "note": "Reviewed by Aaron 2026-12-16: business washes its own uniforms; rental categories not accepted",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_034",
@@ -468,7 +501,8 @@
    "alt_codes": [],
    "note": "",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_035",
@@ -481,7 +515,8 @@
    "alt_codes": [],
    "note": "",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_036",
@@ -494,7 +529,8 @@
    "alt_codes": [],
    "note": "",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_037",
@@ -509,7 +545,8 @@
    ],
    "note": "Census treats custom web page design as programming; alt covers visual design only",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_038",
@@ -522,7 +559,8 @@
    "alt_codes": [],
    "note": "Reviewed by Aaron 2026-12-16: too vague; ask whether an agency or the platform was paid",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_039",
@@ -535,7 +573,8 @@
    "alt_codes": [],
    "note": "",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_040",
@@ -548,7 +587,8 @@
    "alt_codes": [],
    "note": "Premium goes to the insurer, so not the broker code",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_041",
@@ -563,7 +603,8 @@
    ],
    "note": "Alt covers a refrigeration contractor",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_042",
@@ -578,7 +619,8 @@
    ],
    "note": "Census index lists kitchen exhaust hood cleaning under 561790; alt covers general kitchen cleaning",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_043",
@@ -593,7 +635,8 @@
    ],
    "note": "Alt covers same-city delivery",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_044",
@@ -606,7 +649,8 @@
    "alt_codes": [],
    "note": "Fixed broadband assumed",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_045",
@@ -619,7 +663,8 @@
    "alt_codes": [],
    "note": "Treated as office machinery rental, not payment processing fees",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_046",
@@ -635,7 +680,8 @@
    ],
    "note": "Reviewed by Aaron 2026-12-16: description does not say men's or women's; all three accepted",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_047",
@@ -648,7 +694,8 @@
    "alt_codes": [],
    "note": "Commercial refrigeration, so not household appliances",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_048",
@@ -661,7 +708,8 @@
    "alt_codes": [],
    "note": "Reviewed by Aaron 2026-12-16: too vague; ask whether it is a commercial or household range",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_049",
@@ -674,7 +722,8 @@
    "alt_codes": [],
    "note": "Too vague: no product named",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_050",
@@ -687,7 +736,8 @@
    "alt_codes": [],
    "note": "Too vague: no product named",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_051",
@@ -700,7 +750,8 @@
    "alt_codes": [],
    "note": "Could be property management, consulting, head office or franchise fees",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_052",
@@ -713,7 +764,8 @@
    "alt_codes": [],
    "note": "Too vague: no product named",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_053",
@@ -726,7 +778,8 @@
    "alt_codes": [],
    "note": "Could be food, equipment, packaging or cleaning items",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_054",
@@ -739,7 +792,8 @@
    "alt_codes": [],
    "note": "A payment method, not a purchase; need the receipts",
    "review": false,
-   "labelled_on": null
+   "labelled_on": null,
+   "label_source": null
   },
   {
    "id": "spend_055",
@@ -752,7 +806,8 @@
    "alt_codes": [],
    "note": "Dried, so not mushroom farming",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_056",
@@ -767,7 +822,8 @@
    ],
    "note": "Alt covers chilli grown under cover",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_057",
@@ -782,7 +838,8 @@
    ],
    "note": "Alt covers crops grown under cover",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_058",
@@ -795,7 +852,8 @@
    "alt_codes": [],
    "note": "",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_059",
@@ -808,7 +866,8 @@
    "alt_codes": [],
    "note": "",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_060",
@@ -823,7 +882,8 @@
    ],
    "note": "Alt covers beef cut from bought-in carcasses",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_061",
@@ -838,7 +898,8 @@
    ],
    "note": "Alt covers lamb cut from bought-in carcasses",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_062",
@@ -851,7 +912,8 @@
    "alt_codes": [],
    "note": "Filleting is processing, so not fish farming or fishing",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_063",
@@ -864,7 +926,8 @@
    "alt_codes": [],
    "note": "",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_064",
@@ -877,7 +940,8 @@
    "alt_codes": [],
    "note": "NAICS index lists ketchup here, not under prepared sauces (311941)",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_065",
@@ -890,7 +954,8 @@
    "alt_codes": [],
    "note": "",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_066",
@@ -903,7 +968,8 @@
    "alt_codes": [],
    "note": "",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_067",
@@ -916,7 +982,8 @@
    "alt_codes": [],
    "note": "",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_068",
@@ -929,7 +996,8 @@
    "alt_codes": [],
    "note": "Yoghurt is grouped with fluid milk",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_069",
@@ -942,7 +1010,8 @@
    "alt_codes": [],
    "note": "",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_070",
@@ -955,7 +1024,8 @@
    "alt_codes": [],
    "note": "Dried noodles, so dry pasta; fresh noodles would be 311991",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_071",
@@ -968,7 +1038,8 @@
    "alt_codes": [],
    "note": "Vinegar is grouped with prepared sauces",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_072",
@@ -983,7 +1054,8 @@
    ],
    "note": "Sesame oil is usually pressed from the seed; alt covers oil refined or blended from bought-in oil",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_073",
@@ -996,7 +1068,8 @@
    "alt_codes": [],
    "note": "",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_074",
@@ -1009,7 +1082,8 @@
    "alt_codes": [],
    "note": "Table salt and pepper are both grouped with spices",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_075",
@@ -1022,7 +1096,8 @@
    "alt_codes": [],
    "note": "Both are grouped under miscellaneous food",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_076",
@@ -1035,7 +1110,8 @@
    "alt_codes": [],
    "note": "Reviewed by Aaron 2026-12-16: too vague; ask which fruit",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_077",
@@ -1048,7 +1124,8 @@
    "alt_codes": [],
    "note": "Reviewed by Aaron 2026-12-16: two products in different categories; ask the user to split potatoes (111211) and onions (111219)",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_078",
@@ -1061,7 +1138,8 @@
    "alt_codes": [],
    "note": "Frozen prepared food, not plain frozen vegetables",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_079",
@@ -1076,7 +1154,8 @@
    ],
    "note": "NAICS index lists fresh and canned juice here; alt covers frozen juice",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_080",
@@ -1089,7 +1168,8 @@
    "alt_codes": [],
    "note": "",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_081",
@@ -1102,7 +1182,8 @@
    "alt_codes": [],
    "note": "NAICS index lists iced tea here, not under coffee and tea",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_082",
@@ -1115,7 +1196,8 @@
    "alt_codes": [],
    "note": "NAICS index lists milk substitutes here",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_083",
@@ -1128,7 +1210,8 @@
    "alt_codes": [],
    "note": "No specific category for paper straws; residual paper products",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_084",
@@ -1141,7 +1224,8 @@
    "alt_codes": [],
    "note": "",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_085",
@@ -1154,7 +1238,8 @@
    "alt_codes": [],
    "note": "",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_086",
@@ -1167,7 +1252,8 @@
    "alt_codes": [],
    "note": "Coated or treated paper",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_087",
@@ -1180,7 +1266,8 @@
    "alt_codes": [],
    "note": "",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_088",
@@ -1193,7 +1280,8 @@
    "alt_codes": [],
    "note": "",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_089",
@@ -1206,7 +1294,8 @@
    "alt_codes": [],
    "note": "Reviewed by Aaron 2026-12-16: too vague; ask whether rubber or plastic",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_090",
@@ -1219,7 +1308,8 @@
    "alt_codes": [],
    "note": "",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_091",
@@ -1232,7 +1322,8 @@
    "alt_codes": [],
    "note": "",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_092",
@@ -1245,7 +1336,8 @@
    "alt_codes": [],
    "note": "Reviewed by Aaron 2026-12-16: too vague; ask what they are made of",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_093",
@@ -1260,7 +1352,8 @@
    ],
    "note": "NAICS index lists cash register rolls under stationery; alt covers coated thermal paper",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_094",
@@ -1273,7 +1366,8 @@
    "alt_codes": [],
    "note": "No specific category for placemats; paper doilies are listed here",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_095",
@@ -1286,7 +1380,8 @@
    "alt_codes": [],
    "note": "",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_096",
@@ -1299,7 +1394,8 @@
    "alt_codes": [],
    "note": "",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_097",
@@ -1312,7 +1408,8 @@
    "alt_codes": [],
    "note": "",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_098",
@@ -1327,7 +1424,8 @@
    ],
    "note": "Alt covers a machinery repair firm",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_099",
@@ -1342,7 +1440,8 @@
    ],
    "note": "NAICS index lists grease trap cleaning under 562998; alt is the similar septic tank category",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_100",
@@ -1357,7 +1456,8 @@
    ],
    "note": "NAICS index lists inspection-only services under 541990; alt covers a firm that also services them",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_101",
@@ -1370,7 +1470,8 @@
    "alt_codes": [],
    "note": "",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_102",
@@ -1383,7 +1484,8 @@
    "alt_codes": [],
    "note": "",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_103",
@@ -1398,7 +1500,8 @@
    ],
    "note": "Alt covers executive search",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_104",
@@ -1411,7 +1514,8 @@
    "alt_codes": [],
    "note": "",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_105",
@@ -1426,7 +1530,8 @@
    ],
    "note": "Alt covers a reseller with no network of its own",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_106",
@@ -1441,7 +1546,8 @@
    ],
    "note": "Reviewed by Aaron 2026-12-16: software maker as main; online hosting also accepted",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_107",
@@ -1456,7 +1562,8 @@
    ],
    "note": "Reviewed by Aaron 2026-12-16: delivery as main; online platform also accepted",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_108",
@@ -1469,7 +1576,8 @@
    "alt_codes": [],
    "note": "",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_109",
@@ -1485,7 +1593,8 @@
    ],
    "note": "Alts cover charter flights and a freight forwarder",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_110",
@@ -1500,7 +1609,8 @@
    ],
    "note": "Refrigerated trucking is specialised freight; local assumed, alt is long-distance",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_111",
@@ -1513,7 +1623,8 @@
    "alt_codes": [],
    "note": "Reviewed by Aaron 2026-12-16: party and event rental only; other rental categories not accepted",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_112",
@@ -1526,7 +1637,8 @@
    "alt_codes": [],
    "note": "",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_113",
@@ -1539,7 +1651,8 @@
    "alt_codes": [],
    "note": "Reviewed by Aaron 2026-12-16: restaurant equipment only; home cooking equipment (335220) not accepted",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_114",
@@ -1552,7 +1665,8 @@
    "alt_codes": [],
    "note": "NAICS index lists restaurant tables and work benches here",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_115",
@@ -1565,7 +1679,8 @@
    "alt_codes": [],
    "note": "Reviewed by Aaron 2026-12-16: too vague; ask whether restaurant or home furniture, and the material",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_116",
@@ -1578,7 +1693,8 @@
    "alt_codes": [],
    "note": "Reviewed by Aaron 2026-12-16: too vague; ask whether restaurant or home furniture, and the material",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_117",
@@ -1591,7 +1707,8 @@
    "alt_codes": [],
    "note": "Reviewed by Aaron 2026-12-16: too vague; ask whether it is a commercial or household dishwasher",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_118",
@@ -1604,7 +1721,8 @@
    "alt_codes": [],
    "note": "Commercial refrigeration equipment",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_119",
@@ -1617,7 +1735,8 @@
    "alt_codes": [],
    "note": "",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_120",
@@ -1630,7 +1749,8 @@
    "alt_codes": [],
    "note": "",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_121",
@@ -1643,7 +1763,8 @@
    "alt_codes": [],
    "note": "",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_122",
@@ -1656,7 +1777,8 @@
    "alt_codes": [],
    "note": "",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_123",
@@ -1672,7 +1794,8 @@
    ],
    "note": "Same rule as staff uniforms (046): men's or women's not stated, so all three accepted",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_124",
@@ -1689,7 +1812,8 @@
    ],
    "note": "Same rule as staff uniforms (046): clothing type not stated, so all accepted",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_125",
@@ -1702,7 +1826,8 @@
    "alt_codes": [],
    "note": "",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_126",
@@ -1715,7 +1840,8 @@
    "alt_codes": [],
    "note": "",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_127",
@@ -1728,7 +1854,8 @@
    "alt_codes": [],
    "note": "Grower's category, not the florist shop",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_128",
@@ -1741,7 +1868,8 @@
    "alt_codes": [],
    "note": "Reviewed by Aaron 2026-12-16: two products in different categories; ask the user to split mops (339994) and cloths (314999)",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_129",
@@ -1754,7 +1882,8 @@
    "alt_codes": [],
    "note": "Too vague: no product named",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_130",
@@ -1767,7 +1896,8 @@
    "alt_codes": [],
    "note": "Too vague: no product or service named",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_131",
@@ -1780,7 +1910,8 @@
    "alt_codes": [],
    "note": "An accounting entry, not a purchase",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_132",
@@ -1793,7 +1924,8 @@
    "alt_codes": [],
    "note": "Too vague: no product named",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_133",
@@ -1806,7 +1938,8 @@
    "alt_codes": [],
    "note": "Too vague: no product named",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_134",
@@ -1819,7 +1952,8 @@
    "alt_codes": [],
    "note": "Says who was paid, not what was bought",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   },
   {
    "id": "spend_135",
@@ -1832,7 +1966,8 @@
    "alt_codes": [],
    "note": "Could be inventory or soup stock",
    "review": false,
-   "labelled_on": "2026-12-16"
+   "labelled_on": "2026-12-16",
+   "label_source": null
   }
  ]
 }
