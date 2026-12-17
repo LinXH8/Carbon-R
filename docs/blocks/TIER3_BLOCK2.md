@@ -135,7 +135,7 @@ Label provenance and review:
   set only: 44 from the index and 37 their own (22 of those `NONE`). For the earlier sets the nearest
   record is whether the author's note cites the index (11 of 112 categorisable seen items).
 - The author reviewed seven flagged labels on 2026-12-16, after the dev results had been seen; this
-  changed two dev scores' basis (see "The label review"). `labelled_on` is recorded per item for the
+  changed the label of one dev item and one test item to `NONE` (see "The label review"). `labelled_on` is recorded per item for the
   `holdout` and `final` rows, from each worksheet's save date.
 
 Ledger documents: 15 synthetic ledger PDFs (9 rows each, two layouts) exist for the 135 seen items,
