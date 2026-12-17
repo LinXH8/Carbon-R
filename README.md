@@ -84,7 +84,7 @@ Eight tools, each returning `{status, data, message}`:
 | `search_methodology` | Similarity search over GHG Protocol methodology prose, never a factor. Returns verbatim quotes with document and page, or `no_results` — either because nothing is close (retrieval level) or because the closest passages do not answer the question (generation level, decided by a judging model whose quotes must be found verbatim in the passages). Nothing it returns can enter a calculation. |
 | `search_peer_disclosures` | Hybrid search (vector and keyword rankings fused, filtered by company, sector and report year) over 12 Singapore-listed companies' sustainability reports: how they draw boundaries, set targets, treat financed emissions. Returns verified verbatim quotes with company, report and page, or `no_results` (not ingested; a filter that matches nothing, with what does exist; or passages that do not answer). **Never a figure**: the reports' PDF text layers fuse footnote markers onto table numbers, so table-like quotes are withheld and cited by page, and the figure audit flags any peer number stated outside a verified quote. Peer disclosures are self-reported under differing boundaries and periods, and every result says so. |
 | `lookup_peer_disclosure` | Exact SQL (company, scope, optional method, Scope 3 category and report year) over the **hand-verified** peer figures only, never embeddings. Returns every matching row as printed (figure, unit, row label, column header, scope, method, period, PDF and printed page) with who verified it and when. Nothing is summed or converted. `no_results` says Carbon R holds no verified figure, never that the company did not disclose one, and lists what it does hold. |
-| `match_spend_item` | One purchase (description, amount, currency, date) to an EPA supply-chain category and a US-dollar activity. A judging model picks from retrieved candidate category *names*; Python checks the pick, converts the amount at the spend-date Frankfurter rate, and the factor value comes from exact SQL by category. Anything unclear comes back as "please categorise this item" and is left out of the total, not guessed. Every item is logged for review. |
+| `match_spend_item` | One purchase (description, amount, currency, date), in two steps. First a judging model ranks up to three EPA supply-chain categories from the 10 nearest (searched by category title and by Census NAICS index term) and, where the description does not settle it, says the one fact that would; the user chooses. Only then does a second call, with the user's choice, convert the amount at the spend-date Frankfurter rate and fetch the factor by exact SQL. A category nobody was offered cannot be confirmed, and nothing reaches a total unchosen. Every step is logged. |
 | `allocate_scope3` | A customer's share of a stored Scope 3 calculation, from the contract and total revenue the user states. The share is an assumption and the result says so. |
 
 Rolling a year of documents up into a company total is **plain Python in
@@ -478,59 +478,60 @@ by-figure line removes that.
 
 ### Spend-based Scope 3 (Tier 3 Block 2)
 
-Each purchase is matched to a US EPA supply-chain category (1,016 NAICS-6 rows, 2022 US
-dollars, EPA v1.3.0), converted to US dollars at the spend-date rate, and multiplied in Python.
-The answer key is hand-labelled by one person (the author) from the EPA file's titles: 135
-invented purchases for a restaurant kitchen. A label of `NONE` means the description cannot be
-categorised, and the tool is then expected to put the item back. **The headline result is the
-held-out set, and it is not good.**
+Each purchase is matched to a US EPA supply-chain category (1,016 NAICS-6 rows, 2022 US dollars,
+EPA v1.3.0), converted to US dollars at the spend-date rate, and multiplied in Python. The answer
+key is hand-labelled by one person (the author) from the EPA file's titles: 216 invented purchases
+for a restaurant kitchen. A label of `NONE` means the description cannot be categorised.
 
-| Matching (confidence 0.90, top 10 candidates, frozen) | Items | Exact | Wrong | Put back | Vague item wrongly matched | Cost |
-|---|---|---|---|---|---|---|
-| Dev (chosen on) | 23 + 4 vague | 15 | 0 | 8 | 0 of 4 | 8 |
-| Test, run once | 23 + 4 vague | 10 (+1 acceptable) | 1 | 11 | 0 of 4 | 16 |
-| Pool = dev + test (retuned on) | 46 + 8 vague | 25 (+1) | 1 | 19 | 0 of 8 | 24 |
-| **Held-out, run once, never tuned on** | **66 + 15 vague** | **29 of 66** | **5** | **32** | **3 of 15** | **72** |
+**The first design failed and was replaced.** It let a judging model choose the category alone,
+gated by the model's own confidence. On 81 held-out items nothing was tuned on, it matched 29 of 66
+exactly, matched 5 wrongly and 3 vague items that should have been refused, and all 8 errors carried
+confidence 0.91 to 0.98: a cost of 72 against 66 for putting everything back, which failed the
+adequacy check committed in advance. The confidence could not separate right from wrong.
 
-"Cost" is the author's weighting: a wrong match, or a vague item matched, costs 5; a categorisable
-item put back costs 1. Putting back every categorisable item would cost 66 on the held-out set, so
-**on held-out data the tool did worse than doing nothing under that weighting**. The retune rule,
-committed before the pool sweep, required a cost at least 25% below that baseline; the pool met it
-(24 against 46) and the held-out set did not (72 against 66).
+**The redesign stops matching silently.** The judge suggests up to three categories and the user
+chooses; nothing enters a total unchosen. Retrieval also searches the US Census NAICS index (19,723
+plain-language terms such as "ketchup" mapped to categories), not only the category titles. Success
+criteria for a fresh 81-item final set were committed before the eval was written, and the design
+was frozen before the set was run, once:
 
-What went wrong, from the held-out run (`spend_holdout_20261216T173316Z.json`, clean tree):
+| Final set, run once (59 categorisable + 22 vague) | Result | Success |
+|---|---|---|
+| **M1:** an accepted code among the 3 suggestions shown | **51 of 59 (86%)** | 85% |
+| **M3:** vague items asked what is missing, with no default | **22 of 22** | 80% |
+| Default correct, where one was shown | 16 of 18 (89%) | 75% (a bar, not a criterion) |
 
-- **Retrieval was not the main limit.** The author's label was among the 10 candidates for 56 of
-  66 items, and the judge picked it or an accepted alternate for 44 of 66.
-- **The confidence threshold cannot separate right from wrong.** All 8 bad matches (5 wrong, 3
-  vague items matched) carried confidence 0.91 to 0.98, above the threshold; dried shiitake was
-  matched to mushroom farming at 0.95 and tomato ketchup to prepared sauces at 0.98. Meanwhile,
-  of the 26 items put back for low confidence, 14 were correct picks (0.62 to 0.89) and 12 were
-  wrong picks it rightly stopped.
-- **Dev was optimistic.** The first test split had already shown a drop (15 of 23 exact on dev,
-  10 of 23 on test), the pool sweep re-confirmed 0.90 on the same 54 items it was tuned on, and
-  only the fresh set shows how far it fails to generalise.
+**Both criteria were met, and M1 by one item** (50 of 59 would have failed). Read it with these in
+mind:
 
-Reading a purchase ledger is not the weak part: on all 15 ledgers (dev, test and held-out, 135
-rows, two layouts, clean documents only) every row was read exactly (**135 of 135**), the page
-totals were read correctly, and no total or month heading was counted as a purchase. End to end on
-the 9 held-out ledgers, the tool chain's total was **29,609.53 kg CO2e** from 37 matched rows,
-against **62,369.77** at the author's labels. Of the **32,760.24 kg** gap, 28,784.81 is the 32
-items put back, 5,130.89 comes from the 5 wrong matches, and the 3 vague items that were matched
-add 1,155.47. The tool's total equals a recomputation from its own returned inputs, which checks
-the arithmetic and not the matching. The ledger runs re-use the same items as the matching runs, so
-they add reading and the total, not independent matching evidence.
+- On the 15 items the author labelled from their own reading, coverage was **12 of 15 (80%)**,
+  below the bar. On the 44 labelled from the Census index it was 39 of 44 (89%), and that group may be
+  flattered because the matcher now searches the source those labels came from. The `own` group is
+  the fair test, and it is small.
+- The design worked better on items it was built on (93% on 135 seen items) than on new ones, as
+  expected. With 59 items, 86% could plausibly be anywhere from about 75% to 93%.
+- The right category was among the 10 candidates for 57 of 59 items, so the limit is the judge's
+  ranking, not retrieval. Before the index, an accepted code was in the top 3 for 64% of the seen
+  items.
+- The judge still asks a question on 41 of 59 ordinary items, so the user chooses for most of them.
+  A second prompt that asked far fewer questions pre-selected 11 wrong answers on the seen items;
+  the author kept the safer first prompt.
+- If the user picks the author's category whenever it is offered, those picks cover **67% of the
+  key's kg CO2e** (93% on the seen items): the 8 missed items happened to carry a third of the
+  emissions. It is an upper bound, and a person's behaviour was not measured.
 
-Run files: `spend_dev_20261216T100025Z`, `spend_test_20261216T103254Z`,
-`spend_pool_20261216T112940Z`, `spend_holdout_20261216T173316Z` and the matching `ledger_*` files,
-in `data/evals/runs/`. Thresholds were chosen from dev, then confirmed on the pool; **nothing was
-changed after seeing the held-out result**. Details, the sweep, the label review and the limits
-are in [TIER3_BLOCK2.md](docs/blocks/TIER3_BLOCK2.md).
+Reading a purchase ledger is not the weak part: on the 15 ledgers measured with the first design
+(dev, test and held-out, 135 rows, two layouts, clean documents only) every row was read exactly
+(**135 of 135**), page totals were read correctly, and no total or month heading was counted as a
+purchase. The ledger total has not been re-measured under the new design.
+
+Run files, in `data/evals/runs/`: `spend_holdout_20261216T173316Z` (first design, held-out),
+`suggest_seen_20261217T072304Z` (development), `suggest_final_20261217T082626Z` (final, clean tree).
+The sweeps, the label review, the pre-registered criteria and every limit are in
+[TIER3_BLOCK2.md](docs/blocks/TIER3_BLOCK2.md).
 
 Every spend-based figure is labelled indicative with high uncertainty, a US (not Singapore)
-factor, in 2022 dollars with no adjustment to the spend year, and not assured. Given the
-held-out result, a spend-based total from this tool should be read as a lower bound with
-unreliable category matches, and every put-back item is listed as not in the total.
+factor, in 2022 dollars with no adjustment to the spend year, and not assured.
 
 ### What CI runs, and what it does not
 
@@ -766,6 +767,7 @@ listed in [SOURCES.md](docs/SOURCES.md) with its publisher, URL and retrieval da
 | Singapore grid electricity, 2005–2024 | EMA, *Singapore Energy Statistics 2025*, Table 2.4 | — | 2 | CO₂ only |
 | LPG, diesel, petrol, 2025–2026 | DESNZ, *GHG Conversion Factors*, sheet `Fuels` | Open Government Licence v3.0 | 1 | CO₂e |
 | 1,016 US supply-chain categories, 2022 US dollars | US EPA, *Supply Chain GHG Emission Factors v1.3.0 by NAICS-6* | EPA Data License (public domain) | 3, spend-based | CO₂e |
+| 19,723 plain-language index terms mapped to those categories (no factor values) | US Census Bureau, *2017 NAICS Index File* | file read; usage terms not yet seen ([SOURCES.md](docs/SOURCES.md) §20) | n/a | n/a |
 
 Methodology passages come from the GHG Protocol Corporate Standard (2004), Scope 2 Guidance
 (2015) and Scope 3 Standard (2011), WRI / WBCSD. They are used locally under
@@ -846,12 +848,13 @@ Stated plainly, because they bound what any number here means:
   from the documents. Its refusals depend on a judging model that is not deterministic, and
   its quote check proves a quote exists in a source, not that it answers the question. A
   public deployment would show citations rather than GHG Protocol passages.
-- **Spend-based Scope 3 is indicative, and its category matching is weak.** It multiplies money
-  by an American industry average in 2022 dollars, with no adjustment to the spend year, for a
-  Singapore business. On 81 held-out items nothing was tuned on, 29 of 66 categorisable items
-  matched exactly, 5 were wrong, 32 were put back, and 3 of 15 vague items were matched. The
-  judge's confidence does not separate right from wrong picks. One labeller, clean ledger
-  documents in two layouts only.
+- **Spend-based Scope 3 is indicative, and a person must choose every category.** It multiplies
+  money by an American industry average in 2022 dollars, with no adjustment to the spend year, for
+  a Singapore business. The first, silent matcher failed a held-out test and was replaced by
+  suggest-and-confirm. On a fresh 81-item set the right category was among the 3 suggestions for 86%
+  of items (51 of 59), a thin pass on a small set, and 80% on the items labelled without the Census
+  index. Most items still come with a question. One labeller; clean ledger documents in two
+  layouts only; a person's choices were not measured.
 - Where no factor is published for a document's activity year, the latest factor at or
   before it is used, up to two years back, and the substitution is stated on the result.
   Beyond two years, or where nothing is published at or before that year at all, the tool

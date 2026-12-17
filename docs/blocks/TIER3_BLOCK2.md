@@ -4,7 +4,10 @@ Written for someone who was not there: the design decisions and their reasons, t
 found and what caught them, and the evidence behind every number. Environment details and
 career notes live in the local build log, not here.
 
-**Status (2026-12-17):** built, and measured on four splits. The thresholds were chosen on dev,
+**Status (2026-12-17):** the matcher was redesigned after the held-out failure below (suggest, ask,
+confirm, with the Census index) and the redesign met its pre-registered criteria on a fresh final
+set, narrowly: see "Evidence (final set)". The earlier status text follows. Built, and measured on
+four splits. The thresholds were chosen on dev,
 the first test split showed a drop, a retune on the pooled dev and test items kept the same
 values, and a **fresh held-out set of 81 items, run once, shows the category matching is not
 good enough**: see "Evidence (held-out split)". The ledger reading is solid; the matching is not.
@@ -315,6 +318,55 @@ and `suggest_seen_20261217T073647Z`:
 - **Not independent evidence:** these runs are on items that informed the design, and 112 of the
   items were used to choose between two prompts. They show the design works; the final set shows
   how well.
+
+## Evidence (final set, run once, never built or tuned on)
+
+81 new purchases, labelled by the author on 2026-12-17 (`label_source` recorded per item: 44 from the
+Census index, 37 from the author's own reading; 22 `NONE`). Run once on the frozen design at commit
+`724c271`, clean tree: `suggest_final_20261217T082626Z.json`. The criteria are those committed in
+`9d2ed12`, before the eval was written.
+
+| 59 categorisable + 22 vague | All | Label from the index | Label the author's own |
+|---|---|---|---|
+| **M1:** an accepted code among the 3 suggestions (success: 85%) | **51 of 59 (86%)** | 39 of 44 (89%) | **12 of 15 (80%)** |
+| **M3:** vague items asked, no default (success: 80%) | **22 of 22 (100%)** | n/a | 22 of 22 |
+| Default correct, where one was shown (bar: 75%) | 16 of 18 (89%) | 13 of 15 | 3 of 3 |
+| Categorisable items given a default | 18 of 59 | 15 of 44 | 3 of 15 |
+| Accepted code among the 10 candidates (the retrieval ceiling) | 57 of 59 | 42 of 44 | 15 of 15 |
+
+**Both success criteria are met, and M1 narrowly.** 51 of 59 is 86.4%; one fewer would have been
+84.7% and a fail. With 59 items the 95% range around 86% is roughly 75% to 93%, so this shows the
+design works, not that it reaches 85% in general.
+
+- **The fair test is weaker than the headline.** On the 15 categorisable items the author labelled
+  from their own reading, coverage is 12 of 15 (80%), below the 85% bar. That group is small. The
+  index-labelled group scores 89%, and may be flattered by the matcher and the labels sharing a
+  source. Of the 8 misses, 3 were `own` labels and 5 `index`.
+- **Against the seen items it is lower, as expected for unseen ones:** 93% on the 135 seen items.
+- **Retrieval is not the limit.** An accepted code was among the 10 candidates for 57 of 59 items;
+  for 6 of the 8 misses it was a candidate the judge did not rank in its top 3 (pandan leaves, fish
+  balls, coconut milk, glutinous rice, beer in bottles, office stationery).
+- **No silent matches.** Nothing reaches a total without the user choosing a category (tests). The
+  2 wrong defaults shown ("beer in bottles" to packaged-beer stores, "insurance for the delivery
+  van" to van rental) are a risk only if a user accepts them unread. No vague item got a default.
+- **The judge still asks a lot:** 41 of 59 ordinary items came with a question, so the user chooses
+  a category for most items. The author chose this (run 1, above) as the safer design.
+- **The upper-bound total is 67% of the key's kg** (26,329 of 39,440 kg CO2e) if the user picks the
+  author's code whenever it is among the 3 suggestions, against 94% on the seen items. The 8 missed
+  items carry a third of the emissions because their random amounts were large. It is an upper bound
+  and says nothing about how a person would choose.
+
+**Compared with the design it replaces** (confidence-gated, silent): on the earlier 81-item held-out
+set that design matched 29 of 66 exactly, 5 wrongly and 3 vague items wrongly, with all 8 errors
+confident and unseen by anyone. The new design puts an accepted code in front of the user for 86% of
+items on new data, asks about every vague one, and cannot pass an unchosen category into a total. It
+costs the user a choice on most items. The two use different measures and different items, so
+this is a description of two behaviours, not a like-for-like score.
+
+**What was not measured:** a person's behaviour. The eval scores what is suggested and asked, not
+whether a person picks correctly, accepts a wrong default, or tolerates being asked. The ledger
+total under this design has not been re-measured: the earlier ledger eval drove the previous matcher
+and was retired.
 
 ## The retune: selection rule (written and committed before the pool sweep)
 
