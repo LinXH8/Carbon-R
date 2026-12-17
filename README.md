@@ -180,6 +180,8 @@ What each quirk looks like on the page, and what it tests, is described per vers
 
 ### The synthgen v1 baseline
 
+*Re-measured on 17 Dec 2026 after Tier 3 Block 2 changed the classifier prompt; see [Re-measured after Tier 3 Block 2](#re-measured-after-tier-3-block-2-17-dec-2026). The figures below are the 20 Oct run.*
+
 One fresh run on the 166 non-holdout documents, at commit `719b840` (clean tree), model
 `gpt-5.4-mini-2026-03-17`, request `1788ce3e`, 20 Oct 2026:
 
@@ -310,6 +312,60 @@ checks only show the whole path runs.
 prompt *and* the response schema. A cache hit skips only the model call — every step after
 it re-runs against current code, so a fix can be re-measured against the same replies at no
 API cost. Changing the prompt or the schema misses the cache by construction.
+
+### Re-measured after Tier 3 Block 2 (17 Dec 2026)
+
+Block 2 added a fourth document kind (the classifier prompt and so the whole extraction request
+changed) and grew the system prompt, so the Tier 2 numbers above were measured on code that no
+longer exists. They were re-run at commit `0a9d4bc`, which is also what CI passed on. Nothing was
+tuned in response. The extraction and end-to-end runs show a dirty-tree flag only because the new
+peer-agent run record, an untracked file, was in the working tree; no code had changed.
+
+| Eval | Before | Re-run, 17 Dec |
+|---|---|---|
+| Document kind correct, 166 non-holdout v1 documents | 166 of 166 | **166 of 166** |
+| Activity recovered (kind, amount, unit, year) | 166 of 166 | **166 of 166** |
+| **Pipeline kgCO2e exact** | 166 of 166 | **166 of 166** (clean 69, moderate 48, hard 49) |
+| Every field correct, electricity | 80 of 82 | 81 of 82 |
+| Every field correct, LPG | 40 of 42 | 41 of 42 |
+| Every field correct, fuel card | 28 of 42 | 31 of 42 |
+| Field failures | 29 | 25 |
+| Calculation-level scenarios (no model calls) | 21 of 21 | **21 of 21**; Makan Mates 32,680.936 / 40,095.480 / 21,832.925 kg, unchanged |
+| End to end, 3 scenarios, 107 documents: kind, activity, pipeline | 107 of 107 | **107 of 107** |
+| ... year figures, gaps, estimated readings, allocation vs the truth | 3 of 3 scenarios | **3 of 3** (all six checks in each) |
+| `make flow-block2`, `make flow-scope1` (flow checks, not accuracy) | 4 of 4 on all six checks | **4 of 4 on all six checks, both** |
+
+- **This was a fresh reading of every page** (337 model calls, 0 cached), not a re-score of old
+  replies, so the field-level counts include run-to-run variation. Fuel cards improved by 3
+  documents and nothing got worse by more than one; the earlier counts were a re-score of one
+  reading, so the two are not strictly comparable. The emissions figures, the number this project
+  claims, did not move.
+- The retry fired 5 times, was adopted twice, changed one scored value (wrong to right) and made
+  **0 correct fields wrong**.
+- The held-out layout was not re-run: it was scored once and stays that way.
+- The 25 field failures are the same kinds as before: fuel-card card numbers and account numbers
+  with masked digits, a few misread postcodes, and one fuel statement (`fuel_039`) whose totals the
+  consistency check flagged and the retry could not fix.
+
+**Peer agent cases, re-run** (`peer_agent_20261217T103105Z`, the same v4 cases file, same hash, 3
+runs per case): every automatic check passed **3 of 3 in all 4 cases**. The FLCT total-Scope-3 case,
+which was 2 of 3 at the last run, is 3 of 3. Read by hand against each rule:
+
+| Behaviour, read by hand | Before (v4, 14 Dec) | Re-run |
+|---|---|---|
+| Two REITs: both figures with periods, no ranking, no offer to compare | 3 of 3 | 3 of 3 |
+| ... and the reply says the reporting periods differ | 3 of 3 in the 14 Dec runs | 3 of 3 (in 2 of 3 only through the line the code attaches) |
+| Workbook figure: unit, Oct-Sep period, sheet-and-cell citation | 3 of 3 | 3 of 3 |
+| ST Engineering estimate caveat attached (code), and in the model's own words | 3 of 3, 3 of 3 | 3 of 3, 3 of 3 |
+| FLCT: says no company-wide Scope 3 total, gives regional totals labelled, no sum | 2 of 3 | **3 of 3** |
+
+The cases are test-only and were run once more at a final prompt, as the author's rule requires. A
+cases file of 4 questions, run 3 times each, is a small sample, and the model is not deterministic.
+
+Methodology and peer retrieval were not re-run: nothing they depend on changed. Run files for the
+extraction, scenario and flow evals are in the git-ignored `data/generated/eval_runs_*` and
+`flow_checks_*` (this run: `20261217T111454+0000-f4b39c5a`, request `f4b39c5a`); the peer-agent run
+is committed in `data/evals/runs/`.
 
 ### Methodology retrieval (Tier 2 Block 4)
 

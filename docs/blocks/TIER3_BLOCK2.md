@@ -539,6 +539,22 @@ results**, not held-out ones.
 - `TUNED_ON` is now `("dev", "test")`, which opens the holdout gate. The holdout is run once,
   next, and reported whatever it shows.
 
+## Re-measurement of the older evals (17 Dec 2026)
+
+The redesign added `purchase_ledger` to the classifier and grew the system prompt, which changes the
+extraction request (hash `1788ce3e` became `f4b39c5a`) and the agent's instructions, so the Tier 2
+results and the peer agent cases were measured on code that no longer exists. They were re-run at
+`0a9d4bc` with nothing tuned in response; the numbers are in the README ("Re-measured after Tier 3
+Block 2"). Summary: the pipeline emissions figure is **166 of 166** again (kind 166, activity 166),
+the 107-document end-to-end scenarios are **107 of 107** with all six year-level checks matching in
+each of 3 scenarios, the 21 calculation-level scenarios are **21 of 21** with the Makan Mates
+figures to the digit, both flow checks are 4 of 4 on all six checks, and the peer agent cases pass
+every automatic check **3 of 3 in all 4 cases** (FLCT total Scope 3 was 2 of 3). Field-level counts
+moved slightly in the good direction (electricity 81 of 82, LPG 41 of 42, fuel 31 of 42; failures
+25, against 29), but this was a fresh reading and the earlier figures were a re-score, so the two
+are not strictly comparable. The held-out layout was not re-run (scored once, by rule). Methodology
+and peer retrieval were not re-run: nothing they depend on changed.
+
 ## The label review
 
 The author reviewed the seven labels flagged `REVIEW` on 2026-12-16 and changed the worksheet,
