@@ -555,6 +555,51 @@ moved slightly in the good direction (electricity 81 of 82, LPG 41 of 42, fuel 3
 are not strictly comparable. The held-out layout was not re-run (scored once, by rule). Methodology
 and peer retrieval were not re-run: nothing they depend on changed.
 
+## Ledger total under suggest-and-confirm: rules fixed before the run (18 Dec 2026)
+
+The recorded ledger runs (dev, test, holdout) used the previous matcher, which categorised on its
+own. The redesigned matcher cannot produce a ledger total without a person confirming each row,
+so those results do not describe it. This section fixes, before anything is run, how the total
+is re-measured with a simulated person. Nothing below is changed after the results are seen; if a
+defect in the eval itself is found, it is fixed, the run is repeated, and both are reported.
+
+**What is run.** The same 15 ledger PDFs (dev, test and holdout items; there are none for the
+final set). Each page is read by the real extraction pipeline; each row goes through
+`match_spend_item` (suggestions), then a scripted user confirms or declines, then one
+`calculate_emissions` call totals the confirmed rows, as the agent does.
+
+**Reference.** `T_key` per ledger: every categorisable row at its hand-labelled category, using the
+exact-SQL factor and the same recorded exchange rate. Rows whose label is NONE add nothing.
+
+**Two simulated users, both scripted, neither a measurement of people.**
+- *Upper bound ("perfect user"):* confirms the key's main category if it is among the suggestions,
+  otherwise an alternate code the key accepts, otherwise declines. Declines every NONE row.
+- *Lower bound ("lazy user"):* confirms the pre-selected default, always, without looking. If the
+  matcher offered no default (it asked a question instead, or suggested nothing), the row stays
+  unconfirmed and contributes nothing. A default offered for a NONE row is confirmed, and its kg
+  counts, wrongly.
+
+The scripted user may read the key only to choose among what was suggested; nothing it does is fed
+back to the matcher. Both results are labelled simulated.
+
+**The old matcher** is scored from its recorded runs (no rerun), after checking by hash that the
+ledger PDFs and key are the ones those runs used. Its per-ledger total is the sum of the kg it
+counted on that ledger's rows.
+
+**Scored, for the old matcher and both simulated users alike.**
+1. Share of the true kg reached: sum of `T` over the 15 ledgers divided by the sum of `T_key`.
+2. Ledgers within tolerance: `T` within ±15% of that ledger's `T_key` (two-sided, so an overshoot
+   fails as an undershoot does); reported as "n of 15", also per split.
+3. For each row counted wrongly or not at all, which case it is (not read, declined, category
+   not offered, wrong category confirmed, a NONE row counted).
+
+No pass bar is set: this is a descriptive comparison of three behaviours on the same ledgers, and
+is reported whatever it shows.
+
+**Limits stated in advance.** All 15 ledgers use items the design was developed on, so both
+simulated results are likely optimistic against fresh data. One labeller. Clean ledger documents
+only. A perfect user and a lazy user bracket real behaviour; they do not measure it.
+
 ## The label review
 
 The author reviewed the seven labels flagged `REVIEW` on 2026-12-16 and changed the worksheet,
