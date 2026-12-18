@@ -84,7 +84,7 @@ Eight tools, each returning `{status, data, message}`:
 | `search_methodology` | Similarity search over GHG Protocol methodology prose, never a factor. Returns verbatim quotes with document and page, or `no_results` — either because nothing is close (retrieval level) or because the closest passages do not answer the question (generation level, decided by a judging model whose quotes must be found verbatim in the passages). Nothing it returns can enter a calculation. |
 | `search_peer_disclosures` | Hybrid search (vector and keyword rankings fused, filtered by company, sector and report year) over 12 Singapore-listed companies' sustainability reports: how they draw boundaries, set targets, treat financed emissions. Returns verified verbatim quotes with company, report and page, or `no_results` (not ingested; a filter that matches nothing, with what does exist; or passages that do not answer). **Never a figure**: the reports' PDF text layers fuse footnote markers onto table numbers, so table-like quotes are withheld and cited by page, and the figure audit flags any peer number stated outside a verified quote. Peer disclosures are self-reported under differing boundaries and periods, and every result says so. |
 | `lookup_peer_disclosure` | Exact SQL (company, scope, optional method, Scope 3 category and report year) over the **hand-verified** peer figures only, never embeddings. Returns every matching row as printed (figure, unit, row label, column header, scope, method, period, PDF and printed page) with who verified it and when. Nothing is summed or converted. `no_results` says Carbon R holds no verified figure, never that the company did not disclose one, and lists what it does hold. |
-| `match_spend_item` | One purchase (description, amount, currency, date), in two steps. First a judging model ranks up to three EPA supply-chain categories from the 10 nearest (searched by category title and by Census NAICS index term) and, where the description does not settle it, says the one fact that would; the user chooses. Only then does a second call, with the user's choice, convert the amount at the spend-date Frankfurter rate and fetch the factor by exact SQL. A category nobody was offered cannot be confirmed, and nothing reaches a total unchosen. Every step is logged. |
+| `match_spend_item` | One purchase (description, amount, currency, date), in two steps. First a judging model ranks up to five EPA supply-chain categories from the 10 nearest (searched by category title and by Census NAICS index term) and, where the description does not settle it, says the one fact that would; the user chooses. Only then does a second call, with the user's choice, convert the amount at the spend-date Frankfurter rate and fetch the factor by exact SQL. A category nobody was offered cannot be confirmed, and nothing reaches a total unchosen. Every step is logged. |
 | `allocate_scope3` | A customer's share of a stored Scope 3 calculation, from the contract and total revenue the user states. The share is an assumption and the result says so. |
 
 Rolling a year of documents up into a company total is **plain Python in
@@ -586,6 +586,28 @@ mind:
   key's kg CO2e** (93% on the seen items): the 8 missed items happened to carry a third of the
   emissions. It is an upper bound, and a person's behaviour was not measured.
 
+**Five suggestions instead of three (18 Dec 2026).** The final set's misses showed the right
+category usually among the retrieved candidates but outside the judge's three. The author chose one
+change, five suggestions, with the default rule left alone. Criteria were committed before it was
+built, against a three-suggestion baseline on the 216 items whose results had been read: it was
+adopted because the right category was among the suggestions for **164 of 171** (baseline 155), with
+no more wrong defaults (4) and no default on any of the 45 vague items. It was then run once on a new
+83-item set labelled before any output existed:
+
+| Unseen set `final2`, run once (55 categorisable + 28 vague) | Result | Bar |
+|---|---|---|
+| **M1:** an accepted code among the 5 suggestions | **52 of 55 (95%)** | 85% |
+| Same judge output, first 3 only | 50 of 55 (91%) | |
+| **M3:** vague items asked, no default | **28 of 28** | 80% |
+| Default right, where one was shown | 6 of 6 (a default for only 6 of 55) | 75% |
+
+- The 3 misses had no accepted code among the 10 retrieved candidates; on this set retrieval, not
+  ranking, was the limit. On the 12 items labelled from the author's own reading, 10 were covered.
+- If the person picks the author's category whenever it is offered, the picks cover **94% of the
+  key's kg CO2e** (42,502 of 45,100 kg). Upper bound; people were not measured.
+- The judge asks a question on 49 of 55 categorisable items, so the user chooses for nearly all.
+  Two items between five and three suggestions on 55 is within noise. One labeller, 83 items.
+
 Reading a purchase ledger is not the weak part: on the 15 ledgers measured with the first design
 (dev, test and held-out, 135 rows, two layouts, clean documents only) every row was read exactly
 (**135 of 135**), page totals were read correctly, and no total or month heading was counted as a
@@ -615,7 +637,7 @@ rows were read. The previous matcher is scored from its recorded runs.
   One labeller, clean documents only.
 
 Run files, in `data/evals/runs/`: `spend_holdout_20261216T173316Z` (first design, held-out),
-`suggest_seen_20261217T072304Z` (development), `suggest_final_20261217T082626Z` (final, clean tree), `ledger_total_20261218T083811Z` (ledger total, three behaviours).
+`suggest_seen_20261217T072304Z` (development), `suggest_final_20261217T082626Z` (final, clean tree), `suggest_final2_20261218T111102Z` (five suggestions, unseen set), `ledger_total_20261218T083811Z` (ledger total, three behaviours).
 The sweeps, the label review, the pre-registered criteria and every limit are in
 [TIER3_BLOCK2.md](docs/blocks/TIER3_BLOCK2.md).
 
@@ -940,9 +962,10 @@ Stated plainly, because they bound what any number here means:
 - **Spend-based Scope 3 is indicative, and a person must choose every category.** It multiplies
   money by an American industry average in 2022 dollars, with no adjustment to the spend year, for
   a Singapore business. The first, silent matcher failed a held-out test and was replaced by
-  suggest-and-confirm. On a fresh 81-item set the right category was among the 3 suggestions for 86%
-  of items (51 of 59), a thin pass on a small set, and 80% on the items labelled without the Census
-  index. Most items still come with a question. One labeller; clean ledger documents in two
+  suggest-and-confirm. With five suggestions the right category was among them for 95% of items (52
+  of 55) on a fresh 83-item set, and 10 of 12 on the items labelled without the Census index; the
+  earlier three-suggestion design passed a different 81-item set by one item (86%). Most items still
+  come with a question (49 of 55). One labeller; clean ledger documents in two
   layouts only; a person's choices were not measured.
 - Where no factor is published for a document's activity year, the latest factor at or
   before it is used, up to two years back, and the substitution is stated on the result.

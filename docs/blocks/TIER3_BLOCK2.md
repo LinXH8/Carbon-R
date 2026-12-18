@@ -722,6 +722,41 @@ The exporter validated every code against the EPA categories and the key now hol
 categorisable. The labels are committed, with the key's hash, before the run; the run is made once.
 `final2` has no ledgers by design, so `test_every_key_item_appears_in_exactly_one_ledger` skips it.
 
+### Result on the unseen set `final2`, run once (18 Dec 2026)
+
+Run `suggest_final2_20261218T111102Z`, commit `35859ca`, clean tree, design frozen, fingerprint
+`483800cd56abb40e`, labels committed before the run. 83 items: 55 categorisable, 28 vague.
+
+| Measure | Five shown | First three of the same output | Bar |
+|---|---|---|---|
+| M1: an accepted code among the suggestions | **52 of 55 (95%)** | 50 of 55 (91%) | 85%: met |
+| M3: vague items asked, no default | **28 of 28** | 28 of 28 | 80%: met |
+| Default right, where one was shown | 6 of 6, but only 6 of 55 got a default | 6 of 6 | 75%: met |
+| Wrong defaults (must not exceed the three's) | **0** | 0 | met |
+
+By label source: `index` 42 of 43, `own` 10 of 12 (83%; 12 items). Upper bound, if the person picks
+the key's code whenever it is offered: **42,502 of 45,100 kg CO2e (94%)**. First accepted code was
+first for 45 items, second for 5, fourth for 2; not shown for 3.
+
+The 3 misses are kailan, parchment sheets for the steamers and floor cleaner. **None had an
+accepted code among the ten retrieved candidates**, so on this set the loss is retrieval, not
+ranking: the judge showed an accepted code every time one was available.
+
+**What this does and does not show.**
+- All pre-registered bars were met with room (47 of 55 were needed for M1; 52 were reached). The
+  design was developed on other items and this set was unseen, so the 95% is the honest figure,
+  not the 96% on the 216 development items.
+- The controlled comparison is the same judge output shown five ways and three ways: 52 against
+  50 of 55. Two items on 55 is within noise; it supports "suggestions 4 and 5 did not hurt and
+  helped a little", not a measured gain. The earlier final set's 86% is a different set of items
+  and a different labelled mix, so the two figures are not compared as a trend.
+- **The cost, again: the judge asks a question about 49 of the 55 categorisable items** and
+  pre-selects a default for 6. The user chooses for almost every item. A lazy user would confirm
+  very little, so the ledger total with no user effort is lower than the three-suggestion
+  design's was, and a total needs the person's answers. That was the earlier decision and is
+  unchanged.
+- One labeller; 83 items; a person's choices were not measured.
+
 ## The label review
 
 The author reviewed the seven labels flagged `REVIEW` on 2026-12-16 and changed the worksheet,
