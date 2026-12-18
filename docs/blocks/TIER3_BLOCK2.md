@@ -635,6 +635,50 @@ ledger total without the user's answers, which is its purpose. A person's behavi
 the two and was not measured. The 15 ledgers are made of items the design was developed on
 (the unseen final set's item-level upper bound was lower, 67%), so 94.5% is optimistic.
 
+## Five suggestions: the change, the criteria and the baseline (fixed 18 Dec 2026, before the change is built)
+
+**Why.** On the final set the right category was among the judge's three suggestions for 51 of 59
+items by the pre-registered rule; of the 8 misses, 6 had an accepted code among the ten retrieved
+candidates, at ranks 1 to 4 (the other 2 had none). The loss is in the ranking and the cut-off at
+three, not in retrieval. The author chose one change: **show five suggestions instead of three**,
+and keep the default rule fixed.
+
+**The change, and only this.** `SUGGESTIONS_SHOWN` 3 becomes 5. In `JUDGE_INSTRUCTION` the line
+"Rank up to three candidates" and in `CategoryRanking.suggestions` the description "Up to three"
+become "five"; the text that tells the agent and the tool description "up to three" is updated to
+match. Nothing else in the prompt, the retrieval, the thresholds or the schema changes.
+
+**The default rule is not touched in code.** A default is pre-selected only when the judge sets no
+question (`needs_to_know` is null), and it is the first suggestion. Because the prompt text changes,
+the judge's behaviour on questions and first suggestions could still shift, so that is measured,
+not assumed (criteria A2 and A3).
+
+**Baseline: the current design (three suggestions, fingerprint `a8cfc9068e5c9a53`) on all 216
+items whose results have been read** (dev, test, holdout and final; `suggest_developed_20261218T103217Z`,
+commit `dbbea2c`, clean tree, rankings from the cache): M1 **155 of 171** (91%); defaults
+pre-selected for 46 of 171, **42 right and 4 wrong**; vague items (45) all asked, **none given a
+default** (M3 45 of 45). By label source: `index` 39 of 44, `own` 12 of 15. These items are
+development data: the final set's misses were read, so it is no longer unseen.
+
+**Criteria for adopting the change, all on those 216 items, one run of the new prompt:**
+- **A1 coverage:** at least 5 more items covered than the baseline, M1 at least **160 of 171**.
+- **A2 no more wrong defaults:** at most **4** pre-selected defaults whose code is not accepted.
+- **A3 no default on a vague item:** **0** of the 45 vague items given a default (M3 stays 45 of 45).
+
+If all three hold the change is adopted and the design frozen. If any fails it is not adopted,
+three suggestions stay, and the result is recorded. There is no second attempt: this is the one
+variant, so there is nothing to select between, and no further prompt edit is made after seeing
+the result. A defect in the eval itself is fixed and the run repeated, with both reported.
+
+**Then the unseen set (`final2`, 83 items, labelled by the author before any output on it was
+seen), run once**, only if the change is adopted. The same judge output is reported two ways: the
+five suggestions shown, and its first three only, so the effect of suggestions 4 and 5 is read on
+identical rankings. Success is the earlier bar, on the five: M1 at least 85%, M3 at least 80%,
+default right at least 75% where one is shown; and the five must not have more wrong defaults than
+the three. The result is reported whatever it shows. Limits stated in advance: one labeller; the
+unseen set is small (83 items), so a difference of one or two items is within noise; the
+three-suggestion figure on it comes from the five-suggestion judge, not from the old prompt.
+
 ## The label review
 
 The author reviewed the seven labels flagged `REVIEW` on 2026-12-16 and changed the worksheet,
