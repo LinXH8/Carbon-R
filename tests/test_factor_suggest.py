@@ -81,11 +81,19 @@ def test_a_repeated_suggestion_is_shown_once():
     assert [s["category"] for s in result.data["suggestions"]] == ["naics_311421", "naics_311941"]
 
 
-def test_at_most_three_are_shown_and_the_rest_stay_available():
-    everything = ranking(*(c.category for c in CANDIDATES))
-    result = _suggest("x", CANDIDATES, everything)
-    assert len(result.data["suggestions"]) == SUGGESTIONS_SHOWN == 3
-    assert [c["category"] for c in result.data["other_candidates"]] == ["naics_311999"]
+def test_at_most_five_are_shown_and_the_rest_stay_available():
+    more = [*CANDIDATES, cand("311111", "Dog and Cat Food Manufacturing"), cand("311119", "Other")]
+    result = _suggest("x", more, ranking(*(c.category for c in more)))
+    assert len(result.data["suggestions"]) == SUGGESTIONS_SHOWN == 5
+    assert [c["category"] for c in result.data["other_candidates"]] == ["naics_311119"]
+
+
+def test_the_default_rule_is_unchanged_by_showing_more():
+    """A default is the first suggestion, and only when the judge set no question."""
+    more = [*CANDIDATES, cand("311111", "Dog and Cat Food Manufacturing")]
+    codes = [c.category for c in more]
+    assert _suggest("x", more, ranking(*codes)).data["default"] == codes[0]
+    assert _suggest("x", more, ranking(*codes, needs="Which kind?")).data["default"] is None
 
 
 def test_the_index_term_that_matched_is_shown_with_the_suggestion():

@@ -272,7 +272,7 @@ TOOL_DESCRIPTIONS: dict[str, str] = {
     ),
     "match_spend_item": (
         "Spend-based Scope 3, in two steps per purchase. First call (confirmed_category left "
-        "null): returns up to three suggested US EPA supply-chain categories, and a question "
+        "null): returns up to five suggested US EPA supply-chain categories, and a question "
         "when the description does not settle it, as a no_results for you to put to the USER; "
         "nothing is calculated. Second call, with the category the user chose: converts the "
         "amount to US dollars at the spend-date rate in Python, fetches the factor, and returns "

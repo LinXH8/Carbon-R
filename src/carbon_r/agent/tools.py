@@ -381,7 +381,7 @@ class Toolkit:
 
         Two steps, because no category enters a total unless a person confirmed it:
 
-        1. Without `confirmed_category`: suggest up to three categories and put them to the user
+        1. Without `confirmed_category`: suggest up to five categories and put them to the user
            (a `no_results` that says so, with no handles). The candidates offered are kept in the
            session.
         2. With `confirmed_category`: accept it only if it was among the candidates offered for

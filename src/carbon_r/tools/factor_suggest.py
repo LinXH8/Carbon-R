@@ -48,8 +48,8 @@ from carbon_r.tools.base import ToolResult, error, no_results, ok
 from carbon_r.tools.factors import lookup_emission_factor
 
 TOP_K = 10
-SUGGESTIONS_SHOWN = 3
-SUGGESTION_DESIGN_FROZEN = True
+SUGGESTIONS_SHOWN = 5
+SUGGESTION_DESIGN_FROZEN = False
 
 # The EPA rows are published for 2022 and in one unit string; the same constants the previous
 # matcher used, restated here so this module does not depend on the one it replaces.
@@ -89,7 +89,7 @@ class CategoryRanking(BaseModel):
         description="One or two sentences on what the purchase is and which candidates fit"
     )
     suggestions: list[Suggestion] = Field(
-        description="Up to three candidates that could fit, best first. Empty if none fit"
+        description="Up to five candidates that could fit, best first. Empty if none fit"
     )
     needs_to_know: str | None = Field(
         description=(
@@ -109,7 +109,7 @@ final choice: the person confirms.
 
 Rules:
 - Suggest from the candidates below only. Never invent or edit a category id.
-- Rank up to three candidates that could fit, best first. Fewer is fine; none is fine.
+- Rank up to five candidates that could fit, best first. Fewer is fine; none is fine.
 - If the description does not settle which candidate applies, set needs_to_know to the one \
 fact that would (for example commercial or household, bought-in or made on site, which kind). \
 Do the same when it is too vague to categorise ("supplies", "miscellaneous"): say what is missing.
