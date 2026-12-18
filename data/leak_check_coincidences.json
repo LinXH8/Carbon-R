@@ -259,6 +259,20 @@
       "reason": "A measured count in a suggest-and-confirm eval run file: an API token-usage figure ('total_tokens'). Equals a peer figure by coincidence, is not one",
       "reviewed_by": "Lin Xiang Hong",
       "reviewed_on": "2026-12-17"
+    },
+    {
+      "path": "README.md",
+      "figure": "4",
+      "reason": "a count of cases or checks in the 17 Dec re-measurement section (\"4 of 4\", \"4 cases\"); equals a peer figure by coincidence, is not one",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-18"
+    },
+    {
+      "path": "docs/blocks/TIER3_BLOCK2.md",
+      "figure": "4",
+      "reason": "a count of cases or checks in the re-measurement section (\"4 of 4\", \"4 cases\"); equals a peer figure by coincidence, is not one",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-18"
     }
   ]
 }
