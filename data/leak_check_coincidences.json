@@ -280,6 +280,20 @@
       "reason": "an invented pooled share in a unit test, in commit 6db4d97 only (changed afterwards); equals a peer figure by coincidence, is not one",
       "reviewed_by": "Lin Xiang Hong",
       "reviewed_on": "2026-12-18"
+    },
+    {
+      "path": "data/evals/runs/ledger_total_20261218T083811Z.json",
+      "figure": "118",
+      "reason": "An item id in the spend answer key or a run file derived from it ('spend_118' / 'spend_120'). The digits are a sequence number, not a figure. Equals a peer figure by coincidence, is not one",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-18"
+    },
+    {
+      "path": "data/evals/runs/ledger_total_20261218T083811Z.json",
+      "figure": "120",
+      "reason": "An item id in the spend answer key or a run file derived from it ('spend_118' / 'spend_120'). The digits are a sequence number, not a figure. Equals a peer figure by coincidence, is not one",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-18"
     }
   ]
 }
