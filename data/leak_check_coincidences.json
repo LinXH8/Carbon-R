@@ -357,6 +357,20 @@
       "reason": "An item id in the spend answer key ('spend_223'). The digits are a sequence number, not a figure. Equals a peer figure by coincidence, is not one",
       "reviewed_by": "Lin Xiang Hong",
       "reviewed_on": "2026-12-18"
+    },
+    {
+      "path": "data/evals/runs/suggest_final2_20261218T111102Z.json",
+      "figure": "943",
+      "reason": "A token count in the run's usage log ('total_tokens'). Equals a peer figure by coincidence, is not one",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-18"
+    },
+    {
+      "path": "data/evals/runs/suggest_final2_20261218T111102Z.json",
+      "figure": "223",
+      "reason": "An item id in the spend answer key or a run file derived from it ('spend_223'). The digits are a sequence number, not a figure. Equals a peer figure by coincidence, is not one",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-18"
     }
   ]
 }
