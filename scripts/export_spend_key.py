@@ -30,6 +30,8 @@ HOLDOUT_WORKSHEET = LABELLING_DIR / "spend_items_holdout_worksheet_filled.csv"
 # The final set, for the redesigned matcher. Optional until the author has labelled it. Its rows
 # also carry `label_source` (index or own), required here.
 FINAL_WORKSHEET = LABELLING_DIR / "spend_items_final_worksheet_filled.csv"
+# The second unseen set, for the five-suggestion design; same columns as the final set.
+FINAL2_WORKSHEET = LABELLING_DIR / "spend_items_final2_worksheet_filled.csv"
 LABELLED_BY = "Lin Xiang Hong"
 LABELLED_ON = date(2026, 12, 16)
 LABEL_SOURCE = (
@@ -60,7 +62,7 @@ def build(rows: list[dict], known_codes: set[str], labelled_on: date | None = No
                 raise ValueError(f"{row['id']}: {c} is not an EPA category in the literals")
         note = row["note"].strip()
         source = (row.get("label_source") or "").strip().lower()
-        if row["split"] == "final" and source not in ("index", "own"):
+        if row["split"] in ("final", "final2") and source not in ("index", "own"):
             raise ValueError(f"{row['id']}: label_source must be 'index' or 'own', got {source!r}")
         items.append(
             SpendItem(
@@ -76,7 +78,7 @@ def build(rows: list[dict], known_codes: set[str], labelled_on: date | None = No
                 review=note.startswith("REVIEW:"),
                 labelled_on=(
                     row.get("_labelled_on") or labelled_on
-                    if row["split"] in ("holdout", "final")
+                    if row["split"] in ("holdout", "final", "final2")
                     else None
                 ),
                 label_source=source or None,
@@ -101,6 +103,8 @@ def main() -> int:
             rows += read_worksheet(HOLDOUT_WORKSHEET)
         if FINAL_WORKSHEET.exists():
             rows += read_worksheet(FINAL_WORKSHEET)
+        if FINAL2_WORKSHEET.exists():
+            rows += read_worksheet(FINAL2_WORKSHEET)
         key = build(rows, known, labelled_on=date.today())
     except ValueError as exc:
         print(f"REFUSED: {exc}", file=sys.stderr)
@@ -109,12 +113,14 @@ def main() -> int:
         json.dumps(key.model_dump(mode="json"), indent=1, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
-    dev, test, holdout, final = (len(key.split(s)) for s in ("dev", "test", "holdout", "final"))
+    dev, test, holdout, final, final2 = (
+        len(key.split(s)) for s in ("dev", "test", "holdout", "final", "final2")
+    )
     none = sum(not i.categorisable for i in key.items)
     review = sum(i.review for i in key.items)
     print(
         f"wrote {len(key.items)} items ({dev} dev, {test} test, {holdout} holdout, "
-        f"{final} final) to "
+        f"{final} final, {final2} final2) to "
         f"{SPEND_KEY_PATH.relative_to(PROJECT_ROOT)}; {none} not categorisable, "
         f"{review} marked REVIEW"
     )

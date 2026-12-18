@@ -106,7 +106,9 @@ def test_a_ledger_cannot_be_printed_before_its_period_ends():
 
 def test_every_key_item_appears_in_exactly_one_ledger():
     placed = [r.item_id for d in LEDGERS for r in d.rows]
-    assert sorted(placed) == sorted(i.id for i in KEY.items)
+    # `final2` has no ledgers by design: it is the unseen set, and ledgers made from it would
+    # spend it before the matching result on it has been read.
+    assert sorted(placed) == sorted(i.id for i in KEY.items if i.split != "final2")
 
 
 def test_a_ledger_never_mixes_the_dev_and_test_splits():

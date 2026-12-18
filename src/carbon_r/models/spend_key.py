@@ -41,7 +41,7 @@ class SpendItem(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
 
     id: str = Field(pattern=r"^spend_\d{3}$")
-    split: Literal["dev", "test", "holdout", "final"]
+    split: Literal["dev", "test", "holdout", "final", "final2"]
     description: str = Field(min_length=1)
     amount: Decimal = Field(gt=0)
     currency: Literal["SGD", "USD"]

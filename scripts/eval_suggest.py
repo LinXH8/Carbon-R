@@ -261,9 +261,13 @@ def main(argv: list[str] | None = None) -> int:
         f"top-k {args.top_k}; design frozen: {factor_suggest.SUGGESTION_DESIGN_FROZEN}"
     )
     by_group = {name: score(g) for name, g in groups(rows).items() if g}
+    # The same judge output, showing only its first three: what suggestions 4 and 5 add. The
+    # default does not depend on how many are shown, so it is the same in both views.
+    first_three = score([r | {"suggested": r["suggested"][:3]} for r in rows])
     print("\nmeasures (success: M1 >= 85% and M3 >= 80%; default good at >= 75%):")
     for name, s in by_group.items():
         print(line(name, s))
+    print(line("  (first three suggestions only)", first_three))
     v = verdict(by_group["all"])
     print(f"\nverdict on the pre-registered criteria: {v}")
     oracle = oracle_total(rows, get)
@@ -298,6 +302,7 @@ def main(argv: list[str] | None = None) -> int:
         "design_frozen": factor_suggest.SUGGESTION_DESIGN_FROZEN,
         "targets": {"m1": M1_TARGET, "m2": M2_TARGET, "m3": M3_TARGET},
         "groups": by_group,
+        "first_three_only": first_three,
         "verdict": v,
         "upper_bound_total": oracle,
         "rows": rows,
