@@ -142,6 +142,8 @@ def score(rows: list[dict]) -> dict:
         "m3": share(len(asked), len(vague)),
         "candidates_hold_an_accepted_code": len(in_top10),
         "categorisable_asked_a_question": sum(1 for r in cat if r["needs_to_know"]),
+        "wrong_defaults": len(with_default) - len(default_right),
+        "vague_given_a_default": len(vague) - len(asked),
     }
 
 
@@ -212,13 +214,13 @@ def line(name: str, s: dict) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--split", choices=("seen", "final"), required=True)
+    parser.add_argument("--split", choices=("seen", "developed", "final", "final2"), required=True)
     parser.add_argument("--no-cache", action="store_true")
     parser.add_argument("--top-k", type=int, default=factor_suggest.TOP_K)
     parser.add_argument("--show-misses", action="store_true", help="list items that missed")
     args = parser.parse_args(argv)
 
-    if args.split == "final" and not factor_suggest.SUGGESTION_DESIGN_FROZEN:
+    if args.split in ("final", "final2") and not factor_suggest.SUGGESTION_DESIGN_FROZEN:
         print("The suggestion design is not frozen. Freeze it on the seen items first.")
         return 1
 
@@ -292,6 +294,7 @@ def main(argv: list[str] | None = None) -> int:
         "ranker_model": judge_model,
         "fingerprint": judge_fingerprint(),
         "top_k": args.top_k,
+        "suggestions_shown": factor_suggest.SUGGESTIONS_SHOWN,
         "design_frozen": factor_suggest.SUGGESTION_DESIGN_FROZEN,
         "targets": {"m1": M1_TARGET, "m2": M2_TARGET, "m3": M3_TARGET},
         "groups": by_group,
