@@ -679,6 +679,40 @@ the three. The result is reported whatever it shows. Limits stated in advance: o
 unseen set is small (83 items), so a difference of one or two items is within noise; the
 three-suggestion figure on it comes from the five-suggestion judge, not from the old prompt.
 
+### Result on the 216 developed items, and the freeze (18 Dec 2026)
+
+One run of the changed prompt (`suggest_developed_20261218T105426Z`, commit `84f0c96`, clean tree,
+fingerprint `483800cd56abb40e`; baseline `suggest_developed_20261218T103217Z`). **All three criteria
+hold, so the change is adopted and the design frozen.**
+
+| | Baseline (3 shown) | Five shown | Criterion |
+|---|---|---|---|
+| A1 coverage, M1 | 155 of 171 (91%) | **164 of 171 (96%)** | at least 160: met |
+| A2 wrong defaults | 4 | **4** | at most 4: met, at the limit |
+| A3 vague items given a default | 0 of 45 | **0 of 45** | 0: met |
+
+By label source: `index` 42 of 44 (was 39), `own` 13 of 15 (was 12). The kg-weighted upper bound
+rose from 86% to 91% of the key's emissions (an upper bound that assumes the person picks the key's
+code whenever it is offered).
+
+What the five-versus-three comparison says. The same new judge's first three suggestions cover 158
+of 171, so about 3 items of the gain came from the changed prompt's different ranking (the judge is
+not deterministic and a changed prompt reorders it) and 6 from the fourth and fifth suggestions.
+The first accepted code was first for 131 items, second for 20, third for 7, fourth for 4 and fifth
+for 2; it was not shown for 7. Of those 7, 3 had no accepted code among the ten candidates at all
+(flowers for the tables, cleaning spray bottles, insurance for the delivery van).
+
+**A side effect the criteria did not cover: fewer defaults.** The judge pre-selected a default for
+**37** categorisable items, against 46, and asked a question about **134 of 171**, against 125. The
+count of wrong defaults did not rise (4 either way) and no vague item got one, but 22 items lost a
+default and 13 gained one, so the change is more than a one-sided shift. More questions and fewer
+ready-made answers means a lazy user confirms less than before; the ledger totals above were
+measured with the three-suggestion design and would be lower for that user. This is recorded, not
+tuned away: the default rule was to stay fixed, and it did.
+
+The design is frozen at five suggestions (`SUGGESTION_DESIGN_FROZEN` is true). The next measurement
+is the unseen `final2` set, run once.
+
 ## The label review
 
 The author reviewed the seven labels flagged `REVIEW` on 2026-12-16 and changed the worksheet,

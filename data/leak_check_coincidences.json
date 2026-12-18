@@ -294,6 +294,62 @@
       "reason": "An item id in the spend answer key or a run file derived from it ('spend_118' / 'spend_120'). The digits are a sequence number, not a figure. Equals a peer figure by coincidence, is not one",
       "reviewed_by": "Lin Xiang Hong",
       "reviewed_on": "2026-12-18"
+    },
+    {
+      "path": "data/evals/runs/suggest_developed_20261218T103217Z.json",
+      "figure": "118",
+      "reason": "An item id in the spend answer key or a run file derived from it ('spend_118' / 'spend_120' / 'spend_154' / 'spend_187'). The digits are a sequence number, not a figure. Equals a peer figure by coincidence, is not one",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-18"
+    },
+    {
+      "path": "data/evals/runs/suggest_developed_20261218T103217Z.json",
+      "figure": "120",
+      "reason": "An item id in the spend answer key or a run file derived from it ('spend_118' / 'spend_120' / 'spend_154' / 'spend_187'). The digits are a sequence number, not a figure. Equals a peer figure by coincidence, is not one",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-18"
+    },
+    {
+      "path": "data/evals/runs/suggest_developed_20261218T103217Z.json",
+      "figure": "154",
+      "reason": "An item id in the spend answer key or a run file derived from it ('spend_118' / 'spend_120' / 'spend_154' / 'spend_187'). The digits are a sequence number, not a figure. Equals a peer figure by coincidence, is not one",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-18"
+    },
+    {
+      "path": "data/evals/runs/suggest_developed_20261218T103217Z.json",
+      "figure": "187",
+      "reason": "An item id in the spend answer key or a run file derived from it ('spend_118' / 'spend_120' / 'spend_154' / 'spend_187'). The digits are a sequence number, not a figure. Equals a peer figure by coincidence, is not one",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-18"
+    },
+    {
+      "path": "data/evals/runs/suggest_developed_20261218T105426Z.json",
+      "figure": "118",
+      "reason": "An item id in the spend answer key or a run file derived from it ('spend_118' / 'spend_120' / 'spend_154' / 'spend_187'). The digits are a sequence number, not a figure. Equals a peer figure by coincidence, is not one",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-18"
+    },
+    {
+      "path": "data/evals/runs/suggest_developed_20261218T105426Z.json",
+      "figure": "120",
+      "reason": "An item id in the spend answer key or a run file derived from it ('spend_118' / 'spend_120' / 'spend_154' / 'spend_187'). The digits are a sequence number, not a figure. Equals a peer figure by coincidence, is not one",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-18"
+    },
+    {
+      "path": "data/evals/runs/suggest_developed_20261218T105426Z.json",
+      "figure": "154",
+      "reason": "An item id in the spend answer key or a run file derived from it ('spend_118' / 'spend_120' / 'spend_154' / 'spend_187'). The digits are a sequence number, not a figure. Equals a peer figure by coincidence, is not one",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-18"
+    },
+    {
+      "path": "data/evals/runs/suggest_developed_20261218T105426Z.json",
+      "figure": "187",
+      "reason": "An item id in the spend answer key or a run file derived from it ('spend_118' / 'spend_120' / 'spend_154' / 'spend_187'). The digits are a sequence number, not a figure. Equals a peer figure by coincidence, is not one",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-18"
     }
   ]
 }
