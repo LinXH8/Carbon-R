@@ -589,10 +589,33 @@ mind:
 Reading a purchase ledger is not the weak part: on the 15 ledgers measured with the first design
 (dev, test and held-out, 135 rows, two layouts, clean documents only) every row was read exactly
 (**135 of 135**), page totals were read correctly, and no total or month heading was counted as a
-purchase. The ledger total has not been re-measured under the new design.
+purchase.
+
+**The ledger total under the new design** was re-measured on the same 15 ledgers with a scripted
+user standing in for a person (18 Dec 2026; rules and the ±15% tolerance committed before the run).
+Each ledger's total is compared with `T_key`, the total the hand-labelled key implies. All 135 key
+rows were read. The previous matcher is scored from its recorded runs.
+
+| Behaviour | Ledgers within ±15% of the true total | Share of the true kg reached |
+|---|---|---|
+| Previous matcher (categorised on its own) | 1 of 15 | 51.4% |
+| New design, **lazy** user (confirms the pre-selected default only) | 0 of 15 | 25.8% |
+| New design, **perfect** user (confirms the key's code whenever it was suggested) | 12 of 15 | 94.5% |
+
+- The perfect user is an upper bound and the lazy user a lower bound; neither is a person. Real
+  behaviour lies somewhere between, and was not measured.
+- The lazy user fails because the judge pre-selects a default for few rows: of 135 rows, 28 got
+  one (26 right, 2 wrong) and 84 categorisable rows had none, so the lazy total leaves them out.
+  Under this design a ledger total needs the user to answer.
+- For the perfect user, 8 categorisable rows had no accepted code among the suggestions (for
+  example "salmon fillets", "red wine for the restaurant", "work shirts embroidered with the
+  logo"); they account for the 3 ledgers outside tolerance.
+- All 15 ledgers use items the design was developed on, so the perfect-user figures are
+  optimistic against fresh data (the item-level upper bound on the unseen final set was 67%).
+  One labeller, clean documents only.
 
 Run files, in `data/evals/runs/`: `spend_holdout_20261216T173316Z` (first design, held-out),
-`suggest_seen_20261217T072304Z` (development), `suggest_final_20261217T082626Z` (final, clean tree).
+`suggest_seen_20261217T072304Z` (development), `suggest_final_20261217T082626Z` (final, clean tree), `ledger_total_20261218T083811Z` (ledger total, three behaviours).
 The sweeps, the label review, the pre-registered criteria and every limit are in
 [TIER3_BLOCK2.md](docs/blocks/TIER3_BLOCK2.md).
 

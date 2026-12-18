@@ -600,6 +600,41 @@ is reported whatever it shows.
 simulated results are likely optimistic against fresh data. One labeller. Clean ledger documents
 only. A perfect user and a lazy user bracket real behaviour; they do not measure it.
 
+### Result (run 18 Dec 2026, commit `6db4d97`, clean tree; `ledger_total_20261218T083811Z`)
+
+The run first stopped on a dropped database connection; the script raises rather than score a
+partial run, nothing was seen, and the rerun (readings and rankings cached) is the one reported.
+The recorded old runs used the same ledger PDFs (hashes match, all three) but not the same key
+file: the label review and the final set changed it since. `T_key` here is the current key for all
+three behaviours, so the old matcher's two rows that the review turned into NONE count against it
+as rows counted that the key says have no category; this is stated, not corrected. All 135 key
+rows were read for both users.
+
+| Behaviour | Within ±15% | Share of true kg | dev | test | holdout |
+|---|---|---|---|---|---|
+| Old matcher (recorded) | 1 of 15 | 51.4% (51,221 of 99,608 kg) | 0 of 3 | 0 of 3 | 1 of 9 |
+| Lazy user | 0 of 15 | 25.8% (25,703 kg) | 0 of 3 | 0 of 3 | 0 of 9 |
+| Perfect user | 12 of 15 | 94.5% (94,090 kg) | 3 of 3 | 2 of 3 | 7 of 9 |
+
+Rows (135 in all): perfect user, 104 confirmed (102 the key's code, 2 an accepted alternate), 8
+declined because no accepted code was suggested, 23 NONE rows left out (correct). Lazy user, 28
+confirmed (26 right, 2 wrong category), 84 categorisable rows had no pre-selected default so
+were not counted, 23 NONE rows left out; it never confirmed a NONE row. (`no_default` in the run
+file means "nothing confirmed" for both users; for the perfect user it is a code not offered.)
+
+The three perfect-user ledgers outside tolerance each lose one or two rows whose code the
+suggestions did not contain: ledger_006 (commercial refrigerator, 68.2%), ledger_007 (garlic and
+ginger, salmon fillets, 81.9%) and ledger_015 (flowers for the tables, the only categorisable row
+there was 0 counted, 0.0%). The 8 misses are named in the run file.
+
+What this says and does not say. With a user who always chooses correctly from what is offered,
+the new design reaches nearly the whole total and 12 ledgers of 15, where the old matcher on its
+own reached about half and 1 of 15. With a user who accepts only what is pre-selected it reaches a
+quarter, because the judge pre-selects a default for few rows: the design does not produce a
+ledger total without the user's answers, which is its purpose. A person's behaviour lies between
+the two and was not measured. The 15 ledgers are made of items the design was developed on
+(the unseen final set's item-level upper bound was lower, 67%), so 94.5% is optimistic.
+
 ## The label review
 
 The author reviewed the seven labels flagged `REVIEW` on 2026-12-16 and changed the worksheet,

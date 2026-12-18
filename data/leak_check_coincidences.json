@@ -273,6 +273,13 @@
       "reason": "a count of cases or checks in the re-measurement section (\"4 of 4\", \"4 cases\"); equals a peer figure by coincidence, is not one",
       "reviewed_by": "Lin Xiang Hong",
       "reviewed_on": "2026-12-18"
+    },
+    {
+      "path": "tests/test_eval_ledger_total.py",
+      "figure": "0.9",
+      "reason": "an invented pooled share in a unit test, in commit 6db4d97 only (changed afterwards); equals a peer figure by coincidence, is not one",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-18"
     }
   ]
 }

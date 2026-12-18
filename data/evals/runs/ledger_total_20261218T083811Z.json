@@ -1,0 +1,5020 @@
+{
+ "eval": "ledger_total_suggest_and_confirm",
+ "run_at": "2026-12-18T08:38:11.366008+00:00",
+ "git": {
+  "commit": "6db4d97948d5bb88687a1c11218b40f78387cc2a",
+  "dirty": false
+ },
+ "tolerance": "0.15",
+ "key_sha256": "0df296b65f44ce3602b30c940c22e19cbfd3f58eda8cee2672deb3974bc1a933",
+ "ledger_sha256": {
+  "ledger_001": "d64cf9a7fee8a13bc4cf332a8537d9d56287ae4caeafbb551001be3f465ffe5d",
+  "ledger_002": "e760d8baabc7f8309501f6131bbe9ea99f05e4f73f25003a9062bd7a7befbf15",
+  "ledger_003": "7042dabe0cf61e3440ba6c0551c2705d6a2d407e8eb68077c5693e4a87dcfbc1",
+  "ledger_004": "adc281884421de547c431b78daf8c8b605ac228f4b5632745db3a31f158ab26a",
+  "ledger_005": "d0d8ebeb974800f91ce7cd3b87db8328ee5b6448f063f80f96b6231ec372cbfb",
+  "ledger_006": "94d4d0e2a0df6ceb184e269e6b1f7da4cbbac9f7aee251cdfe4f8ca7fe7d7b77",
+  "ledger_007": "79a11d5bc5fba302834b07edc55d6921f3500115acb75219fd3475b303f6384b",
+  "ledger_008": "cf570d60f07eca1bb1c374dd0970fd9f4519fc61386cfef40ea975596f41970b",
+  "ledger_009": "397f202d461d04c3bce82b03ee838bde3f1de82b12c6a1ebed3690d3ff72a550",
+  "ledger_010": "ee16a0da0542cda1e0fee5df549dde510bd89a0dc7bd9370fdebaee1a2840333",
+  "ledger_011": "f6d9016a0822eff2a06c18da726581e14e6288ec0f8e91bf825955f8d2e4b142",
+  "ledger_012": "90851250e819f03e0fbdc0215c6ee78e9ddef07f420cb51213d0420307058f2e",
+  "ledger_013": "98b908a61969da9cf31a15bf267c3be086be29fe1cd62955a307077891626d7e",
+  "ledger_014": "0c2eb2ead9a312d3f916fd2b97cbc1af82bff694bc0a40fc18b75eb62d68e4f1",
+  "ledger_015": "d09a0b002efacb8281bb9f50693bc3a0c25d1ab47b322078328c3c1911b31dab"
+ },
+ "pipeline_hash": "f4b39c5a",
+ "extraction_model": "gpt-5.4-mini-2026-03-17",
+ "embedding_model": "text-embedding-3-small",
+ "judge_fingerprint": "a8cfc9068e5c9a53",
+ "old_matcher_check": {
+  "runs": {
+   "dev": {
+    "file": "ledger_dev_20261216T100150Z.json",
+    "commit": "7f07eef6d31636bfdb069cf8cfee6071d2a62ecc",
+    "ledger_pdfs_match": true,
+    "key_unchanged": false
+   },
+   "test": {
+    "file": "ledger_test_20261216T103421Z.json",
+    "commit": "800ad1d1f29be0972eb50c347b0f5513c182c1e6",
+    "ledger_pdfs_match": true,
+    "key_unchanged": false
+   },
+   "holdout": {
+    "file": "ledger_holdout_20261216T173747Z.json",
+    "commit": "d3a5d63aa61b48ef203f2f1648670d414c1218bb",
+    "ledger_pdfs_match": true,
+    "key_unchanged": false
+   }
+  },
+  "ledger_pdfs_match": true,
+  "key_unchanged": false
+ },
+ "summary": {
+  "old matcher": {
+   "all": {
+    "ledgers": 15,
+    "within_tolerance": 1,
+    "total_kg": "51220.7593854055",
+    "key_total_kg": "99607.6720375043",
+    "share_of_true_kg": 0.5142
+   },
+   "dev": {
+    "ledgers": 3,
+    "within_tolerance": 0,
+    "total_kg": "14121.9327814332",
+    "key_total_kg": "19900.9388432331",
+    "share_of_true_kg": 0.7096
+   },
+   "holdout": {
+    "ledgers": 9,
+    "within_tolerance": 1,
+    "total_kg": "29609.5325111187",
+    "key_total_kg": "62369.7724196158",
+    "share_of_true_kg": 0.4747
+   },
+   "test": {
+    "ledgers": 3,
+    "within_tolerance": 0,
+    "total_kg": "7489.2940928536",
+    "key_total_kg": "17336.9607746554",
+    "share_of_true_kg": 0.432
+   }
+  },
+  "perfect user": {
+   "all": {
+    "ledgers": 15,
+    "within_tolerance": 12,
+    "total_kg": "94090.3944057443",
+    "key_total_kg": "99607.6720375043",
+    "share_of_true_kg": 0.9446
+   },
+   "dev": {
+    "ledgers": 3,
+    "within_tolerance": 3,
+    "total_kg": "19728.5831494011",
+    "key_total_kg": "19900.9388432331",
+    "share_of_true_kg": 0.9913
+   },
+   "holdout": {
+    "ledgers": 9,
+    "within_tolerance": 7,
+    "total_kg": "57411.2887713518",
+    "key_total_kg": "62369.7724196158",
+    "share_of_true_kg": 0.9205
+   },
+   "test": {
+    "ledgers": 3,
+    "within_tolerance": 2,
+    "total_kg": "16950.5224849914",
+    "key_total_kg": "17336.9607746554",
+    "share_of_true_kg": 0.9777
+   }
+  },
+  "lazy user": {
+   "all": {
+    "ledgers": 15,
+    "within_tolerance": 0,
+    "total_kg": "25703.1749317016",
+    "key_total_kg": "99607.6720375043",
+    "share_of_true_kg": 0.258
+   },
+   "dev": {
+    "ledgers": 3,
+    "within_tolerance": 0,
+    "total_kg": "2910.6103544381",
+    "key_total_kg": "19900.9388432331",
+    "share_of_true_kg": 0.1463
+   },
+   "holdout": {
+    "ledgers": 9,
+    "within_tolerance": 0,
+    "total_kg": "16597.5327136893",
+    "key_total_kg": "62369.7724196158",
+    "share_of_true_kg": 0.2661
+   },
+   "test": {
+    "ledgers": 3,
+    "within_tolerance": 0,
+    "total_kg": "6195.0318635742",
+    "key_total_kg": "17336.9607746554",
+    "share_of_true_kg": 0.3573
+   }
+  }
+ },
+ "per_ledger": {
+  "old matcher": [
+   {
+    "doc_id": "ledger_001",
+    "split": "dev",
+    "total_kg": "7996.1748015473",
+    "key_total_kg": "11708.2536271024",
+    "ratio": 0.683,
+    "within_tolerance": false
+   },
+   {
+    "doc_id": "ledger_002",
+    "split": "dev",
+    "total_kg": "5132.3946087337",
+    "key_total_kg": "6595.8223983561",
+    "ratio": 0.7781,
+    "within_tolerance": false
+   },
+   {
+    "doc_id": "ledger_003",
+    "split": "dev",
+    "total_kg": "993.3633711522",
+    "key_total_kg": "1596.8628177746",
+    "ratio": 0.6221,
+    "within_tolerance": false
+   },
+   {
+    "doc_id": "ledger_004",
+    "split": "test",
+    "total_kg": "952.2107982324",
+    "key_total_kg": "9067.0627765355",
+    "ratio": 0.105,
+    "within_tolerance": false
+   },
+   {
+    "doc_id": "ledger_005",
+    "split": "test",
+    "total_kg": "5812.8780867300",
+    "key_total_kg": "7053.8664627927",
+    "ratio": 0.8241,
+    "within_tolerance": false
+   },
+   {
+    "doc_id": "ledger_006",
+    "split": "test",
+    "total_kg": "724.2052078912",
+    "key_total_kg": "1216.0315353272",
+    "ratio": 0.5955,
+    "within_tolerance": false
+   },
+   {
+    "doc_id": "ledger_007",
+    "split": "holdout",
+    "total_kg": "3737.6696677362",
+    "key_total_kg": "13986.1972888321",
+    "ratio": 0.2672,
+    "within_tolerance": false
+   },
+   {
+    "doc_id": "ledger_008",
+    "split": "holdout",
+    "total_kg": "5403.2266648229",
+    "key_total_kg": "7961.5580181783",
+    "ratio": 0.6787,
+    "within_tolerance": false
+   },
+   {
+    "doc_id": "ledger_009",
+    "split": "holdout",
+    "total_kg": "2837.2793486019",
+    "key_total_kg": "6343.2567487926",
+    "ratio": 0.4473,
+    "within_tolerance": false
+   },
+   {
+    "doc_id": "ledger_010",
+    "split": "holdout",
+    "total_kg": "8181.7874453970",
+    "key_total_kg": "12831.5329305857",
+    "ratio": 0.6376,
+    "within_tolerance": false
+   },
+   {
+    "doc_id": "ledger_011",
+    "split": "holdout",
+    "total_kg": "1083.5878925750",
+    "key_total_kg": "7197.4602727774",
+    "ratio": 0.1506,
+    "within_tolerance": false
+   },
+   {
+    "doc_id": "ledger_012",
+    "split": "holdout",
+    "total_kg": "2857.3989487388",
+    "key_total_kg": "4161.3858021184",
+    "ratio": 0.6866,
+    "within_tolerance": false
+   },
+   {
+    "doc_id": "ledger_013",
+    "split": "holdout",
+    "total_kg": "666.0960364346",
+    "key_total_kg": "3409.5545290208",
+    "ratio": 0.1954,
+    "within_tolerance": false
+   },
+   {
+    "doc_id": "ledger_014",
+    "split": "holdout",
+    "total_kg": "4013.2568348209",
+    "key_total_kg": "5538.8601078079",
+    "ratio": 0.7246,
+    "within_tolerance": false
+   },
+   {
+    "doc_id": "ledger_015",
+    "split": "holdout",
+    "total_kg": "829.2296719914",
+    "key_total_kg": "939.9667215026",
+    "ratio": 0.8822,
+    "within_tolerance": true
+   }
+  ],
+  "perfect user": [
+   {
+    "doc_id": "ledger_001",
+    "split": "dev",
+    "total_kg": "11708.2536271024",
+    "key_total_kg": "11708.2536271024",
+    "ratio": 1.0,
+    "within_tolerance": true
+   },
+   {
+    "doc_id": "ledger_002",
+    "split": "dev",
+    "total_kg": "6595.8223983561",
+    "key_total_kg": "6595.8223983561",
+    "ratio": 1.0,
+    "within_tolerance": true
+   },
+   {
+    "doc_id": "ledger_003",
+    "split": "dev",
+    "total_kg": "1424.5071239426",
+    "key_total_kg": "1596.8628177746",
+    "ratio": 0.8921,
+    "within_tolerance": true
+   },
+   {
+    "doc_id": "ledger_004",
+    "split": "test",
+    "total_kg": "9067.0627765355",
+    "key_total_kg": "9067.0627765355",
+    "ratio": 1.0,
+    "within_tolerance": true
+   },
+   {
+    "doc_id": "ledger_005",
+    "split": "test",
+    "total_kg": "7053.8664627927",
+    "key_total_kg": "7053.8664627927",
+    "ratio": 1.0,
+    "within_tolerance": true
+   },
+   {
+    "doc_id": "ledger_006",
+    "split": "test",
+    "total_kg": "829.5932456632",
+    "key_total_kg": "1216.0315353272",
+    "ratio": 0.6822,
+    "within_tolerance": false
+   },
+   {
+    "doc_id": "ledger_007",
+    "split": "holdout",
+    "total_kg": "11451.7522746387",
+    "key_total_kg": "13986.1972888321",
+    "ratio": 0.8188,
+    "within_tolerance": false
+   },
+   {
+    "doc_id": "ledger_008",
+    "split": "holdout",
+    "total_kg": "7711.5470957079",
+    "key_total_kg": "7961.5580181783",
+    "ratio": 0.9686,
+    "within_tolerance": true
+   },
+   {
+    "doc_id": "ledger_009",
+    "split": "holdout",
+    "total_kg": "5581.2491342790",
+    "key_total_kg": "6343.2567487926",
+    "ratio": 0.8799,
+    "within_tolerance": true
+   },
+   {
+    "doc_id": "ledger_010",
+    "split": "holdout",
+    "total_kg": "12831.5329305857",
+    "key_total_kg": "12831.5329305857",
+    "ratio": 1.0,
+    "within_tolerance": true
+   },
+   {
+    "doc_id": "ledger_011",
+    "split": "holdout",
+    "total_kg": "7021.1952357374",
+    "key_total_kg": "7197.4602727774",
+    "ratio": 0.9755,
+    "within_tolerance": true
+   },
+   {
+    "doc_id": "ledger_012",
+    "split": "holdout",
+    "total_kg": "4161.3858021184",
+    "key_total_kg": "4161.3858021184",
+    "ratio": 1.0,
+    "within_tolerance": true
+   },
+   {
+    "doc_id": "ledger_013",
+    "split": "holdout",
+    "total_kg": "3409.5545290208",
+    "key_total_kg": "3409.5545290208",
+    "ratio": 1.0,
+    "within_tolerance": true
+   },
+   {
+    "doc_id": "ledger_014",
+    "split": "holdout",
+    "total_kg": "5243.0717692639",
+    "key_total_kg": "5538.8601078079",
+    "ratio": 0.9466,
+    "within_tolerance": true
+   },
+   {
+    "doc_id": "ledger_015",
+    "split": "holdout",
+    "total_kg": "0",
+    "key_total_kg": "939.9667215026",
+    "ratio": 0.0,
+    "within_tolerance": false
+   }
+  ],
+  "lazy user": [
+   {
+    "doc_id": "ledger_001",
+    "split": "dev",
+    "total_kg": "836.1595299523",
+    "key_total_kg": "11708.2536271024",
+    "ratio": 0.0714,
+    "within_tolerance": false
+   },
+   {
+    "doc_id": "ledger_002",
+    "split": "dev",
+    "total_kg": "1948.1444616304",
+    "key_total_kg": "6595.8223983561",
+    "ratio": 0.2954,
+    "within_tolerance": false
+   },
+   {
+    "doc_id": "ledger_003",
+    "split": "dev",
+    "total_kg": "126.3063628554",
+    "key_total_kg": "1596.8628177746",
+    "ratio": 0.0791,
+    "within_tolerance": false
+   },
+   {
+    "doc_id": "ledger_004",
+    "split": "test",
+    "total_kg": "602.74845",
+    "key_total_kg": "9067.0627765355",
+    "ratio": 0.0665,
+    "within_tolerance": false
+   },
+   {
+    "doc_id": "ledger_005",
+    "split": "test",
+    "total_kg": "5592.2834135742",
+    "key_total_kg": "7053.8664627927",
+    "ratio": 0.7928,
+    "within_tolerance": false
+   },
+   {
+    "doc_id": "ledger_006",
+    "split": "test",
+    "total_kg": "0",
+    "key_total_kg": "1216.0315353272",
+    "ratio": 0.0,
+    "within_tolerance": false
+   },
+   {
+    "doc_id": "ledger_007",
+    "split": "holdout",
+    "total_kg": "104.1175561392",
+    "key_total_kg": "13986.1972888321",
+    "ratio": 0.0074,
+    "within_tolerance": false
+   },
+   {
+    "doc_id": "ledger_008",
+    "split": "holdout",
+    "total_kg": "3287.2976498857",
+    "key_total_kg": "7961.5580181783",
+    "ratio": 0.4129,
+    "within_tolerance": false
+   },
+   {
+    "doc_id": "ledger_009",
+    "split": "holdout",
+    "total_kg": "720.9314109018",
+    "key_total_kg": "6343.2567487926",
+    "ratio": 0.1137,
+    "within_tolerance": false
+   },
+   {
+    "doc_id": "ledger_010",
+    "split": "holdout",
+    "total_kg": "3500.32443",
+    "key_total_kg": "12831.5329305857",
+    "ratio": 0.2728,
+    "within_tolerance": false
+   },
+   {
+    "doc_id": "ledger_011",
+    "split": "holdout",
+    "total_kg": "4917.9602972290",
+    "key_total_kg": "7197.4602727774",
+    "ratio": 0.6833,
+    "within_tolerance": false
+   },
+   {
+    "doc_id": "ledger_012",
+    "split": "holdout",
+    "total_kg": "1602.5249039016",
+    "key_total_kg": "4161.3858021184",
+    "ratio": 0.3851,
+    "within_tolerance": false
+   },
+   {
+    "doc_id": "ledger_013",
+    "split": "holdout",
+    "total_kg": "87.4116663420",
+    "key_total_kg": "3409.5545290208",
+    "ratio": 0.0256,
+    "within_tolerance": false
+   },
+   {
+    "doc_id": "ledger_014",
+    "split": "holdout",
+    "total_kg": "2376.9647992900",
+    "key_total_kg": "5538.8601078079",
+    "ratio": 0.4291,
+    "within_tolerance": false
+   },
+   {
+    "doc_id": "ledger_015",
+    "split": "holdout",
+    "total_kg": "0",
+    "key_total_kg": "939.9667215026",
+    "ratio": 0.0,
+    "within_tolerance": false
+   }
+  ]
+ },
+ "users": {
+  "perfect user": {
+   "rows": [
+    {
+     "doc_id": "ledger_001",
+     "item_id": "spend_010",
+     "description": "bok choy and other leafy vegetables",
+     "label": "naics_111219",
+     "alt_labels": [
+      "naics_111419"
+     ],
+     "suggested": [
+      "naics_445230",
+      "naics_424480",
+      "naics_111219"
+     ],
+     "default": null,
+     "needs_to_know": "Is this a retail purchase of fresh produce, or is it referring to wholesale or farming activity?",
+     "confirmed": "naics_111219",
+     "case": "exact",
+     "kg_co2e_exact": "1945.2711167208"
+    },
+    {
+     "doc_id": "ledger_001",
+     "item_id": "spend_002",
+     "description": "fresh eggs",
+     "label": "naics_112310",
+     "alt_labels": [],
+     "suggested": [
+      "naics_112310",
+      "naics_424440",
+      "naics_311999"
+     ],
+     "default": "naics_112310",
+     "needs_to_know": null,
+     "confirmed": "naics_112310",
+     "case": "exact",
+     "kg_co2e_exact": "71.5623221736"
+    },
+    {
+     "doc_id": "ledger_001",
+     "item_id": "spend_013",
+     "description": "fresh milk",
+     "label": "naics_311511",
+     "alt_labels": [],
+     "suggested": [
+      "naics_311511",
+      "naics_112120",
+      "naics_445299"
+     ],
+     "default": null,
+     "needs_to_know": "Is this fresh milk being purchased from a dairy producer/manufacturer, or from a retail store?",
+     "confirmed": "naics_311511",
+     "case": "exact",
+     "kg_co2e_exact": "2924.0021149306"
+    },
+    {
+     "doc_id": "ledger_001",
+     "item_id": "spend_001",
+     "description": "wheat flour for noodles",
+     "label": "naics_311211",
+     "alt_labels": [],
+     "suggested": [
+      "naics_311211",
+      "naics_311824",
+      "naics_311999"
+     ],
+     "default": null,
+     "needs_to_know": "Is this purchase the flour itself, or is it for making dry noodles/pasta mixes?",
+     "confirmed": "naics_311211",
+     "case": "exact",
+     "kg_co2e_exact": "2360.8641742831"
+    },
+    {
+     "doc_id": "ledger_001",
+     "item_id": "spend_006",
+     "description": "fresh fish fillets",
+     "label": "naics_311710",
+     "alt_labels": [],
+     "suggested": [
+      "naics_445220",
+      "naics_424460",
+      "naics_311710"
+     ],
+     "default": null,
+     "needs_to_know": "Is this purchase from a retail fish market or from a wholesale supplier/processor?",
+     "confirmed": "naics_311710",
+     "case": "exact",
+     "kg_co2e_exact": "1032.4996002636"
+    },
+    {
+     "doc_id": "ledger_001",
+     "item_id": "spend_007",
+     "description": "cooking oil",
+     "label": "naics_311225",
+     "alt_labels": [
+      "naics_311224"
+     ],
+     "suggested": [
+      "naics_424490",
+      "naics_311225"
+     ],
+     "default": null,
+     "needs_to_know": "Is this a retail/food-use cooking oil product, or a bulk industrial oil ingredient?",
+     "confirmed": "naics_311225",
+     "case": "exact",
+     "kg_co2e_exact": "1232.1257766510"
+    },
+    {
+     "doc_id": "ledger_001",
+     "item_id": "spend_008",
+     "description": "jasmine rice",
+     "label": "naics_311212",
+     "alt_labels": [],
+     "suggested": [
+      "naics_424490",
+      "naics_424510",
+      "naics_311212"
+     ],
+     "default": null,
+     "needs_to_know": "Was the jasmine rice purchased as unpolished rice, polished rice, or a processed rice mix/product?",
+     "confirmed": "naics_311212",
+     "case": "exact",
+     "kg_co2e_exact": "1377.331314301"
+    },
+    {
+     "doc_id": "ledger_001",
+     "item_id": "spend_009",
+     "description": "soy sauce",
+     "label": "naics_311941",
+     "alt_labels": [],
+     "suggested": [
+      "naics_311941"
+     ],
+     "default": "naics_311941",
+     "needs_to_know": null,
+     "confirmed": "naics_311941",
+     "case": "exact",
+     "kg_co2e_exact": "30.289099208"
+    },
+    {
+     "doc_id": "ledger_001",
+     "item_id": "spend_012",
+     "description": "tofu",
+     "label": "naics_311991",
+     "alt_labels": [],
+     "suggested": [
+      "naics_311991"
+     ],
+     "default": "naics_311991",
+     "needs_to_know": null,
+     "confirmed": "naics_311991",
+     "case": "exact",
+     "kg_co2e_exact": "734.3081085707"
+    },
+    {
+     "doc_id": "ledger_002",
+     "item_id": "spend_015",
+     "description": "roasted coffee beans",
+     "label": "naics_311920",
+     "alt_labels": [],
+     "suggested": [
+      "naics_311920",
+      "naics_445299"
+     ],
+     "default": null,
+     "needs_to_know": "Is this a purchase of roasted coffee beans as a manufactured product, or from a retail coffee/tea store?",
+     "confirmed": "naics_311920",
+     "case": "exact",
+     "kg_co2e_exact": "1438.575517456"
+    },
+    {
+     "doc_id": "ledger_002",
+     "item_id": "spend_024",
+     "description": "paper napkins",
+     "label": "naics_322291",
+     "alt_labels": [],
+     "suggested": [
+      "naics_322291",
+      "naics_424130",
+      "naics_322121"
+     ],
+     "default": "naics_322291",
+     "needs_to_know": null,
+     "confirmed": "naics_322291",
+     "case": "exact",
+     "kg_co2e_exact": "1278.175459444"
+    },
+    {
+     "doc_id": "ledger_002",
+     "item_id": "spend_023",
+     "description": "plastic food containers",
+     "label": "naics_326199",
+     "alt_labels": [
+      "naics_326140"
+     ],
+     "suggested": [
+      "naics_326199",
+      "naics_424130"
+     ],
+     "default": null,
+     "needs_to_know": "Are these plastic food containers disposable packaging products for resale, or manufactured plastic containers?",
+     "confirmed": "naics_326199",
+     "case": "exact",
+     "kg_co2e_exact": "422.0670328448"
+    },
+    {
+     "doc_id": "ledger_002",
+     "item_id": "spend_026",
+     "description": "aluminium foil rolls",
+     "label": "naics_331315",
+     "alt_labels": [
+      "naics_332999"
+     ],
+     "suggested": [
+      "naics_332999",
+      "naics_423510",
+      "naics_331315"
+     ],
+     "default": null,
+     "needs_to_know": "Are these household freezer/kitchen foil rolls, or industrial/manufactured aluminum foil stock?",
+     "confirmed": "naics_331315",
+     "case": "exact",
+     "kg_co2e_exact": "714.2509867794"
+    },
+    {
+     "doc_id": "ledger_002",
+     "item_id": "spend_022",
+     "description": "paper takeaway boxes",
+     "label": "naics_322212",
+     "alt_labels": [
+      "naics_322219"
+     ],
+     "suggested": [
+      "naics_322212",
+      "naics_322219"
+     ],
+     "default": null,
+     "needs_to_know": "Are the takeaway boxes folding paperboard cartons or rigid/non-folding food boxes?",
+     "confirmed": "naics_322212",
+     "case": "exact",
+     "kg_co2e_exact": "353.95226"
+    },
+    {
+     "doc_id": "ledger_002",
+     "item_id": "spend_025",
+     "description": "disposable wooden chopsticks",
+     "label": "naics_321999",
+     "alt_labels": [],
+     "suggested": [
+      "naics_321999"
+     ],
+     "default": "naics_321999",
+     "needs_to_know": null,
+     "confirmed": "naics_321999",
+     "case": "exact",
+     "kg_co2e_exact": "669.9690021864"
+    },
+    {
+     "doc_id": "ledger_002",
+     "item_id": "spend_018",
+     "description": "canned soft drinks",
+     "label": "naics_312111",
+     "alt_labels": [],
+     "suggested": [
+      "naics_312111",
+      "naics_332431"
+     ],
+     "default": null,
+     "needs_to_know": "Is the purchase the canned soft drink beverage or the empty cans?",
+     "confirmed": "naics_312111",
+     "case": "exact",
+     "kg_co2e_exact": "201.0691151202"
+    },
+    {
+     "doc_id": "ledger_002",
+     "item_id": "spend_016",
+     "description": "tea leaves",
+     "label": "naics_311920",
+     "alt_labels": [],
+     "suggested": [
+      "naics_111998",
+      "naics_311920",
+      "naics_424490"
+     ],
+     "default": null,
+     "needs_to_know": "Are these raw tea leaves from farming, or processed/packaged tea for sale?",
+     "confirmed": "naics_311920",
+     "case": "exact",
+     "kg_co2e_exact": "1146.3712699341"
+    },
+    {
+     "doc_id": "ledger_002",
+     "item_id": "spend_037",
+     "description": "website design",
+     "label": "naics_541511",
+     "alt_labels": [
+      "naics_541430"
+     ],
+     "suggested": [
+      "naics_541511",
+      "naics_541512",
+      "naics_541430"
+     ],
+     "default": null,
+     "needs_to_know": "Is this primarily custom website/page coding and build work, or mainly graphic/visual design?",
+     "confirmed": "naics_541511",
+     "case": "exact",
+     "kg_co2e_exact": "371.3917545912"
+    },
+    {
+     "doc_id": "ledger_003",
+     "item_id": "spend_050",
+     "description": "sundry expenses",
+     "label": null,
+     "alt_labels": [],
+     "suggested": [],
+     "default": null,
+     "needs_to_know": "What exactly were the sundry expenses for (the actual goods or services purchased)?",
+     "confirmed": null,
+     "case": "none_row_left_out"
+    },
+    {
+     "doc_id": "ledger_003",
+     "item_id": "spend_042",
+     "description": "kitchen exhaust cleaning",
+     "label": "naics_561790",
+     "alt_labels": [
+      "naics_561720"
+     ],
+     "suggested": [
+      "naics_561790",
+      "naics_561720"
+     ],
+     "default": null,
+     "needs_to_know": "Is this a duct/hood cleaning service, or a broader restaurant kitchen janitorial cleaning service?",
+     "confirmed": "naics_561790",
+     "case": "exact",
+     "kg_co2e_exact": "431.1437527904"
+    },
+    {
+     "doc_id": "ledger_003",
+     "item_id": "spend_053",
+     "description": "stuff for the kitchen",
+     "label": null,
+     "alt_labels": [],
+     "suggested": [
+      "naics_442299",
+      "naics_332215",
+      "naics_444190"
+     ],
+     "default": null,
+     "needs_to_know": "What exactly was bought for the kitchen: utensils/cookware, cabinets, appliances, or something else?",
+     "confirmed": null,
+     "case": "none_row_left_out"
+    },
+    {
+     "doc_id": "ledger_003",
+     "item_id": "spend_046",
+     "description": "staff uniforms",
+     "label": "naics_315220",
+     "alt_labels": [
+      "naics_315240",
+      "naics_315280"
+     ],
+     "suggested": [
+      "naics_424330",
+      "naics_424320",
+      "naics_812332"
+     ],
+     "default": null,
+     "needs_to_know": "Are these uniforms being bought as finished garments/wholesale goods, or is this a uniform supply/laundry service?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_003",
+     "item_id": "spend_051",
+     "description": "management fee",
+     "label": null,
+     "alt_labels": [],
+     "suggested": [
+      "naics_561110",
+      "naics_541611",
+      "naics_531312"
+     ],
+     "default": null,
+     "needs_to_know": "What is being managed by the fee: property, investments, or general business/office administration?",
+     "confirmed": null,
+     "case": "none_row_left_out"
+    },
+    {
+     "doc_id": "ledger_003",
+     "item_id": "spend_038",
+     "description": "social media advertising",
+     "label": null,
+     "alt_labels": [],
+     "suggested": [
+      "naics_541830",
+      "naics_541810",
+      "naics_541613"
+     ],
+     "default": null,
+     "needs_to_know": "Is this a service from an ad agency/media buyer, or direct spend paid to the social media platform for ad placements?",
+     "confirmed": null,
+     "case": "none_row_left_out"
+    },
+    {
+     "doc_id": "ledger_003",
+     "item_id": "spend_044",
+     "description": "broadband internet subscription",
+     "label": "naics_517311",
+     "alt_labels": [],
+     "suggested": [
+      "naics_517311",
+      "naics_517312",
+      "naics_517919"
+     ],
+     "default": null,
+     "needs_to_know": "Is the broadband service delivered over wired, wireless, or satellite infrastructure?",
+     "confirmed": "naics_517311",
+     "case": "exact",
+     "kg_co2e_exact": "138.71100"
+    },
+    {
+     "doc_id": "ledger_003",
+     "item_id": "spend_043",
+     "description": "courier deliveries",
+     "label": "naics_492110",
+     "alt_labels": [
+      "naics_492210"
+     ],
+     "suggested": [
+      "naics_492110",
+      "naics_492210",
+      "naics_491110"
+     ],
+     "default": null,
+     "needs_to_know": "Are these express couriers, local messengers, or postal delivery services?",
+     "confirmed": "naics_492110",
+     "case": "exact",
+     "kg_co2e_exact": "728.3460082968"
+    },
+    {
+     "doc_id": "ledger_003",
+     "item_id": "spend_045",
+     "description": "POS terminal rental",
+     "label": "naics_532420",
+     "alt_labels": [],
+     "suggested": [
+      "naics_532420",
+      "naics_532490",
+      "naics_423420"
+     ],
+     "default": "naics_532420",
+     "needs_to_know": null,
+     "confirmed": "naics_532420",
+     "case": "exact",
+     "kg_co2e_exact": "126.3063628554"
+    },
+    {
+     "doc_id": "ledger_004",
+     "item_id": "spend_020",
+     "description": "fresh noodles from a supplier",
+     "label": "naics_311991",
+     "alt_labels": [],
+     "suggested": [
+      "naics_311991",
+      "naics_424490"
+     ],
+     "default": null,
+     "needs_to_know": "Is the supplier the noodle manufacturer or a grocery/food wholesaler?",
+     "confirmed": "naics_311991",
+     "case": "exact",
+     "kg_co2e_exact": "934.9432723575"
+    },
+    {
+     "doc_id": "ledger_004",
+     "item_id": "spend_014",
+     "description": "white sugar",
+     "label": "naics_311314",
+     "alt_labels": [
+      "naics_311313"
+     ],
+     "suggested": [
+      "naics_311314",
+      "naics_311313",
+      "naics_424490"
+     ],
+     "default": null,
+     "needs_to_know": "Is this sugar cane sugar, beet sugar, or just a purchased wholesale product?",
+     "confirmed": "naics_311314",
+     "case": "exact",
+     "kg_co2e_exact": "1384.4762762472"
+    },
+    {
+     "doc_id": "ledger_004",
+     "item_id": "spend_004",
+     "description": "pork belly",
+     "label": "naics_311611",
+     "alt_labels": [
+      "naics_311612"
+     ],
+     "suggested": [
+      "naics_311612",
+      "naics_311611"
+     ],
+     "default": null,
+     "needs_to_know": "Was the pork belly cut from purchased carcasses, or produced in a slaughtering plant?",
+     "confirmed": "naics_311611",
+     "case": "exact",
+     "kg_co2e_exact": "3816.679717872"
+    },
+    {
+     "doc_id": "ledger_004",
+     "item_id": "spend_011",
+     "description": "bean sprouts",
+     "label": "naics_111419",
+     "alt_labels": [
+      "naics_111219"
+     ],
+     "suggested": [
+      "naics_111419"
+     ],
+     "default": "naics_111419",
+     "needs_to_know": null,
+     "confirmed": "naics_111419",
+     "case": "exact",
+     "kg_co2e_exact": "602.74845"
+    },
+    {
+     "doc_id": "ledger_004",
+     "item_id": "spend_019",
+     "description": "beer kegs",
+     "label": "naics_312120",
+     "alt_labels": [],
+     "suggested": [
+      "naics_332439",
+      "naics_312120",
+      "naics_424810"
+     ],
+     "default": null,
+     "needs_to_know": "Are you buying the empty kegs/containers, or beer supplied in kegs?",
+     "confirmed": "naics_312120",
+     "case": "exact",
+     "kg_co2e_exact": "386.4447399524"
+    },
+    {
+     "doc_id": "ledger_004",
+     "item_id": "spend_021",
+     "description": "hamburger buns",
+     "label": "naics_311812",
+     "alt_labels": [
+      "naics_311811"
+     ],
+     "suggested": [
+      "naics_311812",
+      "naics_311811"
+     ],
+     "default": null,
+     "needs_to_know": "Were the hamburger buns made in a commercial bakery or at a retail bakery?",
+     "confirmed": "naics_311812",
+     "case": "exact",
+     "kg_co2e_exact": "989.5595218740"
+    },
+    {
+     "doc_id": "ledger_004",
+     "item_id": "spend_017",
+     "description": "bottled drinking water",
+     "label": "naics_312112",
+     "alt_labels": [],
+     "suggested": [
+      "naics_312112",
+      "naics_445299",
+      "naics_424490"
+     ],
+     "default": null,
+     "needs_to_know": "Was this bottled drinking water purchased retail from a store, or is the category for the manufacturer/wholesaler?",
+     "confirmed": "naics_312112",
+     "case": "exact",
+     "kg_co2e_exact": "23.3472033340"
+    },
+    {
+     "doc_id": "ledger_004",
+     "item_id": "spend_003",
+     "description": "frozen chicken wings",
+     "label": "naics_311615",
+     "alt_labels": [],
+     "suggested": [
+      "naics_311615",
+      "naics_424420",
+      "naics_445210"
+     ],
+     "default": null,
+     "needs_to_know": "Was this purchased as the processed frozen product, or from a wholesaler/retail meat market?",
+     "confirmed": "naics_311615",
+     "case": "exact",
+     "kg_co2e_exact": "535.6843087232"
+    },
+    {
+     "doc_id": "ledger_004",
+     "item_id": "spend_005",
+     "description": "frozen prawns",
+     "label": "naics_311710",
+     "alt_labels": [],
+     "suggested": [
+      "naics_311710",
+      "naics_424460",
+      "naics_424420"
+     ],
+     "default": null,
+     "needs_to_know": "Is this the frozen prawns themselves, or a wholesale purchase of frozen seafood?",
+     "confirmed": "naics_311710",
+     "case": "exact",
+     "kg_co2e_exact": "393.1792861752"
+    },
+    {
+     "doc_id": "ledger_005",
+     "item_id": "spend_027",
+     "description": "cling film",
+     "label": "naics_326112",
+     "alt_labels": [
+      "naics_326113"
+     ],
+     "suggested": [
+      "naics_326112",
+      "naics_326113"
+     ],
+     "default": "naics_326112",
+     "needs_to_know": null,
+     "confirmed": "naics_326112",
+     "case": "exact",
+     "kg_co2e_exact": "961.2499043808"
+    },
+    {
+     "doc_id": "ledger_005",
+     "item_id": "spend_034",
+     "description": "pest control",
+     "label": "naics_561710",
+     "alt_labels": [],
+     "suggested": [
+      "naics_561710",
+      "naics_325320",
+      "naics_115112"
+     ],
+     "default": null,
+     "needs_to_know": "Is this a pest control service visit, or a pesticide/product purchase?",
+     "confirmed": "naics_561710",
+     "case": "exact",
+     "kg_co2e_exact": "128.5505611338"
+    },
+    {
+     "doc_id": "ledger_005",
+     "item_id": "spend_029",
+     "description": "plastic carrier bags",
+     "label": "naics_326111",
+     "alt_labels": [],
+     "suggested": [
+      "naics_326111",
+      "naics_424130",
+      "naics_326199"
+     ],
+     "default": "naics_326111",
+     "needs_to_know": null,
+     "confirmed": "naics_326111",
+     "case": "exact",
+     "kg_co2e_exact": "778.3697822464"
+    },
+    {
+     "doc_id": "ledger_005",
+     "item_id": "spend_031",
+     "description": "dishwashing liquid",
+     "label": "naics_325611",
+     "alt_labels": [],
+     "suggested": [
+      "naics_325611",
+      "naics_325612",
+      "naics_424690"
+     ],
+     "default": "naics_325611",
+     "needs_to_know": null,
+     "confirmed": "naics_325611",
+     "case": "exact",
+     "kg_co2e_exact": "1280.2420113750"
+    },
+    {
+     "doc_id": "ledger_005",
+     "item_id": "spend_033",
+     "description": "uniform laundry service",
+     "label": "naics_812320",
+     "alt_labels": [],
+     "suggested": [
+      "naics_812332",
+      "naics_812320",
+      "naics_812331"
+     ],
+     "default": "naics_812332",
+     "needs_to_know": null,
+     "confirmed": "naics_812320",
+     "case": "exact",
+     "kg_co2e_exact": "660.93454"
+    },
+    {
+     "doc_id": "ledger_005",
+     "item_id": "spend_035",
+     "description": "rubbish collection",
+     "label": "naics_562111",
+     "alt_labels": [],
+     "suggested": [
+      "naics_562111",
+      "naics_562119"
+     ],
+     "default": "naics_562111",
+     "needs_to_know": null,
+     "confirmed": "naics_562111",
+     "case": "exact",
+     "kg_co2e_exact": "1911.4871755720"
+    },
+    {
+     "doc_id": "ledger_005",
+     "item_id": "spend_030",
+     "description": "kitchen cleaning chemicals",
+     "label": "naics_325612",
+     "alt_labels": [
+      "naics_325611"
+     ],
+     "suggested": [
+      "naics_325612",
+      "naics_325611",
+      "naics_424690"
+     ],
+     "default": null,
+     "needs_to_know": "Is this a manufactured cleaning product, a wholesale purchase of cleaning chemicals, or a cleaning service?",
+     "confirmed": "naics_325612",
+     "case": "exact",
+     "kg_co2e_exact": "765.2217981195"
+    },
+    {
+     "doc_id": "ledger_005",
+     "item_id": "spend_032",
+     "description": "accounting services",
+     "label": "naics_541211",
+     "alt_labels": [
+      "naics_541219"
+     ],
+     "suggested": [
+      "naics_541219",
+      "naics_541211",
+      "naics_541213"
+     ],
+     "default": null,
+     "needs_to_know": "Was this CPA/auditing, tax preparation, or general bookkeeping/accounting?",
+     "confirmed": "naics_541211",
+     "case": "exact",
+     "kg_co2e_exact": "92.0441120220"
+    },
+    {
+     "doc_id": "ledger_005",
+     "item_id": "spend_028",
+     "description": "paper cups",
+     "label": "naics_322219",
+     "alt_labels": [],
+     "suggested": [
+      "naics_322219",
+      "naics_322299",
+      "naics_424130"
+     ],
+     "default": null,
+     "needs_to_know": "Are the paper cups made from paper/paperboard, molded pulp, or are you buying them from a wholesaler?",
+     "confirmed": "naics_322219",
+     "case": "exact",
+     "kg_co2e_exact": "475.7665779432"
+    },
+    {
+     "doc_id": "ledger_006",
+     "item_id": "spend_040",
+     "description": "business insurance premium",
+     "label": "naics_524126",
+     "alt_labels": [],
+     "suggested": [
+      "naics_524210",
+      "naics_524126",
+      "naics_524128"
+     ],
+     "default": null,
+     "needs_to_know": "What type of business insurance is it: property and casualty, health/medical, life, or another kind?",
+     "confirmed": "naics_524126",
+     "case": "exact",
+     "kg_co2e_exact": "139.224288192"
+    },
+    {
+     "doc_id": "ledger_006",
+     "item_id": "spend_047",
+     "description": "commercial refrigerator",
+     "label": "naics_333415",
+     "alt_labels": [],
+     "suggested": [
+      "naics_423740",
+      "naics_238220",
+      "naics_811310"
+     ],
+     "default": null,
+     "needs_to_know": "Is this purchase the refrigerator unit itself, or installation/repair service?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_006",
+     "item_id": "spend_039",
+     "description": "legal fees",
+     "label": "naics_541110",
+     "alt_labels": [],
+     "suggested": [
+      "naics_541110",
+      "naics_541199"
+     ],
+     "default": null,
+     "needs_to_know": "Are these fees paid to a law firm/lawyer, or for another legal service such as paralegal or title-related work?",
+     "confirmed": "naics_541110",
+     "case": "exact",
+     "kg_co2e_exact": "160.1973052680"
+    },
+    {
+     "doc_id": "ledger_006",
+     "item_id": "spend_054",
+     "description": "petty cash reimbursement",
+     "label": null,
+     "alt_labels": [],
+     "suggested": [
+      "naics_424120",
+      "naics_323111",
+      "naics_522390"
+     ],
+     "default": null,
+     "needs_to_know": "What was the petty cash reimbursement actually for (the underlying purchased item or service)?",
+     "confirmed": null,
+     "case": "none_row_left_out"
+    },
+    {
+     "doc_id": "ledger_006",
+     "item_id": "spend_052",
+     "description": "various items",
+     "label": null,
+     "alt_labels": [],
+     "suggested": [
+      "naics_423990",
+      "naics_424990",
+      "naics_453998"
+     ],
+     "default": null,
+     "needs_to_know": "What are the actual items being purchased?",
+     "confirmed": null,
+     "case": "none_row_left_out"
+    },
+    {
+     "doc_id": "ledger_006",
+     "item_id": "spend_041",
+     "description": "repair of the walk-in cold room",
+     "label": "naics_811310",
+     "alt_labels": [
+      "naics_238220"
+     ],
+     "suggested": [
+      "naics_811310",
+      "naics_238220"
+     ],
+     "default": null,
+     "needs_to_know": "Was this a repair/maintenance job, or a new installation/retrofit of the cold room?",
+     "confirmed": "naics_811310",
+     "case": "exact",
+     "kg_co2e_exact": "192.4047339760"
+    },
+    {
+     "doc_id": "ledger_006",
+     "item_id": "spend_036",
+     "description": "printing of menus",
+     "label": "naics_323111",
+     "alt_labels": [],
+     "suggested": [
+      "naics_323111",
+      "naics_323113",
+      "naics_323120"
+     ],
+     "default": null,
+     "needs_to_know": "Were the menus commercially printed, or were they screen printed?",
+     "confirmed": "naics_323111",
+     "case": "exact",
+     "kg_co2e_exact": "337.7669182272"
+    },
+    {
+     "doc_id": "ledger_006",
+     "item_id": "spend_048",
+     "description": "gas range",
+     "label": null,
+     "alt_labels": [],
+     "suggested": [
+      "naics_335220",
+      "naics_333318"
+     ],
+     "default": null,
+     "needs_to_know": "Is the gas range household-type or commercial-type?",
+     "confirmed": null,
+     "case": "none_row_left_out"
+    },
+    {
+     "doc_id": "ledger_006",
+     "item_id": "spend_049",
+     "description": "miscellaneous supplies",
+     "label": null,
+     "alt_labels": [],
+     "suggested": [
+      "naics_424990",
+      "naics_423990",
+      "naics_423840"
+     ],
+     "default": null,
+     "needs_to_know": "What kind of supplies are they: office/stationery, industrial, medical, or another specific type?",
+     "confirmed": null,
+     "case": "none_row_left_out"
+    },
+    {
+     "doc_id": "ledger_007",
+     "item_id": "spend_059",
+     "description": "chicken breast",
+     "label": "naics_311615",
+     "alt_labels": [],
+     "suggested": [
+      "naics_311615",
+      "naics_445210",
+      "naics_424440"
+     ],
+     "default": null,
+     "needs_to_know": "Was the chicken breast bought retail as food, or purchased from a wholesaler/processor?",
+     "confirmed": "naics_311615",
+     "case": "exact",
+     "kg_co2e_exact": "977.9516961812"
+    },
+    {
+     "doc_id": "ledger_007",
+     "item_id": "spend_060",
+     "description": "beef brisket",
+     "label": "naics_311611",
+     "alt_labels": [
+      "naics_311612"
+     ],
+     "suggested": [
+      "naics_445210",
+      "naics_311611",
+      "naics_311612"
+     ],
+     "default": "naics_445210",
+     "needs_to_know": null,
+     "confirmed": "naics_311611",
+     "case": "exact",
+     "kg_co2e_exact": "626.944424064"
+    },
+    {
+     "doc_id": "ledger_007",
+     "item_id": "spend_057",
+     "description": "garlic and ginger",
+     "label": "naics_111219",
+     "alt_labels": [
+      "naics_111419"
+     ],
+     "suggested": [
+      "naics_111998",
+      "naics_311942",
+      "naics_445299"
+     ],
+     "default": null,
+     "needs_to_know": "Are the garlic and ginger fresh produce, dried spices, or a processed/store-bought spice product?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_007",
+     "item_id": "spend_055",
+     "description": "dried shiitake mushrooms",
+     "label": "naics_311423",
+     "alt_labels": [],
+     "suggested": [
+      "naics_311423",
+      "naics_115114",
+      "naics_424490"
+     ],
+     "default": null,
+     "needs_to_know": "Is this the product itself (manufactured dried shiitake mushrooms), the drying service/activity, or a wholesale purchase?",
+     "confirmed": "naics_311423",
+     "case": "exact",
+     "kg_co2e_exact": "1676.5837639200"
+    },
+    {
+     "doc_id": "ledger_007",
+     "item_id": "spend_056",
+     "description": "fresh chilli",
+     "label": "naics_111219",
+     "alt_labels": [
+      "naics_111419"
+     ],
+     "suggested": [
+      "naics_111219",
+      "naics_111419",
+      "naics_111998"
+     ],
+     "default": null,
+     "needs_to_know": "Was the fresh chilli grown outdoors in open field or under cover/greenhouse?",
+     "confirmed": "naics_111219",
+     "case": "exact",
+     "kg_co2e_exact": "2044.4023655825"
+    },
+    {
+     "doc_id": "ledger_007",
+     "item_id": "spend_061",
+     "description": "lamb shoulder",
+     "label": "naics_311611",
+     "alt_labels": [
+      "naics_311612"
+     ],
+     "suggested": [
+      "naics_311611",
+      "naics_311612",
+      "naics_424520"
+     ],
+     "default": null,
+     "needs_to_know": "Was the lamb shoulder purchased as a cut from a butcher/meat processor, or directly from a slaughtering plant?",
+     "confirmed": "naics_311611",
+     "case": "exact",
+     "kg_co2e_exact": "4556.280640352"
+    },
+    {
+     "doc_id": "ledger_007",
+     "item_id": "spend_058",
+     "description": "frozen french fries",
+     "label": "naics_311411",
+     "alt_labels": [],
+     "suggested": [
+      "naics_311411",
+      "naics_424420"
+     ],
+     "default": null,
+     "needs_to_know": "Is this purchase the frozen french fries themselves, or a wholesale purchase from a merchant wholesaler?",
+     "confirmed": "naics_311411",
+     "case": "exact",
+     "kg_co2e_exact": "713.369134575"
+    },
+    {
+     "doc_id": "ledger_007",
+     "item_id": "spend_062",
+     "description": "salmon fillets",
+     "label": "naics_311710",
+     "alt_labels": [],
+     "suggested": [
+      "naics_445220",
+      "naics_424460",
+      "naics_424420"
+     ],
+     "default": null,
+     "needs_to_know": "Were the salmon fillets bought fresh, frozen packaged, or from a fish market/seafood wholesaler?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_007",
+     "item_id": "spend_063",
+     "description": "canned tomatoes",
+     "label": "naics_311421",
+     "alt_labels": [],
+     "suggested": [
+      "naics_311421",
+      "naics_424490"
+     ],
+     "default": null,
+     "needs_to_know": "Null",
+     "confirmed": "naics_311421",
+     "case": "exact",
+     "kg_co2e_exact": "856.2202499640"
+    },
+    {
+     "doc_id": "ledger_008",
+     "item_id": "spend_071",
+     "description": "rice vinegar",
+     "label": "naics_311941",
+     "alt_labels": [],
+     "suggested": [
+      "naics_311941",
+      "naics_311421"
+     ],
+     "default": "naics_311941",
+     "needs_to_know": null,
+     "confirmed": "naics_311941",
+     "case": "exact",
+     "kg_co2e_exact": "292.8857216704"
+    },
+    {
+     "doc_id": "ledger_008",
+     "item_id": "spend_065",
+     "description": "peanut butter",
+     "label": "naics_311911",
+     "alt_labels": [],
+     "suggested": [
+      "naics_311911"
+     ],
+     "default": "naics_311911",
+     "needs_to_know": null,
+     "confirmed": "naics_311911",
+     "case": "exact",
+     "kg_co2e_exact": "1541.24064"
+    },
+    {
+     "doc_id": "ledger_008",
+     "item_id": "spend_068",
+     "description": "yoghurt",
+     "label": "naics_311511",
+     "alt_labels": [],
+     "suggested": [
+      "naics_311511",
+      "naics_311520",
+      "naics_424430"
+     ],
+     "default": null,
+     "needs_to_know": "Is it plain chilled yogurt, frozen yogurt, or a wholesale purchase?",
+     "confirmed": "naics_311511",
+     "case": "exact",
+     "kg_co2e_exact": "1178.8076587089"
+    },
+    {
+     "doc_id": "ledger_008",
+     "item_id": "spend_067",
+     "description": "cheddar cheese",
+     "label": "naics_311513",
+     "alt_labels": [],
+     "suggested": [
+      "naics_311513",
+      "naics_424430",
+      "naics_445299"
+     ],
+     "default": null,
+     "needs_to_know": "Was the cheddar cheese purchased as a manufactured product, a wholesale lot, or from a retail dairy specialty store?",
+     "confirmed": "naics_311513",
+     "case": "exact",
+     "kg_co2e_exact": "1931.3753764608"
+    },
+    {
+     "doc_id": "ledger_008",
+     "item_id": "spend_069",
+     "description": "ice cream tubs",
+     "label": "naics_311520",
+     "alt_labels": [],
+     "suggested": [
+      "naics_445299",
+      "naics_424430",
+      "naics_311520"
+     ],
+     "default": null,
+     "needs_to_know": "Is this a retail purchase of packaged ice cream tubs, a wholesale purchase, or ice cream being manufactured?",
+     "confirmed": "naics_311520",
+     "case": "exact",
+     "kg_co2e_exact": "496.604039438"
+    },
+    {
+     "doc_id": "ledger_008",
+     "item_id": "spend_066",
+     "description": "butter",
+     "label": "naics_311512",
+     "alt_labels": [],
+     "suggested": [
+      "naics_311512",
+      "naics_424430",
+      "naics_311225"
+     ],
+     "default": null,
+     "needs_to_know": "Is this actual creamery butter, or a wholesale/butter-analog product?",
+     "confirmed": "naics_311512",
+     "case": "exact",
+     "kg_co2e_exact": "53.5401081105"
+    },
+    {
+     "doc_id": "ledger_008",
+     "item_id": "spend_072",
+     "description": "sesame oil",
+     "label": "naics_311224",
+     "alt_labels": [
+      "naics_311225"
+     ],
+     "suggested": [
+      "naics_424990",
+      "naics_311225",
+      "naics_424490"
+     ],
+     "default": null,
+     "needs_to_know": "Is this purchase the bottled sesame oil product, or an activity/process of manufacturing or wholesaling it?",
+     "confirmed": "naics_311225",
+     "case": "acceptable",
+     "kg_co2e_exact": "763.9222631040"
+    },
+    {
+     "doc_id": "ledger_008",
+     "item_id": "spend_064",
+     "description": "tomato ketchup",
+     "label": "naics_311421",
+     "alt_labels": [],
+     "suggested": [
+      "naics_311421"
+     ],
+     "default": "naics_311421",
+     "needs_to_know": null,
+     "confirmed": "naics_311421",
+     "case": "exact",
+     "kg_co2e_exact": "748.6628108121"
+    },
+    {
+     "doc_id": "ledger_008",
+     "item_id": "spend_070",
+     "description": "dried egg noodles",
+     "label": "naics_311824",
+     "alt_labels": [],
+     "suggested": [
+      "naics_311824",
+      "naics_311999",
+      "naics_311423"
+     ],
+     "default": "naics_311824",
+     "needs_to_know": null,
+     "confirmed": "naics_311824",
+     "case": "exact",
+     "kg_co2e_exact": "704.5084774032"
+    },
+    {
+     "doc_id": "ledger_009",
+     "item_id": "spend_081",
+     "description": "bottled iced tea",
+     "label": "naics_312111",
+     "alt_labels": [],
+     "suggested": [
+      "naics_312111",
+      "naics_445299"
+     ],
+     "default": "naics_312111",
+     "needs_to_know": null,
+     "confirmed": "naics_312111",
+     "case": "exact",
+     "kg_co2e_exact": "720.9314109018"
+    },
+    {
+     "doc_id": "ledger_009",
+     "item_id": "spend_074",
+     "description": "salt and pepper",
+     "label": "naics_311942",
+     "alt_labels": [],
+     "suggested": [
+      "naics_311942",
+      "naics_424490"
+     ],
+     "default": null,
+     "needs_to_know": "Is this the actual seasoning product (salt and pepper as a food spice blend), or just table salt and pepper?",
+     "confirmed": "naics_311942",
+     "case": "exact",
+     "kg_co2e_exact": "808.0723493568"
+    },
+    {
+     "doc_id": "ledger_009",
+     "item_id": "spend_075",
+     "description": "baking powder and yeast",
+     "label": "naics_311999",
+     "alt_labels": [],
+     "suggested": [
+      "naics_311999",
+      "naics_311211"
+     ],
+     "default": null,
+     "needs_to_know": "Are these food ingredients for resale/production, or are you looking for a bakery business category?",
+     "confirmed": "naics_311999",
+     "case": "exact",
+     "kg_co2e_exact": "52.1152592400"
+    },
+    {
+     "doc_id": "ledger_009",
+     "item_id": "spend_076",
+     "description": "fresh fruit for desserts",
+     "label": null,
+     "alt_labels": [],
+     "suggested": [
+      "naics_445230",
+      "naics_424480",
+      "naics_311991"
+     ],
+     "default": null,
+     "needs_to_know": "Was the fresh fruit bought retail from a fruit/produce market, wholesale, or as cut/peeled prepared fruit?",
+     "confirmed": null,
+     "case": "none_row_left_out"
+    },
+    {
+     "doc_id": "ledger_009",
+     "item_id": "spend_073",
+     "description": "curry powder and spices",
+     "label": "naics_311942",
+     "alt_labels": [],
+     "suggested": [
+      "naics_311942",
+      "naics_445299",
+      "naics_424490"
+     ],
+     "default": null,
+     "needs_to_know": "Is this purchase the manufactured product itself, or is it a retail/wholesale purchase from a spice seller?",
+     "confirmed": "naics_311942",
+     "case": "exact",
+     "kg_co2e_exact": "1521.3546673344"
+    },
+    {
+     "doc_id": "ledger_009",
+     "item_id": "spend_078",
+     "description": "frozen dumplings",
+     "label": "naics_311412",
+     "alt_labels": [],
+     "suggested": [
+      "naics_311412",
+      "naics_311824",
+      "naics_311812"
+     ],
+     "default": null,
+     "needs_to_know": "Are these dumplings a manufactured frozen prepared food, or are they being classified as frozen dough/pasta/bakery products?",
+     "confirmed": "naics_311412",
+     "case": "exact",
+     "kg_co2e_exact": "1315.9246812675"
+    },
+    {
+     "doc_id": "ledger_009",
+     "item_id": "spend_079",
+     "description": "orange juice cartons",
+     "label": "naics_311421",
+     "alt_labels": [
+      "naics_311411"
+     ],
+     "suggested": [
+      "naics_322219",
+      "naics_424490",
+      "naics_311421"
+     ],
+     "default": null,
+     "needs_to_know": "Are these empty paperboard cartons/packaging, or cartons of orange juice product?",
+     "confirmed": "naics_311421",
+     "case": "exact",
+     "kg_co2e_exact": "1162.8507661785"
+    },
+    {
+     "doc_id": "ledger_009",
+     "item_id": "spend_080",
+     "description": "red wine for the restaurant",
+     "label": "naics_312130",
+     "alt_labels": [],
+     "suggested": [
+      "naics_424820",
+      "naics_445310",
+      "naics_722511"
+     ],
+     "default": null,
+     "needs_to_know": "Was the red wine purchased from a wholesaler/distributor or from a retail wine store?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_009",
+     "item_id": "spend_077",
+     "description": "potatoes and onions",
+     "label": null,
+     "alt_labels": [],
+     "suggested": [
+      "naics_111211",
+      "naics_311421",
+      "naics_311423"
+     ],
+     "default": null,
+     "needs_to_know": "Is this fresh/raw produce, or processed potatoes/onions (for example canned, pickled, peeled, cut, dried, or snack products)?",
+     "confirmed": null,
+     "case": "none_row_left_out"
+    },
+    {
+     "doc_id": "ledger_010",
+     "item_id": "spend_090",
+     "description": "hand soap",
+     "label": "naics_325611",
+     "alt_labels": [],
+     "suggested": [
+      "naics_325611",
+      "naics_424210"
+     ],
+     "default": null,
+     "needs_to_know": "Is this purchase the hand soap product itself, or a wholesale purchase from a merchant wholesaler?",
+     "confirmed": "naics_325611",
+     "case": "exact",
+     "kg_co2e_exact": "1582.7864975055"
+    },
+    {
+     "doc_id": "ledger_010",
+     "item_id": "spend_088",
+     "description": "cardboard delivery cartons",
+     "label": "naics_322211",
+     "alt_labels": [],
+     "suggested": [
+      "naics_322211",
+      "naics_322212",
+      "naics_322219"
+     ],
+     "default": null,
+     "needs_to_know": "Are the delivery cartons corrugated shipping boxes or folding/setup paperboard cartons?",
+     "confirmed": "naics_322211",
+     "case": "exact",
+     "kg_co2e_exact": "1867.4257259742"
+    },
+    {
+     "doc_id": "ledger_010",
+     "item_id": "spend_089",
+     "description": "kitchen gloves",
+     "label": null,
+     "alt_labels": [],
+     "suggested": [
+      "naics_442299",
+      "naics_339113",
+      "naics_326199"
+     ],
+     "default": null,
+     "needs_to_know": "Are these retail kitchenware/household gloves, or are you categorising the manufacturing of the gloves themselves?",
+     "confirmed": null,
+     "case": "none_row_left_out"
+    },
+    {
+     "doc_id": "ledger_010",
+     "item_id": "spend_082",
+     "description": "oat milk",
+     "label": "naics_311511",
+     "alt_labels": [],
+     "suggested": [
+      "naics_311511",
+      "naics_311514"
+     ],
+     "default": null,
+     "needs_to_know": "Is this oat milk being purchased as a finished beverage for drinking, or as an ingredient/raw material for manufacturing?",
+     "confirmed": "naics_311511",
+     "case": "exact",
+     "kg_co2e_exact": "3254.1102495528"
+    },
+    {
+     "doc_id": "ledger_010",
+     "item_id": "spend_085",
+     "description": "takeaway paper bags",
+     "label": "naics_322220",
+     "alt_labels": [],
+     "suggested": [
+      "naics_322220",
+      "naics_424130"
+     ],
+     "default": null,
+     "needs_to_know": "Was the purchase made from the manufacturer or from a wholesaler/distributor?",
+     "confirmed": "naics_322220",
+     "case": "exact",
+     "kg_co2e_exact": "1121.2975757984"
+    },
+    {
+     "doc_id": "ledger_010",
+     "item_id": "spend_083",
+     "description": "paper straws",
+     "label": "naics_322299",
+     "alt_labels": [],
+     "suggested": [
+      "naics_322299",
+      "naics_322230",
+      "naics_424130"
+     ],
+     "default": null,
+     "needs_to_know": "Are the paper straws being purchased from the manufacturer or from a wholesaler/distributor?",
+     "confirmed": "naics_322299",
+     "case": "exact",
+     "kg_co2e_exact": "109.9532161189"
+    },
+    {
+     "doc_id": "ledger_010",
+     "item_id": "spend_084",
+     "description": "plastic cutlery sets",
+     "label": "naics_326199",
+     "alt_labels": [],
+     "suggested": [
+      "naics_326199",
+      "naics_424130"
+     ],
+     "default": null,
+     "needs_to_know": "Was this purchase of the plastic cutlery sets from a manufacturer/product source, or from a wholesaler/distributor?",
+     "confirmed": "naics_326199",
+     "case": "exact",
+     "kg_co2e_exact": "622.7276633991"
+    },
+    {
+     "doc_id": "ledger_010",
+     "item_id": "spend_086",
+     "description": "baking paper",
+     "label": "naics_322220",
+     "alt_labels": [],
+     "suggested": [
+      "naics_322299",
+      "naics_322220"
+     ],
+     "default": null,
+     "needs_to_know": "Is this baking paper plain parchment/baking parchment, or is it specifically waxed or glassine paper?",
+     "confirmed": "naics_322220",
+     "case": "exact",
+     "kg_co2e_exact": "772.9075722368"
+    },
+    {
+     "doc_id": "ledger_010",
+     "item_id": "spend_087",
+     "description": "glass bottles for sauces",
+     "label": "naics_327213",
+     "alt_labels": [],
+     "suggested": [
+      "naics_327213",
+      "naics_327212"
+     ],
+     "default": "naics_327213",
+     "needs_to_know": null,
+     "confirmed": "naics_327213",
+     "case": "exact",
+     "kg_co2e_exact": "3500.32443"
+    },
+    {
+     "doc_id": "ledger_011",
+     "item_id": "spend_097",
+     "description": "security guard service",
+     "label": "naics_561612",
+     "alt_labels": [],
+     "suggested": [
+      "naics_561612"
+     ],
+     "default": "naics_561612",
+     "needs_to_know": null,
+     "confirmed": "naics_561612",
+     "case": "exact",
+     "kg_co2e_exact": "103.7112158802"
+    },
+    {
+     "doc_id": "ledger_011",
+     "item_id": "spend_098",
+     "description": "air conditioning servicing",
+     "label": "naics_238220",
+     "alt_labels": [
+      "naics_811310"
+     ],
+     "suggested": [
+      "naics_238220",
+      "naics_811412"
+     ],
+     "default": null,
+     "needs_to_know": "Is this servicing for building HVAC equipment, or for a window/room air conditioner?",
+     "confirmed": "naics_238220",
+     "case": "exact",
+     "kg_co2e_exact": "114.67469"
+    },
+    {
+     "doc_id": "ledger_011",
+     "item_id": "spend_091",
+     "description": "toilet paper",
+     "label": "naics_322291",
+     "alt_labels": [],
+     "suggested": [
+      "naics_322291",
+      "naics_322121",
+      "naics_424130"
+     ],
+     "default": null,
+     "needs_to_know": "Is this purchase being categorized as the product itself, or as the business that sold it (manufacturer vs wholesaler)?",
+     "confirmed": "naics_322291",
+     "case": "exact",
+     "kg_co2e_exact": "499.944920580"
+    },
+    {
+     "doc_id": "ledger_011",
+     "item_id": "spend_096",
+     "description": "payroll processing",
+     "label": "naics_541214",
+     "alt_labels": [],
+     "suggested": [
+      "naics_541214",
+      "naics_561110",
+      "naics_541612"
+     ],
+     "default": "naics_541214",
+     "needs_to_know": null,
+     "confirmed": "naics_541214",
+     "case": "exact",
+     "kg_co2e_exact": "14.170139676"
+    },
+    {
+     "doc_id": "ledger_011",
+     "item_id": "spend_094",
+     "description": "paper placemats",
+     "label": "naics_322299",
+     "alt_labels": [],
+     "suggested": [
+      "naics_322291",
+      "naics_322121",
+      "naics_322299"
+     ],
+     "default": null,
+     "needs_to_know": "Are these disposable paper placemats or reusable cloth/linen placemats?",
+     "confirmed": "naics_322299",
+     "case": "exact",
+     "kg_co2e_exact": "1488.6153279284"
+    },
+    {
+     "doc_id": "ledger_011",
+     "item_id": "spend_095",
+     "description": "cleaning service for the dining area",
+     "label": "naics_561720",
+     "alt_labels": [],
+     "suggested": [
+      "naics_561720"
+     ],
+     "default": "naics_561720",
+     "needs_to_know": null,
+     "confirmed": "naics_561720",
+     "case": "exact",
+     "kg_co2e_exact": "351.0869264388"
+    },
+    {
+     "doc_id": "ledger_011",
+     "item_id": "spend_092",
+     "description": "disposable aprons",
+     "label": null,
+     "alt_labels": [],
+     "suggested": [
+      "naics_315990",
+      "naics_315210",
+      "naics_315240"
+     ],
+     "default": null,
+     "needs_to_know": "Are the disposable aprons waterproof plastic/rubberized aprons, or ordinary fabric work aprons?",
+     "confirmed": null,
+     "case": "none_row_left_out"
+    },
+    {
+     "doc_id": "ledger_011",
+     "item_id": "spend_099",
+     "description": "grease trap cleaning",
+     "label": "naics_562998",
+     "alt_labels": [
+      "naics_562991"
+     ],
+     "suggested": [
+      "naics_562998",
+      "naics_561790",
+      "naics_561720"
+     ],
+     "default": "naics_562998",
+     "needs_to_know": null,
+     "confirmed": "naics_562998",
+     "case": "exact",
+     "kg_co2e_exact": "4448.9920152340"
+    },
+    {
+     "doc_id": "ledger_011",
+     "item_id": "spend_093",
+     "description": "receipt paper rolls",
+     "label": "naics_322230",
+     "alt_labels": [
+      "naics_322220"
+     ],
+     "suggested": [
+      "naics_424120",
+      "naics_424110",
+      "naics_322121"
+     ],
+     "default": null,
+     "needs_to_know": "Are the receipt paper rolls thermal receipt rolls for point-of-sale printers, or plain printing paper rolls?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_012",
+     "item_id": "spend_105",
+     "description": "mobile phone plan",
+     "label": "naics_517312",
+     "alt_labels": [
+      "naics_517911"
+     ],
+     "suggested": [
+      "naics_517312",
+      "naics_517911"
+     ],
+     "default": null,
+     "needs_to_know": "Is the plan sold directly by the wireless carrier, or through a reseller/prepaid provider?",
+     "confirmed": "naics_517312",
+     "case": "exact",
+     "kg_co2e_exact": "371.3097402432"
+    },
+    {
+     "doc_id": "ledger_012",
+     "item_id": "spend_103",
+     "description": "recruitment agency fee",
+     "label": "naics_561311",
+     "alt_labels": [
+      "naics_561312"
+     ],
+     "suggested": [
+      "naics_561311",
+      "naics_561312",
+      "naics_561320"
+     ],
+     "default": null,
+     "needs_to_know": "Was the fee for permanent placement, executive search, or temporary staffing?",
+     "confirmed": "naics_561311",
+     "case": "exact",
+     "kg_co2e_exact": "128.962681632"
+    },
+    {
+     "doc_id": "ledger_012",
+     "item_id": "spend_102",
+     "description": "staff training course",
+     "label": "naics_611430",
+     "alt_labels": [],
+     "suggested": [
+      "naics_611430",
+      "naics_611420",
+      "naics_611699"
+     ],
+     "default": null,
+     "needs_to_know": "What is the subject of the staff training course?",
+     "confirmed": "naics_611430",
+     "case": "exact",
+     "kg_co2e_exact": "454.6319419332"
+    },
+    {
+     "doc_id": "ledger_012",
+     "item_id": "spend_104",
+     "description": "bank service charges",
+     "label": "naics_522110",
+     "alt_labels": [],
+     "suggested": [
+      "naics_522110",
+      "naics_522320",
+      "naics_522210"
+     ],
+     "default": null,
+     "needs_to_know": "Are these charges from a bank account, a credit card issuer, or a payment/check processing service?",
+     "confirmed": "naics_522110",
+     "case": "exact",
+     "kg_co2e_exact": "146.1170805448"
+    },
+    {
+     "doc_id": "ledger_012",
+     "item_id": "spend_101",
+     "description": "photography for the menu",
+     "label": "naics_541922",
+     "alt_labels": [],
+     "suggested": [
+      "naics_541922",
+      "naics_812922",
+      "naics_812921"
+     ],
+     "default": null,
+     "needs_to_know": "Was this a photographer taking the menu photos, or printing/developing existing photos?",
+     "confirmed": "naics_541922",
+     "case": "exact",
+     "kg_co2e_exact": "406.6241553000"
+    },
+    {
+     "doc_id": "ledger_012",
+     "item_id": "spend_108",
+     "description": "taxi fares for supplier visits",
+     "label": "naics_485310",
+     "alt_labels": [],
+     "suggested": [
+      "naics_485310"
+     ],
+     "default": "naics_485310",
+     "needs_to_know": null,
+     "confirmed": "naics_485310",
+     "case": "exact",
+     "kg_co2e_exact": "1349.7533490856"
+    },
+    {
+     "doc_id": "ledger_012",
+     "item_id": "spend_107",
+     "description": "food delivery platform commission",
+     "label": "naics_492210",
+     "alt_labels": [
+      "naics_519130"
+     ],
+     "suggested": [
+      "naics_492210",
+      "naics_492110",
+      "naics_722310"
+     ],
+     "default": null,
+     "needs_to_know": "Is the commission paid for third-party delivery of restaurant meals, or for operating the restaurant's own food service?",
+     "confirmed": "naics_492210",
+     "case": "exact",
+     "kg_co2e_exact": "737.5134489156"
+    },
+    {
+     "doc_id": "ledger_012",
+     "item_id": "spend_100",
+     "description": "fire extinguisher inspection",
+     "label": "naics_541990",
+     "alt_labels": [
+      "naics_811310"
+     ],
+     "suggested": [
+      "naics_541990"
+     ],
+     "default": "naics_541990",
+     "needs_to_know": null,
+     "confirmed": "naics_541990",
+     "case": "exact",
+     "kg_co2e_exact": "252.771554816"
+    },
+    {
+     "doc_id": "ledger_012",
+     "item_id": "spend_106",
+     "description": "software subscription for ordering",
+     "label": "naics_511210",
+     "alt_labels": [
+      "naics_518210"
+     ],
+     "suggested": [
+      "naics_561422",
+      "naics_511210",
+      "naics_454110"
+     ],
+     "default": null,
+     "needs_to_know": "Is the subscription for an order-taking service, or for the software itself?",
+     "confirmed": "naics_511210",
+     "case": "exact",
+     "kg_co2e_exact": "313.701849648"
+    },
+    {
+     "doc_id": "ledger_013",
+     "item_id": "spend_116",
+     "description": "dining tables",
+     "label": null,
+     "alt_labels": [],
+     "suggested": [
+      "naics_337122",
+      "naics_337124",
+      "naics_423210"
+     ],
+     "default": null,
+     "needs_to_know": "Are these household dining tables, or are they for restaurant/institutional use?",
+     "confirmed": null,
+     "case": "none_row_left_out"
+    },
+    {
+     "doc_id": "ledger_013",
+     "item_id": "spend_117",
+     "description": "dishwasher",
+     "label": null,
+     "alt_labels": [],
+     "suggested": [
+      "naics_335220",
+      "naics_333318",
+      "naics_423620"
+     ],
+     "default": null,
+     "needs_to_know": "Is it a household dishwasher or a commercial dishwashing machine?",
+     "confirmed": null,
+     "case": "none_row_left_out"
+    },
+    {
+     "doc_id": "ledger_013",
+     "item_id": "spend_114",
+     "description": "stainless steel prep tables",
+     "label": "naics_337127",
+     "alt_labels": [],
+     "suggested": [
+      "naics_337127",
+      "naics_238390",
+      "naics_423510"
+     ],
+     "default": null,
+     "needs_to_know": "Were the prep tables standard manufactured furniture, or custom-fabricated/installed on site?",
+     "confirmed": "naics_337127",
+     "case": "exact",
+     "kg_co2e_exact": "243.4451208012"
+    },
+    {
+     "doc_id": "ledger_013",
+     "item_id": "spend_111",
+     "description": "equipment hire for the catering event",
+     "label": "naics_532289",
+     "alt_labels": [],
+     "suggested": [
+      "naics_532289"
+     ],
+     "default": "naics_532289",
+     "needs_to_know": null,
+     "confirmed": "naics_532289",
+     "case": "exact",
+     "kg_co2e_exact": "87.4116663420"
+    },
+    {
+     "doc_id": "ledger_013",
+     "item_id": "spend_110",
+     "description": "trucking of frozen goods",
+     "label": "naics_484220",
+     "alt_labels": [
+      "naics_484230"
+     ],
+     "suggested": [
+      "naics_484230",
+      "naics_484220"
+     ],
+     "default": null,
+     "needs_to_know": "Is the trucking local or long-distance?",
+     "confirmed": "naics_484220",
+     "case": "exact",
+     "kg_co2e_exact": "1203.7226276810"
+    },
+    {
+     "doc_id": "ledger_013",
+     "item_id": "spend_113",
+     "description": "wok burners",
+     "label": "naics_333318",
+     "alt_labels": [],
+     "suggested": [
+      "naics_333318",
+      "naics_423830",
+      "naics_333414"
+     ],
+     "default": null,
+     "needs_to_know": "Are these commercial kitchen wok burners, or industrial/heating gas burners?",
+     "confirmed": "naics_333318",
+     "case": "exact",
+     "kg_co2e_exact": "500.858741670"
+    },
+    {
+     "doc_id": "ledger_013",
+     "item_id": "spend_112",
+     "description": "venue rental for the pop-up",
+     "label": "naics_531120",
+     "alt_labels": [],
+     "suggested": [
+      "naics_531120",
+      "naics_531190"
+     ],
+     "default": null,
+     "needs_to_know": "Is the pop-up venue space indoors under a roof, or an outdoor/open-air space?",
+     "confirmed": "naics_531120",
+     "case": "exact",
+     "kg_co2e_exact": "161.1294925266"
+    },
+    {
+     "doc_id": "ledger_013",
+     "item_id": "spend_115",
+     "description": "dining chairs",
+     "label": null,
+     "alt_labels": [],
+     "suggested": [
+      "naics_337124",
+      "naics_337122",
+      "naics_337125"
+     ],
+     "default": null,
+     "needs_to_know": "Are these household dining chairs, or restaurant/institutional chairs?",
+     "confirmed": null,
+     "case": "none_row_left_out"
+    },
+    {
+     "doc_id": "ledger_013",
+     "item_id": "spend_109",
+     "description": "air freight of imported spices",
+     "label": "naics_481112",
+     "alt_labels": [
+      "naics_481212",
+      "naics_488510"
+     ],
+     "suggested": [
+      "naics_481112",
+      "naics_481212",
+      "naics_488510"
+     ],
+     "default": null,
+     "needs_to_know": "Was the air freight moved on a scheduled cargo flight or a chartered freight flight?",
+     "confirmed": "naics_481112",
+     "case": "exact",
+     "kg_co2e_exact": "1212.98688"
+    },
+    {
+     "doc_id": "ledger_014",
+     "item_id": "spend_123",
+     "description": "work shirts embroidered with the logo",
+     "label": "naics_315220",
+     "alt_labels": [
+      "naics_315240",
+      "naics_315280"
+     ],
+     "suggested": [
+      "naics_314999",
+      "naics_315210",
+      "naics_323111"
+     ],
+     "default": null,
+     "needs_to_know": "Are you buying the shirts themselves, or paying a vendor to embroider logos onto existing shirts?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_014",
+     "item_id": "spend_121",
+     "description": "ceramic plates and bowls",
+     "label": "naics_327110",
+     "alt_labels": [],
+     "suggested": [
+      "naics_327110"
+     ],
+     "default": "naics_327110",
+     "needs_to_know": null,
+     "confirmed": "naics_327110",
+     "case": "exact",
+     "kg_co2e_exact": "1296.3335592900"
+    },
+    {
+     "doc_id": "ledger_014",
+     "item_id": "spend_118",
+     "description": "ice machine",
+     "label": "naics_333415",
+     "alt_labels": [],
+     "suggested": [
+      "naics_333415",
+      "naics_423740"
+     ],
+     "default": null,
+     "needs_to_know": "Is this a commercial ice-making machine itself, or a wholesaled/resold ice making machine?",
+     "confirmed": "naics_333415",
+     "case": "exact",
+     "kg_co2e_exact": "816.7018282752"
+    },
+    {
+     "doc_id": "ledger_014",
+     "item_id": "spend_124",
+     "description": "aprons",
+     "label": "naics_315990",
+     "alt_labels": [
+      "naics_315220",
+      "naics_315240",
+      "naics_315280"
+     ],
+     "suggested": [
+      "naics_448150",
+      "naics_315240",
+      "naics_315220"
+     ],
+     "default": null,
+     "needs_to_know": "Are these retail aprons, or are they work aprons being manufactured—and if manufactured, are they men's/boys', women's/girls', waterproof, or leather?",
+     "confirmed": "naics_315240",
+     "case": "acceptable",
+     "kg_co2e_exact": "94.959700668"
+    },
+    {
+     "doc_id": "ledger_014",
+     "item_id": "spend_126",
+     "description": "signage for the shopfront",
+     "label": "naics_339950",
+     "alt_labels": [],
+     "suggested": [
+      "naics_339950",
+      "naics_238990",
+      "naics_541890"
+     ],
+     "default": null,
+     "needs_to_know": "Was this a sign product, or a sign installation/lettering service?",
+     "confirmed": "naics_339950",
+     "case": "exact",
+     "kg_co2e_exact": "298.418930325"
+    },
+    {
+     "doc_id": "ledger_014",
+     "item_id": "spend_125",
+     "description": "menu boards",
+     "label": "naics_339950",
+     "alt_labels": [],
+     "suggested": [
+      "naics_339950",
+      "naics_423430",
+      "naics_335313"
+     ],
+     "default": null,
+     "needs_to_know": "Are the menu boards physical printed/sign boards or electronic/digital displays?",
+     "confirmed": "naics_339950",
+     "case": "exact",
+     "kg_co2e_exact": "836.436303450"
+    },
+    {
+     "doc_id": "ledger_014",
+     "item_id": "spend_120",
+     "description": "non-stick pans",
+     "label": "naics_332215",
+     "alt_labels": [],
+     "suggested": [
+      "naics_332215",
+      "naics_442299",
+      "naics_423440"
+     ],
+     "default": "naics_332215",
+     "needs_to_know": null,
+     "confirmed": "naics_332215",
+     "case": "exact",
+     "kg_co2e_exact": "1080.63124"
+    },
+    {
+     "doc_id": "ledger_014",
+     "item_id": "spend_119",
+     "description": "kitchen knives",
+     "label": "naics_332215",
+     "alt_labels": [],
+     "suggested": [
+      "naics_332215",
+      "naics_442299",
+      "naics_423710"
+     ],
+     "default": null,
+     "needs_to_know": "Is this purchase the knives themselves, or a store/wholesale service related to them?",
+     "confirmed": "naics_332215",
+     "case": "exact",
+     "kg_co2e_exact": "174.9949651665"
+    },
+    {
+     "doc_id": "ledger_014",
+     "item_id": "spend_122",
+     "description": "drinking glasses",
+     "label": "naics_327212",
+     "alt_labels": [],
+     "suggested": [
+      "naics_442299",
+      "naics_423220",
+      "naics_327212"
+     ],
+     "default": null,
+     "needs_to_know": "Are these household retail drinking glasses, wholesale glassware, or manufactured glass tableware?",
+     "confirmed": "naics_327212",
+     "case": "exact",
+     "kg_co2e_exact": "644.5952420892"
+    },
+    {
+     "doc_id": "ledger_015",
+     "item_id": "spend_134",
+     "description": "supplier payment",
+     "label": null,
+     "alt_labels": [],
+     "suggested": [
+      "naics_522320",
+      "naics_541219",
+      "naics_522298"
+     ],
+     "default": null,
+     "needs_to_know": "Is this payment processing service, invoice/billing service, or accounts receivable financing?",
+     "confirmed": null,
+     "case": "none_row_left_out"
+    },
+    {
+     "doc_id": "ledger_015",
+     "item_id": "spend_131",
+     "description": "adjustment",
+     "label": null,
+     "alt_labels": [],
+     "suggested": [
+      "naics_524291",
+      "naics_561440",
+      "naics_811219"
+     ],
+     "default": null,
+     "needs_to_know": "What kind of adjustment is it: claims adjusting, repair/calibration, document editing, or construction/remodeling?",
+     "confirmed": null,
+     "case": "none_row_left_out"
+    },
+    {
+     "doc_id": "ledger_015",
+     "item_id": "spend_132",
+     "description": "purchases",
+     "label": null,
+     "alt_labels": [],
+     "suggested": [],
+     "default": null,
+     "needs_to_know": "What was purchased?",
+     "confirmed": null,
+     "case": "none_row_left_out"
+    },
+    {
+     "doc_id": "ledger_015",
+     "item_id": "spend_133",
+     "description": "misc",
+     "label": null,
+     "alt_labels": [],
+     "suggested": [],
+     "default": null,
+     "needs_to_know": "What exactly was purchased?",
+     "confirmed": null,
+     "case": "none_row_left_out"
+    },
+    {
+     "doc_id": "ledger_015",
+     "item_id": "spend_129",
+     "description": "general expenses",
+     "label": null,
+     "alt_labels": [],
+     "suggested": [],
+     "default": null,
+     "needs_to_know": "What exactly were the general expenses for (for example office management, facilities support, waste services, groceries, or something else)?",
+     "confirmed": null,
+     "case": "none_row_left_out"
+    },
+    {
+     "doc_id": "ledger_015",
+     "item_id": "spend_128",
+     "description": "cleaning cloths and mops",
+     "label": null,
+     "alt_labels": [],
+     "suggested": [
+      "naics_339994",
+      "naics_423840",
+      "naics_423220"
+     ],
+     "default": null,
+     "needs_to_know": "Are these cleaning cloths and mops being bought as products, or are they part of a laundry/supply service?",
+     "confirmed": null,
+     "case": "none_row_left_out"
+    },
+    {
+     "doc_id": "ledger_015",
+     "item_id": "spend_130",
+     "description": "other charges",
+     "label": null,
+     "alt_labels": [],
+     "suggested": [
+      "naics_561990",
+      "naics_541199",
+      "naics_541219"
+     ],
+     "default": null,
+     "needs_to_know": "What kind of charge is it specifically (for example legal, accounting, investigation, telecom, waste management, or support services)?",
+     "confirmed": null,
+     "case": "none_row_left_out"
+    },
+    {
+     "doc_id": "ledger_015",
+     "item_id": "spend_135",
+     "description": "stock",
+     "label": null,
+     "alt_labels": [],
+     "suggested": [
+      "naics_321912",
+      "naics_523210",
+      "naics_512290"
+     ],
+     "default": null,
+     "needs_to_know": "What kind of stock was purchased: wood, financial, sound, livestock, or plants?",
+     "confirmed": null,
+     "case": "none_row_left_out"
+    },
+    {
+     "doc_id": "ledger_015",
+     "item_id": "spend_127",
+     "description": "flowers for the tables",
+     "label": "naics_111422",
+     "alt_labels": [],
+     "suggested": [
+      "naics_453110",
+      "naics_453998",
+      "naics_424930"
+     ],
+     "default": null,
+     "needs_to_know": "Are these fresh flowers from a florist, or artificial/dried flowers from a retail store?",
+     "confirmed": null,
+     "case": "no_default"
+    }
+   ],
+   "not_read": {
+    "ledger_001": [],
+    "ledger_002": [],
+    "ledger_003": [],
+    "ledger_004": [],
+    "ledger_005": [],
+    "ledger_006": [],
+    "ledger_007": [],
+    "ledger_008": [],
+    "ledger_009": [],
+    "ledger_010": [],
+    "ledger_011": [],
+    "ledger_012": [],
+    "ledger_013": [],
+    "ledger_014": [],
+    "ledger_015": []
+   }
+  },
+  "lazy user": {
+   "rows": [
+    {
+     "doc_id": "ledger_001",
+     "item_id": "spend_010",
+     "description": "bok choy and other leafy vegetables",
+     "label": "naics_111219",
+     "alt_labels": [
+      "naics_111419"
+     ],
+     "suggested": [
+      "naics_445230",
+      "naics_424480",
+      "naics_111219"
+     ],
+     "default": null,
+     "needs_to_know": "Is this a retail purchase of fresh produce, or is it referring to wholesale or farming activity?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_001",
+     "item_id": "spend_002",
+     "description": "fresh eggs",
+     "label": "naics_112310",
+     "alt_labels": [],
+     "suggested": [
+      "naics_112310",
+      "naics_424440",
+      "naics_311999"
+     ],
+     "default": "naics_112310",
+     "needs_to_know": null,
+     "confirmed": "naics_112310",
+     "case": "exact",
+     "kg_co2e_exact": "71.5623221736"
+    },
+    {
+     "doc_id": "ledger_001",
+     "item_id": "spend_013",
+     "description": "fresh milk",
+     "label": "naics_311511",
+     "alt_labels": [],
+     "suggested": [
+      "naics_311511",
+      "naics_112120",
+      "naics_445299"
+     ],
+     "default": null,
+     "needs_to_know": "Is this fresh milk being purchased from a dairy producer/manufacturer, or from a retail store?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_001",
+     "item_id": "spend_001",
+     "description": "wheat flour for noodles",
+     "label": "naics_311211",
+     "alt_labels": [],
+     "suggested": [
+      "naics_311211",
+      "naics_311824",
+      "naics_311999"
+     ],
+     "default": null,
+     "needs_to_know": "Is this purchase the flour itself, or is it for making dry noodles/pasta mixes?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_001",
+     "item_id": "spend_006",
+     "description": "fresh fish fillets",
+     "label": "naics_311710",
+     "alt_labels": [],
+     "suggested": [
+      "naics_445220",
+      "naics_424460",
+      "naics_311710"
+     ],
+     "default": null,
+     "needs_to_know": "Is this purchase from a retail fish market or from a wholesale supplier/processor?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_001",
+     "item_id": "spend_007",
+     "description": "cooking oil",
+     "label": "naics_311225",
+     "alt_labels": [
+      "naics_311224"
+     ],
+     "suggested": [
+      "naics_424490",
+      "naics_311225"
+     ],
+     "default": null,
+     "needs_to_know": "Is this a retail/food-use cooking oil product, or a bulk industrial oil ingredient?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_001",
+     "item_id": "spend_008",
+     "description": "jasmine rice",
+     "label": "naics_311212",
+     "alt_labels": [],
+     "suggested": [
+      "naics_424490",
+      "naics_424510",
+      "naics_311212"
+     ],
+     "default": null,
+     "needs_to_know": "Was the jasmine rice purchased as unpolished rice, polished rice, or a processed rice mix/product?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_001",
+     "item_id": "spend_009",
+     "description": "soy sauce",
+     "label": "naics_311941",
+     "alt_labels": [],
+     "suggested": [
+      "naics_311941"
+     ],
+     "default": "naics_311941",
+     "needs_to_know": null,
+     "confirmed": "naics_311941",
+     "case": "exact",
+     "kg_co2e_exact": "30.289099208"
+    },
+    {
+     "doc_id": "ledger_001",
+     "item_id": "spend_012",
+     "description": "tofu",
+     "label": "naics_311991",
+     "alt_labels": [],
+     "suggested": [
+      "naics_311991"
+     ],
+     "default": "naics_311991",
+     "needs_to_know": null,
+     "confirmed": "naics_311991",
+     "case": "exact",
+     "kg_co2e_exact": "734.3081085707"
+    },
+    {
+     "doc_id": "ledger_002",
+     "item_id": "spend_015",
+     "description": "roasted coffee beans",
+     "label": "naics_311920",
+     "alt_labels": [],
+     "suggested": [
+      "naics_311920",
+      "naics_445299"
+     ],
+     "default": null,
+     "needs_to_know": "Is this a purchase of roasted coffee beans as a manufactured product, or from a retail coffee/tea store?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_002",
+     "item_id": "spend_024",
+     "description": "paper napkins",
+     "label": "naics_322291",
+     "alt_labels": [],
+     "suggested": [
+      "naics_322291",
+      "naics_424130",
+      "naics_322121"
+     ],
+     "default": "naics_322291",
+     "needs_to_know": null,
+     "confirmed": "naics_322291",
+     "case": "exact",
+     "kg_co2e_exact": "1278.175459444"
+    },
+    {
+     "doc_id": "ledger_002",
+     "item_id": "spend_023",
+     "description": "plastic food containers",
+     "label": "naics_326199",
+     "alt_labels": [
+      "naics_326140"
+     ],
+     "suggested": [
+      "naics_326199",
+      "naics_424130"
+     ],
+     "default": null,
+     "needs_to_know": "Are these plastic food containers disposable packaging products for resale, or manufactured plastic containers?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_002",
+     "item_id": "spend_026",
+     "description": "aluminium foil rolls",
+     "label": "naics_331315",
+     "alt_labels": [
+      "naics_332999"
+     ],
+     "suggested": [
+      "naics_332999",
+      "naics_423510",
+      "naics_331315"
+     ],
+     "default": null,
+     "needs_to_know": "Are these household freezer/kitchen foil rolls, or industrial/manufactured aluminum foil stock?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_002",
+     "item_id": "spend_022",
+     "description": "paper takeaway boxes",
+     "label": "naics_322212",
+     "alt_labels": [
+      "naics_322219"
+     ],
+     "suggested": [
+      "naics_322212",
+      "naics_322219"
+     ],
+     "default": null,
+     "needs_to_know": "Are the takeaway boxes folding paperboard cartons or rigid/non-folding food boxes?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_002",
+     "item_id": "spend_025",
+     "description": "disposable wooden chopsticks",
+     "label": "naics_321999",
+     "alt_labels": [],
+     "suggested": [
+      "naics_321999"
+     ],
+     "default": "naics_321999",
+     "needs_to_know": null,
+     "confirmed": "naics_321999",
+     "case": "exact",
+     "kg_co2e_exact": "669.9690021864"
+    },
+    {
+     "doc_id": "ledger_002",
+     "item_id": "spend_018",
+     "description": "canned soft drinks",
+     "label": "naics_312111",
+     "alt_labels": [],
+     "suggested": [
+      "naics_312111",
+      "naics_332431"
+     ],
+     "default": null,
+     "needs_to_know": "Is the purchase the canned soft drink beverage or the empty cans?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_002",
+     "item_id": "spend_016",
+     "description": "tea leaves",
+     "label": "naics_311920",
+     "alt_labels": [],
+     "suggested": [
+      "naics_111998",
+      "naics_311920",
+      "naics_424490"
+     ],
+     "default": null,
+     "needs_to_know": "Are these raw tea leaves from farming, or processed/packaged tea for sale?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_002",
+     "item_id": "spend_037",
+     "description": "website design",
+     "label": "naics_541511",
+     "alt_labels": [
+      "naics_541430"
+     ],
+     "suggested": [
+      "naics_541511",
+      "naics_541512",
+      "naics_541430"
+     ],
+     "default": null,
+     "needs_to_know": "Is this primarily custom website/page coding and build work, or mainly graphic/visual design?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_003",
+     "item_id": "spend_050",
+     "description": "sundry expenses",
+     "label": null,
+     "alt_labels": [],
+     "suggested": [],
+     "default": null,
+     "needs_to_know": "What exactly were the sundry expenses for (the actual goods or services purchased)?",
+     "confirmed": null,
+     "case": "none_row_left_out"
+    },
+    {
+     "doc_id": "ledger_003",
+     "item_id": "spend_042",
+     "description": "kitchen exhaust cleaning",
+     "label": "naics_561790",
+     "alt_labels": [
+      "naics_561720"
+     ],
+     "suggested": [
+      "naics_561790",
+      "naics_561720"
+     ],
+     "default": null,
+     "needs_to_know": "Is this a duct/hood cleaning service, or a broader restaurant kitchen janitorial cleaning service?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_003",
+     "item_id": "spend_053",
+     "description": "stuff for the kitchen",
+     "label": null,
+     "alt_labels": [],
+     "suggested": [
+      "naics_442299",
+      "naics_332215",
+      "naics_444190"
+     ],
+     "default": null,
+     "needs_to_know": "What exactly was bought for the kitchen: utensils/cookware, cabinets, appliances, or something else?",
+     "confirmed": null,
+     "case": "none_row_left_out"
+    },
+    {
+     "doc_id": "ledger_003",
+     "item_id": "spend_046",
+     "description": "staff uniforms",
+     "label": "naics_315220",
+     "alt_labels": [
+      "naics_315240",
+      "naics_315280"
+     ],
+     "suggested": [
+      "naics_424330",
+      "naics_424320",
+      "naics_812332"
+     ],
+     "default": null,
+     "needs_to_know": "Are these uniforms being bought as finished garments/wholesale goods, or is this a uniform supply/laundry service?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_003",
+     "item_id": "spend_051",
+     "description": "management fee",
+     "label": null,
+     "alt_labels": [],
+     "suggested": [
+      "naics_561110",
+      "naics_541611",
+      "naics_531312"
+     ],
+     "default": null,
+     "needs_to_know": "What is being managed by the fee: property, investments, or general business/office administration?",
+     "confirmed": null,
+     "case": "none_row_left_out"
+    },
+    {
+     "doc_id": "ledger_003",
+     "item_id": "spend_038",
+     "description": "social media advertising",
+     "label": null,
+     "alt_labels": [],
+     "suggested": [
+      "naics_541830",
+      "naics_541810",
+      "naics_541613"
+     ],
+     "default": null,
+     "needs_to_know": "Is this a service from an ad agency/media buyer, or direct spend paid to the social media platform for ad placements?",
+     "confirmed": null,
+     "case": "none_row_left_out"
+    },
+    {
+     "doc_id": "ledger_003",
+     "item_id": "spend_044",
+     "description": "broadband internet subscription",
+     "label": "naics_517311",
+     "alt_labels": [],
+     "suggested": [
+      "naics_517311",
+      "naics_517312",
+      "naics_517919"
+     ],
+     "default": null,
+     "needs_to_know": "Is the broadband service delivered over wired, wireless, or satellite infrastructure?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_003",
+     "item_id": "spend_043",
+     "description": "courier deliveries",
+     "label": "naics_492110",
+     "alt_labels": [
+      "naics_492210"
+     ],
+     "suggested": [
+      "naics_492110",
+      "naics_492210",
+      "naics_491110"
+     ],
+     "default": null,
+     "needs_to_know": "Are these express couriers, local messengers, or postal delivery services?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_003",
+     "item_id": "spend_045",
+     "description": "POS terminal rental",
+     "label": "naics_532420",
+     "alt_labels": [],
+     "suggested": [
+      "naics_532420",
+      "naics_532490",
+      "naics_423420"
+     ],
+     "default": "naics_532420",
+     "needs_to_know": null,
+     "confirmed": "naics_532420",
+     "case": "exact",
+     "kg_co2e_exact": "126.3063628554"
+    },
+    {
+     "doc_id": "ledger_004",
+     "item_id": "spend_020",
+     "description": "fresh noodles from a supplier",
+     "label": "naics_311991",
+     "alt_labels": [],
+     "suggested": [
+      "naics_311991",
+      "naics_424490"
+     ],
+     "default": null,
+     "needs_to_know": "Is the supplier the noodle manufacturer or a grocery/food wholesaler?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_004",
+     "item_id": "spend_014",
+     "description": "white sugar",
+     "label": "naics_311314",
+     "alt_labels": [
+      "naics_311313"
+     ],
+     "suggested": [
+      "naics_311314",
+      "naics_311313",
+      "naics_424490"
+     ],
+     "default": null,
+     "needs_to_know": "Is this sugar cane sugar, beet sugar, or just a purchased wholesale product?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_004",
+     "item_id": "spend_004",
+     "description": "pork belly",
+     "label": "naics_311611",
+     "alt_labels": [
+      "naics_311612"
+     ],
+     "suggested": [
+      "naics_311612",
+      "naics_311611"
+     ],
+     "default": null,
+     "needs_to_know": "Was the pork belly cut from purchased carcasses, or produced in a slaughtering plant?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_004",
+     "item_id": "spend_011",
+     "description": "bean sprouts",
+     "label": "naics_111419",
+     "alt_labels": [
+      "naics_111219"
+     ],
+     "suggested": [
+      "naics_111419"
+     ],
+     "default": "naics_111419",
+     "needs_to_know": null,
+     "confirmed": "naics_111419",
+     "case": "exact",
+     "kg_co2e_exact": "602.74845"
+    },
+    {
+     "doc_id": "ledger_004",
+     "item_id": "spend_019",
+     "description": "beer kegs",
+     "label": "naics_312120",
+     "alt_labels": [],
+     "suggested": [
+      "naics_332439",
+      "naics_312120",
+      "naics_424810"
+     ],
+     "default": null,
+     "needs_to_know": "Are you buying the empty kegs/containers, or beer supplied in kegs?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_004",
+     "item_id": "spend_021",
+     "description": "hamburger buns",
+     "label": "naics_311812",
+     "alt_labels": [
+      "naics_311811"
+     ],
+     "suggested": [
+      "naics_311812",
+      "naics_311811"
+     ],
+     "default": null,
+     "needs_to_know": "Were the hamburger buns made in a commercial bakery or at a retail bakery?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_004",
+     "item_id": "spend_017",
+     "description": "bottled drinking water",
+     "label": "naics_312112",
+     "alt_labels": [],
+     "suggested": [
+      "naics_312112",
+      "naics_445299",
+      "naics_424490"
+     ],
+     "default": null,
+     "needs_to_know": "Was this bottled drinking water purchased retail from a store, or is the category for the manufacturer/wholesaler?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_004",
+     "item_id": "spend_003",
+     "description": "frozen chicken wings",
+     "label": "naics_311615",
+     "alt_labels": [],
+     "suggested": [
+      "naics_311615",
+      "naics_424420",
+      "naics_445210"
+     ],
+     "default": null,
+     "needs_to_know": "Was this purchased as the processed frozen product, or from a wholesaler/retail meat market?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_004",
+     "item_id": "spend_005",
+     "description": "frozen prawns",
+     "label": "naics_311710",
+     "alt_labels": [],
+     "suggested": [
+      "naics_311710",
+      "naics_424460",
+      "naics_424420"
+     ],
+     "default": null,
+     "needs_to_know": "Is this the frozen prawns themselves, or a wholesale purchase of frozen seafood?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_005",
+     "item_id": "spend_027",
+     "description": "cling film",
+     "label": "naics_326112",
+     "alt_labels": [
+      "naics_326113"
+     ],
+     "suggested": [
+      "naics_326112",
+      "naics_326113"
+     ],
+     "default": "naics_326112",
+     "needs_to_know": null,
+     "confirmed": "naics_326112",
+     "case": "exact",
+     "kg_co2e_exact": "961.2499043808"
+    },
+    {
+     "doc_id": "ledger_005",
+     "item_id": "spend_034",
+     "description": "pest control",
+     "label": "naics_561710",
+     "alt_labels": [],
+     "suggested": [
+      "naics_561710",
+      "naics_325320",
+      "naics_115112"
+     ],
+     "default": null,
+     "needs_to_know": "Is this a pest control service visit, or a pesticide/product purchase?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_005",
+     "item_id": "spend_029",
+     "description": "plastic carrier bags",
+     "label": "naics_326111",
+     "alt_labels": [],
+     "suggested": [
+      "naics_326111",
+      "naics_424130",
+      "naics_326199"
+     ],
+     "default": "naics_326111",
+     "needs_to_know": null,
+     "confirmed": "naics_326111",
+     "case": "exact",
+     "kg_co2e_exact": "778.3697822464"
+    },
+    {
+     "doc_id": "ledger_005",
+     "item_id": "spend_031",
+     "description": "dishwashing liquid",
+     "label": "naics_325611",
+     "alt_labels": [],
+     "suggested": [
+      "naics_325611",
+      "naics_325612",
+      "naics_424690"
+     ],
+     "default": "naics_325611",
+     "needs_to_know": null,
+     "confirmed": "naics_325611",
+     "case": "exact",
+     "kg_co2e_exact": "1280.2420113750"
+    },
+    {
+     "doc_id": "ledger_005",
+     "item_id": "spend_033",
+     "description": "uniform laundry service",
+     "label": "naics_812320",
+     "alt_labels": [],
+     "suggested": [
+      "naics_812332",
+      "naics_812320",
+      "naics_812331"
+     ],
+     "default": "naics_812332",
+     "needs_to_know": null,
+     "confirmed": "naics_812332",
+     "case": "wrong_category",
+     "kg_co2e_exact": "660.93454"
+    },
+    {
+     "doc_id": "ledger_005",
+     "item_id": "spend_035",
+     "description": "rubbish collection",
+     "label": "naics_562111",
+     "alt_labels": [],
+     "suggested": [
+      "naics_562111",
+      "naics_562119"
+     ],
+     "default": "naics_562111",
+     "needs_to_know": null,
+     "confirmed": "naics_562111",
+     "case": "exact",
+     "kg_co2e_exact": "1911.4871755720"
+    },
+    {
+     "doc_id": "ledger_005",
+     "item_id": "spend_030",
+     "description": "kitchen cleaning chemicals",
+     "label": "naics_325612",
+     "alt_labels": [
+      "naics_325611"
+     ],
+     "suggested": [
+      "naics_325612",
+      "naics_325611",
+      "naics_424690"
+     ],
+     "default": null,
+     "needs_to_know": "Is this a manufactured cleaning product, a wholesale purchase of cleaning chemicals, or a cleaning service?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_005",
+     "item_id": "spend_032",
+     "description": "accounting services",
+     "label": "naics_541211",
+     "alt_labels": [
+      "naics_541219"
+     ],
+     "suggested": [
+      "naics_541219",
+      "naics_541211",
+      "naics_541213"
+     ],
+     "default": null,
+     "needs_to_know": "Was this CPA/auditing, tax preparation, or general bookkeeping/accounting?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_005",
+     "item_id": "spend_028",
+     "description": "paper cups",
+     "label": "naics_322219",
+     "alt_labels": [],
+     "suggested": [
+      "naics_322219",
+      "naics_322299",
+      "naics_424130"
+     ],
+     "default": null,
+     "needs_to_know": "Are the paper cups made from paper/paperboard, molded pulp, or are you buying them from a wholesaler?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_006",
+     "item_id": "spend_040",
+     "description": "business insurance premium",
+     "label": "naics_524126",
+     "alt_labels": [],
+     "suggested": [
+      "naics_524210",
+      "naics_524126",
+      "naics_524128"
+     ],
+     "default": null,
+     "needs_to_know": "What type of business insurance is it: property and casualty, health/medical, life, or another kind?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_006",
+     "item_id": "spend_047",
+     "description": "commercial refrigerator",
+     "label": "naics_333415",
+     "alt_labels": [],
+     "suggested": [
+      "naics_423740",
+      "naics_238220",
+      "naics_811310"
+     ],
+     "default": null,
+     "needs_to_know": "Is this purchase the refrigerator unit itself, or installation/repair service?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_006",
+     "item_id": "spend_039",
+     "description": "legal fees",
+     "label": "naics_541110",
+     "alt_labels": [],
+     "suggested": [
+      "naics_541110",
+      "naics_541199"
+     ],
+     "default": null,
+     "needs_to_know": "Are these fees paid to a law firm/lawyer, or for another legal service such as paralegal or title-related work?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_006",
+     "item_id": "spend_054",
+     "description": "petty cash reimbursement",
+     "label": null,
+     "alt_labels": [],
+     "suggested": [
+      "naics_424120",
+      "naics_323111",
+      "naics_522390"
+     ],
+     "default": null,
+     "needs_to_know": "What was the petty cash reimbursement actually for (the underlying purchased item or service)?",
+     "confirmed": null,
+     "case": "none_row_left_out"
+    },
+    {
+     "doc_id": "ledger_006",
+     "item_id": "spend_052",
+     "description": "various items",
+     "label": null,
+     "alt_labels": [],
+     "suggested": [
+      "naics_423990",
+      "naics_424990",
+      "naics_453998"
+     ],
+     "default": null,
+     "needs_to_know": "What are the actual items being purchased?",
+     "confirmed": null,
+     "case": "none_row_left_out"
+    },
+    {
+     "doc_id": "ledger_006",
+     "item_id": "spend_041",
+     "description": "repair of the walk-in cold room",
+     "label": "naics_811310",
+     "alt_labels": [
+      "naics_238220"
+     ],
+     "suggested": [
+      "naics_811310",
+      "naics_238220"
+     ],
+     "default": null,
+     "needs_to_know": "Was this a repair/maintenance job, or a new installation/retrofit of the cold room?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_006",
+     "item_id": "spend_036",
+     "description": "printing of menus",
+     "label": "naics_323111",
+     "alt_labels": [],
+     "suggested": [
+      "naics_323111",
+      "naics_323113",
+      "naics_323120"
+     ],
+     "default": null,
+     "needs_to_know": "Were the menus commercially printed, or were they screen printed?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_006",
+     "item_id": "spend_048",
+     "description": "gas range",
+     "label": null,
+     "alt_labels": [],
+     "suggested": [
+      "naics_335220",
+      "naics_333318"
+     ],
+     "default": null,
+     "needs_to_know": "Is the gas range household-type or commercial-type?",
+     "confirmed": null,
+     "case": "none_row_left_out"
+    },
+    {
+     "doc_id": "ledger_006",
+     "item_id": "spend_049",
+     "description": "miscellaneous supplies",
+     "label": null,
+     "alt_labels": [],
+     "suggested": [
+      "naics_424990",
+      "naics_423990",
+      "naics_423840"
+     ],
+     "default": null,
+     "needs_to_know": "What kind of supplies are they: office/stationery, industrial, medical, or another specific type?",
+     "confirmed": null,
+     "case": "none_row_left_out"
+    },
+    {
+     "doc_id": "ledger_007",
+     "item_id": "spend_059",
+     "description": "chicken breast",
+     "label": "naics_311615",
+     "alt_labels": [],
+     "suggested": [
+      "naics_311615",
+      "naics_445210",
+      "naics_424440"
+     ],
+     "default": null,
+     "needs_to_know": "Was the chicken breast bought retail as food, or purchased from a wholesaler/processor?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_007",
+     "item_id": "spend_060",
+     "description": "beef brisket",
+     "label": "naics_311611",
+     "alt_labels": [
+      "naics_311612"
+     ],
+     "suggested": [
+      "naics_445210",
+      "naics_311611",
+      "naics_311612"
+     ],
+     "default": "naics_445210",
+     "needs_to_know": null,
+     "confirmed": "naics_445210",
+     "case": "wrong_category",
+     "kg_co2e_exact": "104.1175561392"
+    },
+    {
+     "doc_id": "ledger_007",
+     "item_id": "spend_057",
+     "description": "garlic and ginger",
+     "label": "naics_111219",
+     "alt_labels": [
+      "naics_111419"
+     ],
+     "suggested": [
+      "naics_111998",
+      "naics_311942",
+      "naics_445299"
+     ],
+     "default": null,
+     "needs_to_know": "Are the garlic and ginger fresh produce, dried spices, or a processed/store-bought spice product?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_007",
+     "item_id": "spend_055",
+     "description": "dried shiitake mushrooms",
+     "label": "naics_311423",
+     "alt_labels": [],
+     "suggested": [
+      "naics_311423",
+      "naics_115114",
+      "naics_424490"
+     ],
+     "default": null,
+     "needs_to_know": "Is this the product itself (manufactured dried shiitake mushrooms), the drying service/activity, or a wholesale purchase?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_007",
+     "item_id": "spend_056",
+     "description": "fresh chilli",
+     "label": "naics_111219",
+     "alt_labels": [
+      "naics_111419"
+     ],
+     "suggested": [
+      "naics_111219",
+      "naics_111419",
+      "naics_111998"
+     ],
+     "default": null,
+     "needs_to_know": "Was the fresh chilli grown outdoors in open field or under cover/greenhouse?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_007",
+     "item_id": "spend_061",
+     "description": "lamb shoulder",
+     "label": "naics_311611",
+     "alt_labels": [
+      "naics_311612"
+     ],
+     "suggested": [
+      "naics_311611",
+      "naics_311612",
+      "naics_424520"
+     ],
+     "default": null,
+     "needs_to_know": "Was the lamb shoulder purchased as a cut from a butcher/meat processor, or directly from a slaughtering plant?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_007",
+     "item_id": "spend_058",
+     "description": "frozen french fries",
+     "label": "naics_311411",
+     "alt_labels": [],
+     "suggested": [
+      "naics_311411",
+      "naics_424420"
+     ],
+     "default": null,
+     "needs_to_know": "Is this purchase the frozen french fries themselves, or a wholesale purchase from a merchant wholesaler?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_007",
+     "item_id": "spend_062",
+     "description": "salmon fillets",
+     "label": "naics_311710",
+     "alt_labels": [],
+     "suggested": [
+      "naics_445220",
+      "naics_424460",
+      "naics_424420"
+     ],
+     "default": null,
+     "needs_to_know": "Were the salmon fillets bought fresh, frozen packaged, or from a fish market/seafood wholesaler?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_007",
+     "item_id": "spend_063",
+     "description": "canned tomatoes",
+     "label": "naics_311421",
+     "alt_labels": [],
+     "suggested": [
+      "naics_311421",
+      "naics_424490"
+     ],
+     "default": null,
+     "needs_to_know": "Null",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_008",
+     "item_id": "spend_071",
+     "description": "rice vinegar",
+     "label": "naics_311941",
+     "alt_labels": [],
+     "suggested": [
+      "naics_311941",
+      "naics_311421"
+     ],
+     "default": "naics_311941",
+     "needs_to_know": null,
+     "confirmed": "naics_311941",
+     "case": "exact",
+     "kg_co2e_exact": "292.8857216704"
+    },
+    {
+     "doc_id": "ledger_008",
+     "item_id": "spend_065",
+     "description": "peanut butter",
+     "label": "naics_311911",
+     "alt_labels": [],
+     "suggested": [
+      "naics_311911"
+     ],
+     "default": "naics_311911",
+     "needs_to_know": null,
+     "confirmed": "naics_311911",
+     "case": "exact",
+     "kg_co2e_exact": "1541.24064"
+    },
+    {
+     "doc_id": "ledger_008",
+     "item_id": "spend_068",
+     "description": "yoghurt",
+     "label": "naics_311511",
+     "alt_labels": [],
+     "suggested": [
+      "naics_311511",
+      "naics_311520",
+      "naics_424430"
+     ],
+     "default": null,
+     "needs_to_know": "Is it plain chilled yogurt, frozen yogurt, or a wholesale purchase?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_008",
+     "item_id": "spend_067",
+     "description": "cheddar cheese",
+     "label": "naics_311513",
+     "alt_labels": [],
+     "suggested": [
+      "naics_311513",
+      "naics_424430",
+      "naics_445299"
+     ],
+     "default": null,
+     "needs_to_know": "Was the cheddar cheese purchased as a manufactured product, a wholesale lot, or from a retail dairy specialty store?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_008",
+     "item_id": "spend_069",
+     "description": "ice cream tubs",
+     "label": "naics_311520",
+     "alt_labels": [],
+     "suggested": [
+      "naics_445299",
+      "naics_424430",
+      "naics_311520"
+     ],
+     "default": null,
+     "needs_to_know": "Is this a retail purchase of packaged ice cream tubs, a wholesale purchase, or ice cream being manufactured?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_008",
+     "item_id": "spend_066",
+     "description": "butter",
+     "label": "naics_311512",
+     "alt_labels": [],
+     "suggested": [
+      "naics_311512",
+      "naics_424430",
+      "naics_311225"
+     ],
+     "default": null,
+     "needs_to_know": "Is this actual creamery butter, or a wholesale/butter-analog product?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_008",
+     "item_id": "spend_072",
+     "description": "sesame oil",
+     "label": "naics_311224",
+     "alt_labels": [
+      "naics_311225"
+     ],
+     "suggested": [
+      "naics_424990",
+      "naics_311225",
+      "naics_424490"
+     ],
+     "default": null,
+     "needs_to_know": "Is this purchase the bottled sesame oil product, or an activity/process of manufacturing or wholesaling it?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_008",
+     "item_id": "spend_064",
+     "description": "tomato ketchup",
+     "label": "naics_311421",
+     "alt_labels": [],
+     "suggested": [
+      "naics_311421"
+     ],
+     "default": "naics_311421",
+     "needs_to_know": null,
+     "confirmed": "naics_311421",
+     "case": "exact",
+     "kg_co2e_exact": "748.6628108121"
+    },
+    {
+     "doc_id": "ledger_008",
+     "item_id": "spend_070",
+     "description": "dried egg noodles",
+     "label": "naics_311824",
+     "alt_labels": [],
+     "suggested": [
+      "naics_311824",
+      "naics_311999",
+      "naics_311423"
+     ],
+     "default": "naics_311824",
+     "needs_to_know": null,
+     "confirmed": "naics_311824",
+     "case": "exact",
+     "kg_co2e_exact": "704.5084774032"
+    },
+    {
+     "doc_id": "ledger_009",
+     "item_id": "spend_081",
+     "description": "bottled iced tea",
+     "label": "naics_312111",
+     "alt_labels": [],
+     "suggested": [
+      "naics_312111",
+      "naics_445299"
+     ],
+     "default": "naics_312111",
+     "needs_to_know": null,
+     "confirmed": "naics_312111",
+     "case": "exact",
+     "kg_co2e_exact": "720.9314109018"
+    },
+    {
+     "doc_id": "ledger_009",
+     "item_id": "spend_074",
+     "description": "salt and pepper",
+     "label": "naics_311942",
+     "alt_labels": [],
+     "suggested": [
+      "naics_311942",
+      "naics_424490"
+     ],
+     "default": null,
+     "needs_to_know": "Is this the actual seasoning product (salt and pepper as a food spice blend), or just table salt and pepper?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_009",
+     "item_id": "spend_075",
+     "description": "baking powder and yeast",
+     "label": "naics_311999",
+     "alt_labels": [],
+     "suggested": [
+      "naics_311999",
+      "naics_311211"
+     ],
+     "default": null,
+     "needs_to_know": "Are these food ingredients for resale/production, or are you looking for a bakery business category?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_009",
+     "item_id": "spend_076",
+     "description": "fresh fruit for desserts",
+     "label": null,
+     "alt_labels": [],
+     "suggested": [
+      "naics_445230",
+      "naics_424480",
+      "naics_311991"
+     ],
+     "default": null,
+     "needs_to_know": "Was the fresh fruit bought retail from a fruit/produce market, wholesale, or as cut/peeled prepared fruit?",
+     "confirmed": null,
+     "case": "none_row_left_out"
+    },
+    {
+     "doc_id": "ledger_009",
+     "item_id": "spend_073",
+     "description": "curry powder and spices",
+     "label": "naics_311942",
+     "alt_labels": [],
+     "suggested": [
+      "naics_311942",
+      "naics_445299",
+      "naics_424490"
+     ],
+     "default": null,
+     "needs_to_know": "Is this purchase the manufactured product itself, or is it a retail/wholesale purchase from a spice seller?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_009",
+     "item_id": "spend_078",
+     "description": "frozen dumplings",
+     "label": "naics_311412",
+     "alt_labels": [],
+     "suggested": [
+      "naics_311412",
+      "naics_311824",
+      "naics_311812"
+     ],
+     "default": null,
+     "needs_to_know": "Are these dumplings a manufactured frozen prepared food, or are they being classified as frozen dough/pasta/bakery products?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_009",
+     "item_id": "spend_079",
+     "description": "orange juice cartons",
+     "label": "naics_311421",
+     "alt_labels": [
+      "naics_311411"
+     ],
+     "suggested": [
+      "naics_322219",
+      "naics_424490",
+      "naics_311421"
+     ],
+     "default": null,
+     "needs_to_know": "Are these empty paperboard cartons/packaging, or cartons of orange juice product?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_009",
+     "item_id": "spend_080",
+     "description": "red wine for the restaurant",
+     "label": "naics_312130",
+     "alt_labels": [],
+     "suggested": [
+      "naics_424820",
+      "naics_445310",
+      "naics_722511"
+     ],
+     "default": null,
+     "needs_to_know": "Was the red wine purchased from a wholesaler/distributor or from a retail wine store?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_009",
+     "item_id": "spend_077",
+     "description": "potatoes and onions",
+     "label": null,
+     "alt_labels": [],
+     "suggested": [
+      "naics_111211",
+      "naics_311421",
+      "naics_311423"
+     ],
+     "default": null,
+     "needs_to_know": "Is this fresh/raw produce, or processed potatoes/onions (for example canned, pickled, peeled, cut, dried, or snack products)?",
+     "confirmed": null,
+     "case": "none_row_left_out"
+    },
+    {
+     "doc_id": "ledger_010",
+     "item_id": "spend_090",
+     "description": "hand soap",
+     "label": "naics_325611",
+     "alt_labels": [],
+     "suggested": [
+      "naics_325611",
+      "naics_424210"
+     ],
+     "default": null,
+     "needs_to_know": "Is this purchase the hand soap product itself, or a wholesale purchase from a merchant wholesaler?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_010",
+     "item_id": "spend_088",
+     "description": "cardboard delivery cartons",
+     "label": "naics_322211",
+     "alt_labels": [],
+     "suggested": [
+      "naics_322211",
+      "naics_322212",
+      "naics_322219"
+     ],
+     "default": null,
+     "needs_to_know": "Are the delivery cartons corrugated shipping boxes or folding/setup paperboard cartons?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_010",
+     "item_id": "spend_089",
+     "description": "kitchen gloves",
+     "label": null,
+     "alt_labels": [],
+     "suggested": [
+      "naics_442299",
+      "naics_339113",
+      "naics_326199"
+     ],
+     "default": null,
+     "needs_to_know": "Are these retail kitchenware/household gloves, or are you categorising the manufacturing of the gloves themselves?",
+     "confirmed": null,
+     "case": "none_row_left_out"
+    },
+    {
+     "doc_id": "ledger_010",
+     "item_id": "spend_082",
+     "description": "oat milk",
+     "label": "naics_311511",
+     "alt_labels": [],
+     "suggested": [
+      "naics_311511",
+      "naics_311514"
+     ],
+     "default": null,
+     "needs_to_know": "Is this oat milk being purchased as a finished beverage for drinking, or as an ingredient/raw material for manufacturing?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_010",
+     "item_id": "spend_085",
+     "description": "takeaway paper bags",
+     "label": "naics_322220",
+     "alt_labels": [],
+     "suggested": [
+      "naics_322220",
+      "naics_424130"
+     ],
+     "default": null,
+     "needs_to_know": "Was the purchase made from the manufacturer or from a wholesaler/distributor?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_010",
+     "item_id": "spend_083",
+     "description": "paper straws",
+     "label": "naics_322299",
+     "alt_labels": [],
+     "suggested": [
+      "naics_322299",
+      "naics_322230",
+      "naics_424130"
+     ],
+     "default": null,
+     "needs_to_know": "Are the paper straws being purchased from the manufacturer or from a wholesaler/distributor?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_010",
+     "item_id": "spend_084",
+     "description": "plastic cutlery sets",
+     "label": "naics_326199",
+     "alt_labels": [],
+     "suggested": [
+      "naics_326199",
+      "naics_424130"
+     ],
+     "default": null,
+     "needs_to_know": "Was this purchase of the plastic cutlery sets from a manufacturer/product source, or from a wholesaler/distributor?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_010",
+     "item_id": "spend_086",
+     "description": "baking paper",
+     "label": "naics_322220",
+     "alt_labels": [],
+     "suggested": [
+      "naics_322299",
+      "naics_322220"
+     ],
+     "default": null,
+     "needs_to_know": "Is this baking paper plain parchment/baking parchment, or is it specifically waxed or glassine paper?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_010",
+     "item_id": "spend_087",
+     "description": "glass bottles for sauces",
+     "label": "naics_327213",
+     "alt_labels": [],
+     "suggested": [
+      "naics_327213",
+      "naics_327212"
+     ],
+     "default": "naics_327213",
+     "needs_to_know": null,
+     "confirmed": "naics_327213",
+     "case": "exact",
+     "kg_co2e_exact": "3500.32443"
+    },
+    {
+     "doc_id": "ledger_011",
+     "item_id": "spend_097",
+     "description": "security guard service",
+     "label": "naics_561612",
+     "alt_labels": [],
+     "suggested": [
+      "naics_561612"
+     ],
+     "default": "naics_561612",
+     "needs_to_know": null,
+     "confirmed": "naics_561612",
+     "case": "exact",
+     "kg_co2e_exact": "103.7112158802"
+    },
+    {
+     "doc_id": "ledger_011",
+     "item_id": "spend_098",
+     "description": "air conditioning servicing",
+     "label": "naics_238220",
+     "alt_labels": [
+      "naics_811310"
+     ],
+     "suggested": [
+      "naics_238220",
+      "naics_811412"
+     ],
+     "default": null,
+     "needs_to_know": "Is this servicing for building HVAC equipment, or for a window/room air conditioner?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_011",
+     "item_id": "spend_091",
+     "description": "toilet paper",
+     "label": "naics_322291",
+     "alt_labels": [],
+     "suggested": [
+      "naics_322291",
+      "naics_322121",
+      "naics_424130"
+     ],
+     "default": null,
+     "needs_to_know": "Is this purchase being categorized as the product itself, or as the business that sold it (manufacturer vs wholesaler)?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_011",
+     "item_id": "spend_096",
+     "description": "payroll processing",
+     "label": "naics_541214",
+     "alt_labels": [],
+     "suggested": [
+      "naics_541214",
+      "naics_561110",
+      "naics_541612"
+     ],
+     "default": "naics_541214",
+     "needs_to_know": null,
+     "confirmed": "naics_541214",
+     "case": "exact",
+     "kg_co2e_exact": "14.170139676"
+    },
+    {
+     "doc_id": "ledger_011",
+     "item_id": "spend_094",
+     "description": "paper placemats",
+     "label": "naics_322299",
+     "alt_labels": [],
+     "suggested": [
+      "naics_322291",
+      "naics_322121",
+      "naics_322299"
+     ],
+     "default": null,
+     "needs_to_know": "Are these disposable paper placemats or reusable cloth/linen placemats?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_011",
+     "item_id": "spend_095",
+     "description": "cleaning service for the dining area",
+     "label": "naics_561720",
+     "alt_labels": [],
+     "suggested": [
+      "naics_561720"
+     ],
+     "default": "naics_561720",
+     "needs_to_know": null,
+     "confirmed": "naics_561720",
+     "case": "exact",
+     "kg_co2e_exact": "351.0869264388"
+    },
+    {
+     "doc_id": "ledger_011",
+     "item_id": "spend_092",
+     "description": "disposable aprons",
+     "label": null,
+     "alt_labels": [],
+     "suggested": [
+      "naics_315990",
+      "naics_315210",
+      "naics_315240"
+     ],
+     "default": null,
+     "needs_to_know": "Are the disposable aprons waterproof plastic/rubberized aprons, or ordinary fabric work aprons?",
+     "confirmed": null,
+     "case": "none_row_left_out"
+    },
+    {
+     "doc_id": "ledger_011",
+     "item_id": "spend_099",
+     "description": "grease trap cleaning",
+     "label": "naics_562998",
+     "alt_labels": [
+      "naics_562991"
+     ],
+     "suggested": [
+      "naics_562998",
+      "naics_561790",
+      "naics_561720"
+     ],
+     "default": "naics_562998",
+     "needs_to_know": null,
+     "confirmed": "naics_562998",
+     "case": "exact",
+     "kg_co2e_exact": "4448.9920152340"
+    },
+    {
+     "doc_id": "ledger_011",
+     "item_id": "spend_093",
+     "description": "receipt paper rolls",
+     "label": "naics_322230",
+     "alt_labels": [
+      "naics_322220"
+     ],
+     "suggested": [
+      "naics_424120",
+      "naics_424110",
+      "naics_322121"
+     ],
+     "default": null,
+     "needs_to_know": "Are the receipt paper rolls thermal receipt rolls for point-of-sale printers, or plain printing paper rolls?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_012",
+     "item_id": "spend_105",
+     "description": "mobile phone plan",
+     "label": "naics_517312",
+     "alt_labels": [
+      "naics_517911"
+     ],
+     "suggested": [
+      "naics_517312",
+      "naics_517911"
+     ],
+     "default": null,
+     "needs_to_know": "Is the plan sold directly by the wireless carrier, or through a reseller/prepaid provider?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_012",
+     "item_id": "spend_103",
+     "description": "recruitment agency fee",
+     "label": "naics_561311",
+     "alt_labels": [
+      "naics_561312"
+     ],
+     "suggested": [
+      "naics_561311",
+      "naics_561312",
+      "naics_561320"
+     ],
+     "default": null,
+     "needs_to_know": "Was the fee for permanent placement, executive search, or temporary staffing?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_012",
+     "item_id": "spend_102",
+     "description": "staff training course",
+     "label": "naics_611430",
+     "alt_labels": [],
+     "suggested": [
+      "naics_611430",
+      "naics_611420",
+      "naics_611699"
+     ],
+     "default": null,
+     "needs_to_know": "What is the subject of the staff training course?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_012",
+     "item_id": "spend_104",
+     "description": "bank service charges",
+     "label": "naics_522110",
+     "alt_labels": [],
+     "suggested": [
+      "naics_522110",
+      "naics_522320",
+      "naics_522210"
+     ],
+     "default": null,
+     "needs_to_know": "Are these charges from a bank account, a credit card issuer, or a payment/check processing service?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_012",
+     "item_id": "spend_101",
+     "description": "photography for the menu",
+     "label": "naics_541922",
+     "alt_labels": [],
+     "suggested": [
+      "naics_541922",
+      "naics_812922",
+      "naics_812921"
+     ],
+     "default": null,
+     "needs_to_know": "Was this a photographer taking the menu photos, or printing/developing existing photos?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_012",
+     "item_id": "spend_108",
+     "description": "taxi fares for supplier visits",
+     "label": "naics_485310",
+     "alt_labels": [],
+     "suggested": [
+      "naics_485310"
+     ],
+     "default": "naics_485310",
+     "needs_to_know": null,
+     "confirmed": "naics_485310",
+     "case": "exact",
+     "kg_co2e_exact": "1349.7533490856"
+    },
+    {
+     "doc_id": "ledger_012",
+     "item_id": "spend_107",
+     "description": "food delivery platform commission",
+     "label": "naics_492210",
+     "alt_labels": [
+      "naics_519130"
+     ],
+     "suggested": [
+      "naics_492210",
+      "naics_492110",
+      "naics_722310"
+     ],
+     "default": null,
+     "needs_to_know": "Is the commission paid for third-party delivery of restaurant meals, or for operating the restaurant's own food service?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_012",
+     "item_id": "spend_100",
+     "description": "fire extinguisher inspection",
+     "label": "naics_541990",
+     "alt_labels": [
+      "naics_811310"
+     ],
+     "suggested": [
+      "naics_541990"
+     ],
+     "default": "naics_541990",
+     "needs_to_know": null,
+     "confirmed": "naics_541990",
+     "case": "exact",
+     "kg_co2e_exact": "252.771554816"
+    },
+    {
+     "doc_id": "ledger_012",
+     "item_id": "spend_106",
+     "description": "software subscription for ordering",
+     "label": "naics_511210",
+     "alt_labels": [
+      "naics_518210"
+     ],
+     "suggested": [
+      "naics_561422",
+      "naics_511210",
+      "naics_454110"
+     ],
+     "default": null,
+     "needs_to_know": "Is the subscription for an order-taking service, or for the software itself?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_013",
+     "item_id": "spend_116",
+     "description": "dining tables",
+     "label": null,
+     "alt_labels": [],
+     "suggested": [
+      "naics_337122",
+      "naics_337124",
+      "naics_423210"
+     ],
+     "default": null,
+     "needs_to_know": "Are these household dining tables, or are they for restaurant/institutional use?",
+     "confirmed": null,
+     "case": "none_row_left_out"
+    },
+    {
+     "doc_id": "ledger_013",
+     "item_id": "spend_117",
+     "description": "dishwasher",
+     "label": null,
+     "alt_labels": [],
+     "suggested": [
+      "naics_335220",
+      "naics_333318",
+      "naics_423620"
+     ],
+     "default": null,
+     "needs_to_know": "Is it a household dishwasher or a commercial dishwashing machine?",
+     "confirmed": null,
+     "case": "none_row_left_out"
+    },
+    {
+     "doc_id": "ledger_013",
+     "item_id": "spend_114",
+     "description": "stainless steel prep tables",
+     "label": "naics_337127",
+     "alt_labels": [],
+     "suggested": [
+      "naics_337127",
+      "naics_238390",
+      "naics_423510"
+     ],
+     "default": null,
+     "needs_to_know": "Were the prep tables standard manufactured furniture, or custom-fabricated/installed on site?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_013",
+     "item_id": "spend_111",
+     "description": "equipment hire for the catering event",
+     "label": "naics_532289",
+     "alt_labels": [],
+     "suggested": [
+      "naics_532289"
+     ],
+     "default": "naics_532289",
+     "needs_to_know": null,
+     "confirmed": "naics_532289",
+     "case": "exact",
+     "kg_co2e_exact": "87.4116663420"
+    },
+    {
+     "doc_id": "ledger_013",
+     "item_id": "spend_110",
+     "description": "trucking of frozen goods",
+     "label": "naics_484220",
+     "alt_labels": [
+      "naics_484230"
+     ],
+     "suggested": [
+      "naics_484230",
+      "naics_484220"
+     ],
+     "default": null,
+     "needs_to_know": "Is the trucking local or long-distance?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_013",
+     "item_id": "spend_113",
+     "description": "wok burners",
+     "label": "naics_333318",
+     "alt_labels": [],
+     "suggested": [
+      "naics_333318",
+      "naics_423830",
+      "naics_333414"
+     ],
+     "default": null,
+     "needs_to_know": "Are these commercial kitchen wok burners, or industrial/heating gas burners?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_013",
+     "item_id": "spend_112",
+     "description": "venue rental for the pop-up",
+     "label": "naics_531120",
+     "alt_labels": [],
+     "suggested": [
+      "naics_531120",
+      "naics_531190"
+     ],
+     "default": null,
+     "needs_to_know": "Is the pop-up venue space indoors under a roof, or an outdoor/open-air space?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_013",
+     "item_id": "spend_115",
+     "description": "dining chairs",
+     "label": null,
+     "alt_labels": [],
+     "suggested": [
+      "naics_337124",
+      "naics_337122",
+      "naics_337125"
+     ],
+     "default": null,
+     "needs_to_know": "Are these household dining chairs, or restaurant/institutional chairs?",
+     "confirmed": null,
+     "case": "none_row_left_out"
+    },
+    {
+     "doc_id": "ledger_013",
+     "item_id": "spend_109",
+     "description": "air freight of imported spices",
+     "label": "naics_481112",
+     "alt_labels": [
+      "naics_481212",
+      "naics_488510"
+     ],
+     "suggested": [
+      "naics_481112",
+      "naics_481212",
+      "naics_488510"
+     ],
+     "default": null,
+     "needs_to_know": "Was the air freight moved on a scheduled cargo flight or a chartered freight flight?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_014",
+     "item_id": "spend_123",
+     "description": "work shirts embroidered with the logo",
+     "label": "naics_315220",
+     "alt_labels": [
+      "naics_315240",
+      "naics_315280"
+     ],
+     "suggested": [
+      "naics_314999",
+      "naics_315210",
+      "naics_323111"
+     ],
+     "default": null,
+     "needs_to_know": "Are you buying the shirts themselves, or paying a vendor to embroider logos onto existing shirts?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_014",
+     "item_id": "spend_121",
+     "description": "ceramic plates and bowls",
+     "label": "naics_327110",
+     "alt_labels": [],
+     "suggested": [
+      "naics_327110"
+     ],
+     "default": "naics_327110",
+     "needs_to_know": null,
+     "confirmed": "naics_327110",
+     "case": "exact",
+     "kg_co2e_exact": "1296.3335592900"
+    },
+    {
+     "doc_id": "ledger_014",
+     "item_id": "spend_118",
+     "description": "ice machine",
+     "label": "naics_333415",
+     "alt_labels": [],
+     "suggested": [
+      "naics_333415",
+      "naics_423740"
+     ],
+     "default": null,
+     "needs_to_know": "Is this a commercial ice-making machine itself, or a wholesaled/resold ice making machine?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_014",
+     "item_id": "spend_124",
+     "description": "aprons",
+     "label": "naics_315990",
+     "alt_labels": [
+      "naics_315220",
+      "naics_315240",
+      "naics_315280"
+     ],
+     "suggested": [
+      "naics_448150",
+      "naics_315240",
+      "naics_315220"
+     ],
+     "default": null,
+     "needs_to_know": "Are these retail aprons, or are they work aprons being manufactured—and if manufactured, are they men's/boys', women's/girls', waterproof, or leather?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_014",
+     "item_id": "spend_126",
+     "description": "signage for the shopfront",
+     "label": "naics_339950",
+     "alt_labels": [],
+     "suggested": [
+      "naics_339950",
+      "naics_238990",
+      "naics_541890"
+     ],
+     "default": null,
+     "needs_to_know": "Was this a sign product, or a sign installation/lettering service?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_014",
+     "item_id": "spend_125",
+     "description": "menu boards",
+     "label": "naics_339950",
+     "alt_labels": [],
+     "suggested": [
+      "naics_339950",
+      "naics_423430",
+      "naics_335313"
+     ],
+     "default": null,
+     "needs_to_know": "Are the menu boards physical printed/sign boards or electronic/digital displays?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_014",
+     "item_id": "spend_120",
+     "description": "non-stick pans",
+     "label": "naics_332215",
+     "alt_labels": [],
+     "suggested": [
+      "naics_332215",
+      "naics_442299",
+      "naics_423440"
+     ],
+     "default": "naics_332215",
+     "needs_to_know": null,
+     "confirmed": "naics_332215",
+     "case": "exact",
+     "kg_co2e_exact": "1080.63124"
+    },
+    {
+     "doc_id": "ledger_014",
+     "item_id": "spend_119",
+     "description": "kitchen knives",
+     "label": "naics_332215",
+     "alt_labels": [],
+     "suggested": [
+      "naics_332215",
+      "naics_442299",
+      "naics_423710"
+     ],
+     "default": null,
+     "needs_to_know": "Is this purchase the knives themselves, or a store/wholesale service related to them?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_014",
+     "item_id": "spend_122",
+     "description": "drinking glasses",
+     "label": "naics_327212",
+     "alt_labels": [],
+     "suggested": [
+      "naics_442299",
+      "naics_423220",
+      "naics_327212"
+     ],
+     "default": null,
+     "needs_to_know": "Are these household retail drinking glasses, wholesale glassware, or manufactured glass tableware?",
+     "confirmed": null,
+     "case": "no_default"
+    },
+    {
+     "doc_id": "ledger_015",
+     "item_id": "spend_134",
+     "description": "supplier payment",
+     "label": null,
+     "alt_labels": [],
+     "suggested": [
+      "naics_522320",
+      "naics_541219",
+      "naics_522298"
+     ],
+     "default": null,
+     "needs_to_know": "Is this payment processing service, invoice/billing service, or accounts receivable financing?",
+     "confirmed": null,
+     "case": "none_row_left_out"
+    },
+    {
+     "doc_id": "ledger_015",
+     "item_id": "spend_131",
+     "description": "adjustment",
+     "label": null,
+     "alt_labels": [],
+     "suggested": [
+      "naics_524291",
+      "naics_561440",
+      "naics_811219"
+     ],
+     "default": null,
+     "needs_to_know": "What kind of adjustment is it: claims adjusting, repair/calibration, document editing, or construction/remodeling?",
+     "confirmed": null,
+     "case": "none_row_left_out"
+    },
+    {
+     "doc_id": "ledger_015",
+     "item_id": "spend_132",
+     "description": "purchases",
+     "label": null,
+     "alt_labels": [],
+     "suggested": [],
+     "default": null,
+     "needs_to_know": "What was purchased?",
+     "confirmed": null,
+     "case": "none_row_left_out"
+    },
+    {
+     "doc_id": "ledger_015",
+     "item_id": "spend_133",
+     "description": "misc",
+     "label": null,
+     "alt_labels": [],
+     "suggested": [],
+     "default": null,
+     "needs_to_know": "What exactly was purchased?",
+     "confirmed": null,
+     "case": "none_row_left_out"
+    },
+    {
+     "doc_id": "ledger_015",
+     "item_id": "spend_129",
+     "description": "general expenses",
+     "label": null,
+     "alt_labels": [],
+     "suggested": [],
+     "default": null,
+     "needs_to_know": "What exactly were the general expenses for (for example office management, facilities support, waste services, groceries, or something else)?",
+     "confirmed": null,
+     "case": "none_row_left_out"
+    },
+    {
+     "doc_id": "ledger_015",
+     "item_id": "spend_128",
+     "description": "cleaning cloths and mops",
+     "label": null,
+     "alt_labels": [],
+     "suggested": [
+      "naics_339994",
+      "naics_423840",
+      "naics_423220"
+     ],
+     "default": null,
+     "needs_to_know": "Are these cleaning cloths and mops being bought as products, or are they part of a laundry/supply service?",
+     "confirmed": null,
+     "case": "none_row_left_out"
+    },
+    {
+     "doc_id": "ledger_015",
+     "item_id": "spend_130",
+     "description": "other charges",
+     "label": null,
+     "alt_labels": [],
+     "suggested": [
+      "naics_561990",
+      "naics_541199",
+      "naics_541219"
+     ],
+     "default": null,
+     "needs_to_know": "What kind of charge is it specifically (for example legal, accounting, investigation, telecom, waste management, or support services)?",
+     "confirmed": null,
+     "case": "none_row_left_out"
+    },
+    {
+     "doc_id": "ledger_015",
+     "item_id": "spend_135",
+     "description": "stock",
+     "label": null,
+     "alt_labels": [],
+     "suggested": [
+      "naics_321912",
+      "naics_523210",
+      "naics_512290"
+     ],
+     "default": null,
+     "needs_to_know": "What kind of stock was purchased: wood, financial, sound, livestock, or plants?",
+     "confirmed": null,
+     "case": "none_row_left_out"
+    },
+    {
+     "doc_id": "ledger_015",
+     "item_id": "spend_127",
+     "description": "flowers for the tables",
+     "label": "naics_111422",
+     "alt_labels": [],
+     "suggested": [
+      "naics_453110",
+      "naics_453998",
+      "naics_424930"
+     ],
+     "default": null,
+     "needs_to_know": "Are these fresh flowers from a florist, or artificial/dried flowers from a retail store?",
+     "confirmed": null,
+     "case": "no_default"
+    }
+   ],
+   "not_read": {
+    "ledger_001": [],
+    "ledger_002": [],
+    "ledger_003": [],
+    "ledger_004": [],
+    "ledger_005": [],
+    "ledger_006": [],
+    "ledger_007": [],
+    "ledger_008": [],
+    "ledger_009": [],
+    "ledger_010": [],
+    "ledger_011": [],
+    "ledger_012": [],
+    "ledger_013": [],
+    "ledger_014": [],
+    "ledger_015": []
+   }
+  }
+ },
+ "usage": []
+}

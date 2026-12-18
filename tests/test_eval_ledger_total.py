@@ -80,11 +80,11 @@ def test_a_ledger_with_no_true_total_is_refused_not_scored():
 
 def test_the_summary_pools_the_kg_and_counts_ledgers_per_split():
     rows = [
-        {"split": "dev", "total_kg": "300", "key_total_kg": "400", "within_tolerance": False},
+        {"split": "dev", "total_kg": "200", "key_total_kg": "400", "within_tolerance": False},
         {"split": "dev", "total_kg": "500", "key_total_kg": "500", "within_tolerance": True},
         {"split": "test", "total_kg": "100", "key_total_kg": "100", "within_tolerance": True},
     ]
     s = summarise(rows)
     assert s["all"]["within_tolerance"] == 2 and s["all"]["ledgers"] == 3
-    assert s["all"]["share_of_true_kg"] == 0.9  # 900 of 1000, pooled, not an average of ratios
+    assert s["all"]["share_of_true_kg"] == 0.8  # 800 of 1000, pooled, not an average of ratios
     assert s["dev"]["within_tolerance"] == 1 and s["test"]["ledgers"] == 1
