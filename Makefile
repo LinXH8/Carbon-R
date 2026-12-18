@@ -7,7 +7,7 @@ export UV_PROJECT_ENVIRONMENT := .venv-carbon-r
 # the code, so `make docs` works in a fresh shell. Harmless on Linux/Docker.
 export DYLD_FALLBACK_LIBRARY_PATH := /opt/homebrew/lib
 
-.PHONY: help install run test lint fmt seed seed-desnz verify-desnz seed-epa verify-epa embed-epa embed-index eval-suggest spend-key eval-spend eval-ledgers ledgers docs docs-plan models db-up db-down check eval eval-block1 agent-smoke flow-10 flow-scope1 flow-block2 eval-scenarios scenarios eval-scenarios-e2e eval-holdout ingest-methodology eval-retrieval ingest-peer seed-peer hooks leak-check
+.PHONY: help install run test lint fmt seed seed-desnz verify-desnz seed-epa verify-epa embed-epa embed-index eval-suggest eval-ledger-total spend-key eval-spend eval-ledgers ledgers docs docs-plan models db-up db-down check eval eval-block1 agent-smoke flow-10 flow-scope1 flow-block2 eval-scenarios scenarios eval-scenarios-e2e eval-holdout ingest-methodology eval-retrieval ingest-peer seed-peer hooks leak-check
 
 help:
 	@grep -E '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) | sed 's/:.*## /\t/' | expand -t20
@@ -61,6 +61,9 @@ spend-key:  ## Export the hand-labelled spend worksheet to the committed answer 
 
 eval-suggest:  ## Suggest-and-confirm eval on the seen items (develop); the final set is gated
 	uv run python scripts/eval_suggest.py --split seen
+
+eval-ledger-total:  ## Ledger total under suggest-and-confirm with a perfect and a lazy scripted user; needs keys + poppler
+	uv run python scripts/eval_ledger_total.py
 
 embed-index:  ## Embed the Census NAICS index terms for category suggestion (resumable; needs OPENAI keys)
 	uv run python scripts/embed_index_terms.py
