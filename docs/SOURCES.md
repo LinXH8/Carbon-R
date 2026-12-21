@@ -401,7 +401,18 @@ use the API: the index file was downloaded from the NAICS page. Its attribution 
 for services that use the API) is therefore not relied on here. It does point to the general
 policies the file would fall under, "Website Policies and Notices"
 (www.census.gov/about/policies.html); that page, or the usage statement on the NAICS page
-itself, is what remains to be read. Row 20 stays "file read; the page's usage terms not yet seen". The terms are classification labels, not numeric or regulatory values; nothing from
+itself, is what remains to be read. Row 20 stays "file read; the page's usage terms not yet seen".
+
+**2026-12-21, later: "Policies and Notices" (3 pages, `docs/Policies and Notices.pdf`, git-ignored,
+page last revised 24 February 2026) was supplied and read.** It is the Census Bureau's index of its
+policies: privacy, FOIA, open government, scientific integrity, information quality, accessibility
+and others, each a title, one sentence and a link. It states **no licence, copyright or reuse
+terms** itself. The one relevant sentence is under "Citing our Data, Tools, Technical Documents
+and Research": "The Census Bureau has no specific style recommendation for citing our website
+information." So no required citation wording is established, and no restriction on use is stated
+either, in any document read so far. The detail would sit on the linked pages (for example
+`citation.html`, not saved) or on the NAICS page the file came from; neither has been read, and I
+have not assumed what they say. Row 20 stays as it was. The terms are classification labels, not numeric or regulatory values; nothing from
 the file reaches a figure except by pointing at a category whose factor comes from section 18.
 
 **Decisions recorded**
