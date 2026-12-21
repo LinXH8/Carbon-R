@@ -796,19 +796,28 @@ number for that item. The test split's labels were changed before any test resul
   extraction reading for the three older kinds is invalidated. Their recorded results stand
   as measured at their commits, but have not been re-run on this pipeline.
 
-## What is open
+## What is open, and what is a known limit
 
-1. **The category matching failed its pre-registered check on held-out data** (cost 72 against a
-   baseline of 66). A redesign (options above) is the author's decision, and needs a new held-out
-   set: the 81 items have been seen.
-2. **27 dev items, one labeller.** The frozen thresholds are cautious, not optimal. The
-   ledger eval re-uses the same 54 items, so it does not add independent matching evidence; it
-   adds the reading and the total.
-3. **Clean ledgers only**: two layouts, no holdout layout, no scanned or photographed tier.
-4. **The runs recorded here were on an uncommitted working tree** (marked in the run files).
-5. **The three older document kinds and the peer agent cases have not been re-run** since the
-   classifier and system prompt grew. Nothing in the README about them is re-measured.
-6. **Frankfurter's source terms (the ECB's) are unread.** SOURCES row 19 says service docs
-   read, source terms not.
-7. **Factors are US, 2022 dollars, unadjusted**, and a Singapore business's supplier mix is
-   not an American one. The figures are indicative.
+**Open (to be done):**
+1. **Frankfurter's source terms (the ECB's) are unread.** SOURCES row 19 says the service docs were
+   read, the source terms not.
+2. **The Census NAICS index's page usage terms are unseen.** The file was read; SOURCES row 20 stays
+   below `verified from primary` until the page's terms are.
+
+**Known limits (stated, not planned work):**
+- **One labeller, small sets.** 299 items by one person; the unseen set has 83 (55 categorisable),
+  so a difference of an item or two is noise. A person's choices were not measured.
+- **The user chooses nearly every category.** The judge asks a question on 49 of 55 unseen
+  categorisable items and pre-selects a default for 6. A total needs the person's answers.
+- **Retrieval misses are rare and left alone.** The right category was missing from the ten
+  candidates for 6 of the 226 categorisable items measured (about 3%), so retrieval could add at
+  most about 3 points to a 95% result; not worth another unseen set.
+- **The ledger total was simulated, on items the design was built on**, so the perfect-user figure
+  is optimistic. Clean ledgers only: two layouts, no holdout layout, no scanned or photographed
+  tier. The ledger total has not been re-measured with the five-suggestion design.
+- **The first matcher's recorded runs were on an uncommitted working tree** (marked in the run
+  files); the redesign's runs are clean.
+- **Factors are US, 2022 dollars, unadjusted**, and a Singapore business's supplier mix is not an
+  American one. The figures are indicative.
+
+The older document kinds and the peer agent cases were re-run on 17 Dec 2026 (see above).
