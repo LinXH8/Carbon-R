@@ -798,12 +798,11 @@ number for that item. The test split's labels were changed before any test resul
 
 ## What is open, and what is a known limit
 
-**Open (to be done):** (the ECB's own terms, formerly open here, were read on 21 Dec 2026: SOURCES row 19.)
-1. **The Census NAICS index's page usage terms are unseen.** The file was read; SOURCES row 20 stays
-   below `verified from primary` until the page's terms are. The Census API's Terms of Service was
-   supplied on 21 Dec; it covers the API, which is not used, so it does not close this. The general "Policies and Notices"
-   index, also supplied, is a list of links and states no reuse terms (it says there is no required
-   citation style), so it does not close it either.
+**Open (to be done):** nothing. Both source-terms items were closed on 21 Dec 2026: the ECB's own
+disclaimer and copyright page (SOURCES row 19) and the Census Bureau's public-use statement
+(SOURCES row 20: cite the Census Bureau as the source of the original data). One limit remains and
+is recorded there: the NAICS page's own note was not seen, and the statement is the Bureau's
+general one, not specific to this file.
 
 **Known limits (stated, not planned work):**
 - **One labeller, small sets.** 299 items by one person; the unseen set has 83 (55 categorisable),

@@ -31,7 +31,7 @@ Source texts are stored only in the private database: the Supabase public API is
 | 17 | [Straits Times Index constituents](https://www.sgx.com/indices/products/sti) | SGX | That the 12 peer companies are STI constituents | 2026-11-10 | **verified from primary** (all 12 listed) |
 | 18 | [Supply Chain GHG Emission Factors v1.3 by NAICS-6](https://doi.org/10.23719/1531143) (CO2e file) | US EPA ORD | Spend-based Scope 3 factors (`jurisdiction='US'`) | 2026-12-14 | **verified from primary** (file and documentation read; values not yet loaded) |
 | 19 | [Frankfurter exchange-rate API](https://frankfurter.dev) (ECB reference rates, `providers=ecb`) | Frankfurter (rates: European Central Bank) | `convert_currency`: spend-date SGD to USD | 2026-12-15 | **verified from primary: Frankfurter's licence page and the ECB's own disclaimer and copyright page read (2026-12-21)** |
-| 20 | [2017 NAICS Index File](https://www.census.gov/naics/) (`2017_NAICS_Index_File.xlsx`) | US Census Bureau | Category suggestion for spend-based Scope 3: plain-language terms mapped to 2017 NAICS codes | 2026-12-17 | **file read; the page's usage terms not yet seen** |
+| 20 | [2017 NAICS Index File](https://www.census.gov/naics/) (`2017_NAICS_Index_File.xlsx`) | US Census Bureau | Category suggestion for spend-based Scope 3: plain-language terms mapped to 2017 NAICS codes | 2026-12-17 | **file read; the Census Bureau's own public-use statement read (2026-12-21); the NAICS page's own note not seen** |
 
 ---
 
@@ -371,7 +371,7 @@ Saturday 2024-05-18 returns `"date":"2024-05-17"`, so the rate's own date is in 
 
 ---
 
-## 20. US Census 2017 NAICS Index File — file read, usage terms not yet seen
+## 20. US Census 2017 NAICS Index File — file read, Census public-use statement read
 
 Used by `suggest_factor_categories` to find the category a purchase description belongs to: each
 plain-language term ("Ketchup, canning") points at the 2017 NAICS code the industry files it under.
@@ -390,8 +390,8 @@ EPA category. The author downloaded the file from the Census Bureau's NAICS site
 **What is not yet established.** The Census page's own usage statement (licence, citation
 wording) has not been seen: the author took the file without a screenshot of the page. US
 Census Bureau publications are US Government works, but that is the Bureau's general position and
-not a statement read for this file. Until the page is read this row is not `verified from
-primary`.
+not a statement read for this file. Updated 2026-12-21 (three Census documents were
+supplied): see the notes below, the last of which sets the row's status.
 
 **2026-12-21: a document was supplied, and it is not the one needed.** The author saved the Census
 Bureau's "Terms of Service" (3 pages, `docs/Terms of Service.pdf`, git-ignored, page last revised
@@ -412,7 +412,38 @@ and Research": "The Census Bureau has no specific style recommendation for citin
 information." So no required citation wording is established, and no restriction on use is stated
 either, in any document read so far. The detail would sit on the linked pages (for example
 `citation.html`, not saved) or on the NAICS page the file came from; neither has been read, and I
-have not assumed what they say. Row 20 stays as it was. The terms are classification labels, not numeric or regulatory values; nothing from
+have not assumed what they say. Row 20 stays as it was.
+
+**2026-12-21, last: "Citing our Data, Tools, Technical Documents and Research" (3 pages,
+`docs/Citing our Data, Tools, Technical Documents and Research.pdf`, git-ignored, page last revised
+24 February 2026) was supplied and read. This is the Census Bureau's own statement, and it sets the
+row's status.** Its "Public-Use Statement" says:
+
+- "Proper citation ensures that Census Bureau statistical products and research can be discovered,
+  reused, replicated for verification, and credited for recognition to measure usage and impact."
+  Reuse is expected.
+- "Data users who create their own estimates using data from disseminated tables and other data
+  should cite the Census Bureau as the source of the original data only. Conclusions drawn from any
+  analysis of these data are the sole responsibility of the performing party."
+- Suggested citation components for **data**: author (the U.S. Census Bureau where none is named),
+  title, table or file name or number, vintage, persistent identifier if available, URL, date
+  accessed. "Use the suggested citation if one is provided with the publication, data, code, or
+  tool."
+
+**How Carbon R stands.** The index terms are used as plain-language pointers to a category, and the
+Census Bureau is the cited source of that original data. The citation used here: U.S. Census
+Bureau, *2017 NAICS Index File* (`2017_NAICS_Index_File.xlsx`), vintage 2017, https://www.census.gov/naics/,
+accessed 2026-12-17. Conclusions drawn from it (the suggested category and everything after it)
+are Carbon R's and the user's, not the Census Bureau's; the product does not imply that the Bureau
+endorses it.
+
+**Limits of this reading.** It is the Bureau's general public-use statement for its data, not a
+statement written for this file. It is not a named licence. The saved PDF shows the collapsed
+section headings, not the example citations under them (for instance "Data Files and Geographic
+Products from Census.gov"), so the exact example format was not seen. Whether the NAICS page the
+file came from carries its own note is still unknown. The status is therefore: **verified from
+primary for the Bureau's public-use statement; the NAICS page's own note not seen.** No required
+wording beyond citing the source was found, and no restriction on this use was stated. The terms are classification labels, not numeric or regulatory values; nothing from
 the file reaches a figure except by pointing at a category whose factor comes from section 18.
 
 **Decisions recorded**

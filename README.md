@@ -878,7 +878,7 @@ listed in [SOURCES.md](docs/SOURCES.md) with its publisher, URL and retrieval da
 | Singapore grid electricity, 2005–2024 | EMA, *Singapore Energy Statistics 2025*, Table 2.4 | — | 2 | CO₂ only |
 | LPG, diesel, petrol, 2025–2026 | DESNZ, *GHG Conversion Factors*, sheet `Fuels` | Open Government Licence v3.0 | 1 | CO₂e |
 | 1,016 US supply-chain categories, 2022 US dollars | US EPA, *Supply Chain GHG Emission Factors v1.3.0 by NAICS-6* | EPA Data License (public domain) | 3, spend-based | CO₂e |
-| 19,723 plain-language index terms mapped to those categories (no factor values) | US Census Bureau, *2017 NAICS Index File* | file read; usage terms not yet seen ([SOURCES.md](docs/SOURCES.md) §20) | n/a | n/a |
+| 19,723 plain-language index terms mapped to those categories (no factor values) | US Census Bureau, *2017 NAICS Index File* | file read; the Census Bureau's public-use statement read (cite the Census Bureau as the source) ([SOURCES.md](docs/SOURCES.md) §20) | n/a | n/a |
 
 Methodology passages come from the GHG Protocol Corporate Standard (2004), Scope 2 Guidance
 (2015) and Scope 3 Standard (2011), WRI / WBCSD. They are used locally under
