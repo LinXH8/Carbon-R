@@ -192,21 +192,52 @@ now confirmed, and who pays is established.**
 3. **NEA, "Carbon tax: Guide for businesses in Singapore"** (3 pages, last updated 23 November 2026):
    the Carbon Pricing Act took effect 1 January 2019; it was amended (passed 8 Nov 2022) and the
    amendments took effect 1 January 2024. It states no rates.
-4. **Carbon Pricing Act 2018, Singapore Statutes Online** (7 pages, "Current version as at 21 Dec
-   2026"). **Incomplete for this purpose:** the saved copy holds the contents, the long title and
-   sections 1 to 4 only. Section 16 (the tax) and the Second Schedule (the emissions thresholds)
-   are not in it, so the statutory text of the rate and threshold has **not** been read. The page
-   also shows a definition "[Deleted by Act 28 of 2026 wef 01/10/2026]", so the Act was amended in
-   2026; what that amendment changed is unknown.
+4. **Carbon Pricing Act 2018, Singapore Statutes Online** (two saved copies). The first, a 7-page
+   print (sections 1 to 4 only), was incomplete and is superseded. **The full Act** is
+   `docs/Carbon Pricing Act 2018.pdf` (100 pages, "Informal Consolidation – version in force from
+   1/10/2026", 2020 Revised Edition, saved 7 Dec 2026 from Singapore Statutes Online; "informal"
+   means the Law Revision Commission's consolidation, so Singapore Statutes Online is the
+   authoritative text). Read in full where it matters:
+   - **s 16(1):** "A tax, called the carbon tax, is charged on the total amount of reckonable GHG
+     emissions in any year ... of a business facility that is a taxable facility of any registered
+     person in that year."
+   - **s 16(2):** "Subsection (1) does not apply if the total amount of the reckonable GHG emissions
+     in that emissions year does not attain the second emissions threshold." **Second Schedule,
+     Part 1: "The second emissions threshold is 25,000 tCO2e."** (The first threshold, 2,000 tCO2e,
+     is the lower one in the same Part; it is not a tax threshold.)
+   - **s 16(3):** the tax is A x B, A the CO2e of the reckonable emissions rounded up to the nearest
+     tonne, B the rate in the Third Schedule. **Third Schedule, Part 1:** "(a) ... 2023 or any
+     earlier emissions year — $5/tCO2e; (b) ... 2024 or 2025 — $25/tCO2e; (c) ... 2026 or any
+     later emissions year — $45/tCO2e." So the statute fixes $45 for 2026 **and every later year
+     until it is amended**; NCCS's "for 2026 and 2027, with a view to $50-80 by 2030" is the
+     Government's stated trajectory, and the Minister says it "reviews the trajectory ... from time
+     to time".
+   - **Direct emissions only:** s 2(1), "GHG emission", in relation to any business facility, "means
+     any greenhouse gas emitted into the atmosphere directly from the business facility". Purchased
+     electricity is not a facility's GHG emission under the Act, so a business's Scope 2 is not
+     taxable under it.
+   - **Payment** is by surrender of fixed-price carbon credits (s 17(2)(a)), valued in the Third
+     Schedule, Part 2 ($25 for credits bought in 2025 or 2026, $45 from 2027).
+   - **The 5% offset cap is not in the Act.** s 17(3A) lets an eligible international carbon credit
+     be surrendered in place of a fixed-price one, "subject to section 33B", and s 33B(1) says the
+     total "must not exceed the prescribed limit". 5% therefore rests on the NCCS page, not on the
+     statute; the regulation that prescribes the limit has not been read.
+   - **The 2026 amendment** (Act 28 of 2026, Statutes (Miscellaneous Amendments) (No. 2) Act 2026,
+     in force 1 October 2026): the only change this consolidation marks is one deleted definition
+     (shown as "[Deleted by Act 28 of 2026 wef 01/10/2026]", its text not shown). It does not touch
+     section 16, the thresholds or the Third Schedule.
 
-**Status.** The rate (S$45/tCO2e for 2026 and 2027), the offset cap (5% from 2024) and the coverage
-(direct emitters of at least 25,000 tCO2e a year) are **verified from primary** on the agency's own
-pages (NCCS, corroborated for the rate by the Minister's written answer). Not verified from the
-statute: save the whole Act, or at least section 16 and the Second Schedule, to close that.
+**Status: verified from primary, including the statute.** Rate: S$45/tCO2e for emissions year 2026,
+and by the Act's text for later years until amended (Third Schedule Part 1, with NCCS and the
+Minister's written answer). Who pays: a taxable facility whose reckonable direct emissions reach
+25,000 tCO2e in a year (ss 16(1)-(2), Second Schedule Part 1, NCCS). Direct emissions only (s 2(1)).
+The offset cap, 5% from 2024, is verified from NCCS only; the statute defers it to a prescribed
+limit, whose regulation is unread.
 
 **What this means for the Tier 3 insight line.** A Singapore SME is not a carbon taxpayer: the tax is
 charged on large direct emitters, and reaches an ordinary business only through electricity
-tariffs. So "Scope 2 tonnes x S$45" must not be presented as tax the business pays or owes. If the
+tariffs. So "Scope 2 tonnes x S$45" must not be presented as tax the business pays or owes, and under the
+Act a business's Scope 2 is not a taxable emission at all. If the
 line is built it is an illustration (the national carbon price applied to the business's Scope 2
 tonnes, computed in Python), labelled as not a liability, with the pass-through stated in NCCS's own
 words, and the rate shown with its years (2026 and 2027 only).

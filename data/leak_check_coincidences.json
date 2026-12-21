@@ -371,6 +371,13 @@
       "reason": "An item id in the spend answer key or a run file derived from it ('spend_223'). The digits are a sequence number, not a figure. Equals a peer figure by coincidence, is not one",
       "reviewed_by": "Lin Xiang Hong",
       "reviewed_on": "2026-12-18"
+    },
+    {
+      "path": "docs/SOURCES.md",
+      "figure": "16",
+      "reason": "A section number of the Carbon Pricing Act ('s 16', the carbon tax section) in the carbon-tax entry. Equals a peer figure by coincidence, is not one",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-21"
     }
   ]
 }
