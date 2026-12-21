@@ -168,6 +168,49 @@ Needed only for the Tier 3 insight line; the offset percentage is still unconfir
 should be re-checked against NCCS when that line is built, since it was not stated on
 this page.
 
+**2026-12-21: re-read from four saved pages (git-ignored, in `docs/`); the offset percentage is
+now confirmed, and who pays is established.**
+
+1. **NCCS, "Carbon Tax"** (7 pages; "Last updated on 9 July 2026"). Verbatim:
+   - "The carbon tax level was set at S$5/tCO2e for the first five years from 2019 to 2023". "...the
+     carbon tax was raised to S$25/tCO2e with effect from 2024. It was raised to S$45/tCO2e with
+     effect from 1 Jan 2026 for 2026 and 2027, with a view to reaching S$50-80/tCO2e by 2030."
+   - Offsets: "Companies may use high quality international carbon credits (ICCs) to offset up to 5%
+     of their taxable emissions from 2024."
+   - Who pays: "The carbon tax is levied on facilities that directly emit at least 25,000 tCO2e of
+     greenhouse gas (GHG) emissions annually." Also "...levied on about 50 facilities in the
+     manufacturing, power, waste, and water sectors."
+   - How others are touched: "Facilities in other sectors also indirectly face a carbon price on
+     the electricity they consume as power generation companies are expected to pass on some degree
+     of their own tax burden through increased electricity tariffs." And "On average, with every
+     $5/tCO2e increase in the carbon tax level, electricity tariffs could rise by around 1%."
+2. **NCCS, Parliamentary Reply by Min Grace Fu, 24 September 2025** (3 pages, a written answer):
+   "In 2022, we announced that the Government planned to progressively increase the carbon tax to
+   $45 per tonne in 2026 and 2027, with a view to reaching $50 to $80 per tonne by 2030." and "The
+   Government reviews the trajectory of our carbon tax rate from time to time ... and will provide
+   updates in due course." No rate beyond 2027 is set; $50 to $80 is a view for 2030.
+3. **NEA, "Carbon tax: Guide for businesses in Singapore"** (3 pages, last updated 23 November 2026):
+   the Carbon Pricing Act took effect 1 January 2019; it was amended (passed 8 Nov 2022) and the
+   amendments took effect 1 January 2024. It states no rates.
+4. **Carbon Pricing Act 2018, Singapore Statutes Online** (7 pages, "Current version as at 21 Dec
+   2026"). **Incomplete for this purpose:** the saved copy holds the contents, the long title and
+   sections 1 to 4 only. Section 16 (the tax) and the Second Schedule (the emissions thresholds)
+   are not in it, so the statutory text of the rate and threshold has **not** been read. The page
+   also shows a definition "[Deleted by Act 28 of 2026 wef 01/10/2026]", so the Act was amended in
+   2026; what that amendment changed is unknown.
+
+**Status.** The rate (S$45/tCO2e for 2026 and 2027), the offset cap (5% from 2024) and the coverage
+(direct emitters of at least 25,000 tCO2e a year) are **verified from primary** on the agency's own
+pages (NCCS, corroborated for the rate by the Minister's written answer). Not verified from the
+statute: save the whole Act, or at least section 16 and the Second Schedule, to close that.
+
+**What this means for the Tier 3 insight line.** A Singapore SME is not a carbon taxpayer: the tax is
+charged on large direct emitters, and reaches an ordinary business only through electricity
+tariffs. So "Scope 2 tonnes x S$45" must not be presented as tax the business pays or owes. If the
+line is built it is an illustration (the national carbon price applied to the business's Scope 2
+tonnes, computed in Python), labelled as not a liability, with the pass-through stated in NCCS's own
+words, and the rate shown with its years (2026 and 2027 only).
+
 ## 6–7. Singapore tariff structure and the LT/HT threshold — VERIFY outstanding
 
 `synthgen` v0's bills are shaped as *energy charge at a flat c/kWh for a tension category,
