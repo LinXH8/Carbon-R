@@ -30,7 +30,7 @@ Source texts are stored only in the private database: the Supabase public API is
 | 16 | Peer sustainability reports and two issuers' workbooks, 12 STI companies (16 files; list in `data/peer_sources.json`) | Each issuer | `search_peer_disclosures` corpus (local only); the 170 + 53 figures served by `lookup_peer_disclosure` | Before 2026-10-23; the two workbooks 2026-11-10 | **170 + 53 figures verified from primary** (each against its cited page or cell, as self-reported); the rest of the reports used as prose only |
 | 17 | [Straits Times Index constituents](https://www.sgx.com/indices/products/sti) | SGX | That the 12 peer companies are STI constituents | 2026-11-10 | **verified from primary** (all 12 listed) |
 | 18 | [Supply Chain GHG Emission Factors v1.3 by NAICS-6](https://doi.org/10.23719/1531143) (CO2e file) | US EPA ORD | Spend-based Scope 3 factors (`jurisdiction='US'`) | 2026-12-14 | **verified from primary** (file and documentation read; values not yet loaded) |
-| 19 | [Frankfurter exchange-rate API](https://frankfurter.dev) (ECB reference rates, `providers=ecb`) | Frankfurter (rates: European Central Bank) | `convert_currency`: spend-date SGD to USD | 2026-12-15 | **service documentation read; ECB's own terms not read** |
+| 19 | [Frankfurter exchange-rate API](https://frankfurter.dev) (ECB reference rates, `providers=ecb`) | Frankfurter (rates: European Central Bank) | `convert_currency`: spend-date SGD to USD | 2026-12-15 | **verified from primary: Frankfurter's licence page and the ECB's own disclaimer and copyright page read (2026-12-21)** |
 | 20 | [2017 NAICS Index File](https://www.census.gov/naics/) (`2017_NAICS_Index_File.xlsx`) | US Census Bureau | Category suggestion for spend-based Scope 3: plain-language terms mapped to 2017 NAICS codes | 2026-12-17 | **file read; the page's usage terms not yet seen** |
 
 ---
@@ -312,7 +312,7 @@ checked against the CSV by `--verify` when the loader is built.
 
 ---
 
-## 19. Frankfurter exchange rates (ECB reference rates) — service documentation read
+## 19. Frankfurter exchange rates (ECB reference rates) — service documentation and ECB terms read
 
 Used by `convert_currency` to turn a spend in SGD into US dollars, the currency of the EPA
 factors. Read from Frankfurter's own pages on 2026-12-15 (`frankfurter.dev`, its licence,
@@ -347,8 +347,26 @@ Saturday 2024-05-18 returns `"date":"2024-05-17"`, so the rate's own date is in 
   URL. A weekend spend is converted at the previous working day's rate and says so; a rate more
   than 7 days from the spend date is refused (the API would go back 14).
 - The rate is a reference mid rate, not what a bank or card charged. Results say so.
-- The ECB's own terms of use (linked from Frankfurter's ECB page) have **not** been read.
-  Until they are, this row is not `verified from primary` for the data's terms.
+- **The ECB's own terms were read on 2026-12-21** from the author's saved copy of the ECB's
+  "Disclaimer & copyright" page (2 pages, `docs/Disclaimer & copyright.pdf`, git-ignored; the PDF
+  does not show its URL, so the author's saved file is the record). Frankfurter's licence page
+  (11 pages, saved the same day) lists the European Central Bank with a link to "Terms", so the
+  ECB does publish terms; the saved page is the ECB's own and names the euro foreign exchange
+  reference rates in its disclaimer. What it says:
+  - Free use of the information, on four conditions: (1) when distributed or reproduced it must
+    appear accurately and the ECB must be cited as the source; (2) where it is incorporated in
+    documents that are sold, buyers must be told it is free from the ECB's website; (3) if the
+    user modifies it (the examples are seasonal adjustment or growth rates) this must be stated
+    explicitly; (4) links to the site must load it in the browser's whole window. Documents that
+    bear their authors' names are excepted and need prior written authorisation.
+  - The ECB "accepts no responsibility or liability" for loss from its published rates and the
+    frequency of publication, and says some content may have been drafted with AI tools.
+  - Its name and logos must not be used to suggest a banking relationship.
+  - How Carbon R stands against them, as read by the author and not legal advice: every
+    conversion names the provider (ECB via Frankfurter) and stores the rate, its date and the
+    URL, and the result says it is a reference mid rate, so the source is cited and the use of the
+    rate to convert an amount is stated. The ECB logo is not used. A product that sold documents
+    containing these rates would need condition (2).
 - No fallback to another rate source.
 
 ---
@@ -373,7 +391,17 @@ EPA category. The author downloaded the file from the Census Bureau's NAICS site
 wording) has not been seen: the author took the file without a screenshot of the page. US
 Census Bureau publications are US Government works, but that is the Bureau's general position and
 not a statement read for this file. Until the page is read this row is not `verified from
-primary`. The terms are classification labels, not numeric or regulatory values; nothing from
+primary`.
+
+**2026-12-21: a document was supplied, and it is not the one needed.** The author saved the Census
+Bureau's "Terms of Service" (3 pages, `docs/Terms of Service.pdf`, git-ignored, page last revised
+14 April 2026). It is the agreement for the Census Bureau **API** and applies to "content,
+documentation, code and related materials made available through the API". This project does not
+use the API: the index file was downloaded from the NAICS page. Its attribution wording (a notice
+for services that use the API) is therefore not relied on here. It does point to the general
+policies the file would fall under, "Website Policies and Notices"
+(www.census.gov/about/policies.html); that page, or the usage statement on the NAICS page
+itself, is what remains to be read. Row 20 stays "file read; the page's usage terms not yet seen". The terms are classification labels, not numeric or regulatory values; nothing from
 the file reaches a figure except by pointing at a category whose factor comes from section 18.
 
 **Decisions recorded**

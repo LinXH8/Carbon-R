@@ -798,11 +798,10 @@ number for that item. The test split's labels were changed before any test resul
 
 ## What is open, and what is a known limit
 
-**Open (to be done):**
-1. **Frankfurter's source terms (the ECB's) are unread.** SOURCES row 19 says the service docs were
-   read, the source terms not.
-2. **The Census NAICS index's page usage terms are unseen.** The file was read; SOURCES row 20 stays
-   below `verified from primary` until the page's terms are.
+**Open (to be done):** (the ECB's own terms, formerly open here, were read on 21 Dec 2026: SOURCES row 19.)
+1. **The Census NAICS index's page usage terms are unseen.** The file was read; SOURCES row 20 stays
+   below `verified from primary` until the page's terms are. The Census API's Terms of Service was
+   supplied on 21 Dec; it covers the API, which is not used, so it does not close this.
 
 **Known limits (stated, not planned work):**
 - **One labeller, small sets.** 299 items by one person; the unseen set has 83 (55 categorisable),
