@@ -380,6 +380,34 @@
       "reviewed_on": "2026-12-21"
     },
     {
+      "path": "src/carbon_r/report_pdf.py",
+      "figure": "1.5",
+      "reason": "CSS table-cell padding (1.5mm) in the report PDF stylesheet; not a peer figure",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-23"
+    },
+    {
+      "path": "src/carbon_r/tools/report.py",
+      "figure": "0.01",
+      "reason": "NOTE_SGD_PLACES, the one-cent rounding step for the carbon-tax note; not a peer figure",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-23"
+    },
+    {
+      "path": "tests/test_questionnaire.py",
+      "figure": "10",
+      "reason": "a page number in an invented example citation ('p. 10'); not a peer figure",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-23"
+    },
+    {
+      "path": "tests/test_questionnaire.py",
+      "figure": "0.5",
+      "reason": "an invented spend factor (0.5 kg CO2e per USD) used to build a test report; not a peer figure",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-23"
+    },
+    {
       "path": "uv.lock",
       "figure": "552",
       "reason": "Digits inside a package hash, a files.pythonhosted.org URL or a byte size in the lock entries added for mcp and langfuse (Tier 3 Block 4). Equals a peer figure by coincidence, is not one",
@@ -411,6 +439,13 @@
       "path": "uv.lock",
       "figure": "154",
       "reason": "Digits inside a package hash, a files.pythonhosted.org URL or a byte size in the lock entries added for mcp and langfuse (Tier 3 Block 4). Equals a peer figure by coincidence, is not one",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-23"
+    },
+    {
+      "path": "docs/blocks/TIER3_BLOCK4.md",
+      "figure": "154",
+      "reason": "The block record, in commit a4a0e03 only, listed the five digit runs from uv.lock hashes that it was recording as coincidences; the working-tree text no longer lists them. Equals a peer figure by coincidence, is not one",
       "reviewed_by": "Lin Xiang Hong",
       "reviewed_on": "2026-12-23"
     }

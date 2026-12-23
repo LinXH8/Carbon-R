@@ -321,6 +321,12 @@ def test_the_hint_lists_each_row_and_forbids_adding_them_up():
     assert "Never add the amounts yourself" in hint
 
 
+def test_the_hint_tells_the_agent_which_ledger_to_cite():
+    normalised, _ = normalise_ledger(extracted([printed()]))
+    hint = Toolkit._ledger_hint(normalised.model_dump(mode="json"), "doc_ledger")
+    assert "document_id 'doc_ledger'" in hint
+
+
 def test_a_ledger_with_no_rows_says_there_is_nothing_to_categorise():
     hint = Toolkit._ledger_hint({"rows": []})
     assert "nothing to categorise" in hint

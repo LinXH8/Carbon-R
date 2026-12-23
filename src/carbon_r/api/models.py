@@ -205,6 +205,77 @@ class FigureOut(BaseModel):
         )
 
 
+class ReportOut(BaseModel):
+    """A report built this turn: the totals and the tax note, from the saved report.
+
+    Like `FigureOut`, the page shows these and nothing from `reply`. The lines are in the
+    PDF (and in the database); the page links to it rather than repeating them.
+    """
+
+    model_config = ConfigDict(frozen=True)
+
+    company_name: str | None = None
+    period_start: str | None = None
+    period_end: str | None = None
+    total_kg_co2e: str
+    total_tonnes_co2e: str
+    kg_co2e_by_scope: dict[str, str]
+    line_count: int
+    tax_note: str
+    saved: bool = Field(description="False when the database write failed; the PDF still works")
+    report_id: int | None = None
+    required_disclosures: list[str]
+    pdf_url: str
+
+    @classmethod
+    def from_payload(cls, data: dict, session_id: str) -> "ReportOut":
+        return cls(
+            company_name=data.get("company_name"),
+            period_start=data.get("period_start"),
+            period_end=data.get("period_end"),
+            total_kg_co2e=data["total_kg_co2e"],
+            total_tonnes_co2e=data["total_tonnes_co2e"],
+            kg_co2e_by_scope=data["kg_co2e_by_scope"],
+            line_count=len(data["items"]),
+            tax_note=data["tax_note"]["text"],
+            saved=data["saved"],
+            report_id=data.get("report_id"),
+            required_disclosures=data["required_disclosures"],
+            pdf_url=f"/report/{session_id}.pdf",
+        )
+
+
+class AnswerOut(BaseModel):
+    """One drafted questionnaire answer. Every figure in `answer` was inserted by code."""
+
+    model_config = ConfigDict(frozen=True)
+
+    question_id: str
+    question: str
+    status: str = Field(description="answered | needs_input")
+    answer: str
+    report_lines: list[int]
+    peer_examples: list[str]
+
+
+class QuestionnaireOut(BaseModel):
+    """The questionnaire drafted this turn. The page shows these, never the reply's prose."""
+
+    model_config = ConfigDict(frozen=True)
+
+    answers: list[AnswerOut]
+    needs_input: list[str]
+    required_disclosures: list[str]
+
+    @classmethod
+    def from_payload(cls, data: dict) -> "QuestionnaireOut":
+        return cls(
+            answers=[AnswerOut.model_validate(a) for a in data["answers"]],
+            needs_input=data["needs_input"],
+            required_disclosures=data["required_disclosures"],
+        )
+
+
 class ToolCallOut(BaseModel):
     """One tool call in the order it happened. The user-visible audit trail."""
 
@@ -260,6 +331,15 @@ class ChatResponse(BaseModel):
         description="Every figure `calculate_emissions` produced in this turn, with the "
         "inputs it used. Clients display these; they do not parse `reply`.",
     )
+    report: ReportOut | None = Field(
+        default=None,
+        description="The report `build_report` made in this turn, if any, with the link to "
+        "its PDF. Clients display this; they do not parse `reply`.",
+    )
+    questionnaire: QuestionnaireOut | None = Field(
+        default=None,
+        description="Questionnaire answers `draft_questionnaire` made in this turn, if any.",
+    )
 
     @classmethod
     def from_run(cls, run: AgentRun) -> "ChatResponse":
@@ -277,4 +357,8 @@ class ChatResponse(BaseModel):
             warnings=run.warnings,
             figure_expected=run.figure_expected,
             figures=[FigureOut.from_payload(payload) for payload in run.figures],
+            report=ReportOut.from_payload(run.report, run.session_id) if run.report else None,
+            questionnaire=(
+                QuestionnaireOut.from_payload(run.questionnaire) if run.questionnaire else None
+            ),
         )

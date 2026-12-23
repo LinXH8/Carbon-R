@@ -178,7 +178,8 @@ All from this branch, 21 Dec 2026, on a laptop with no database and no keys:
 5. **No cost or latency numbers**, and dollar cost needs a verified price first (above).
 6. **No tag.** `v0.3-tier3` waits for Block 3.
 7. **The leak check failed on the new `uv.lock` lines, and is cleared (23 Dec 2026).** Five short
-   numbers (552, 878, 338, 118, 154) occur as digit runs inside package hashes, download URLs and
+   numbers (listed in the five `uv.lock` entries of `data/leak_check_coincidences.json`, not
+   repeated here) occur as digit runs inside package hashes, download URLs and
    byte sizes in the lock entries for `mcp`, `langfuse` and their dependencies, and each equals a
    verified peer figure by coincidence. Each context was read before the entry was made; five
    reviewed entries for `uv.lock` are in `data/leak_check_coincidences.json`, and the check now

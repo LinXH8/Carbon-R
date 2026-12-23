@@ -124,6 +124,8 @@ def test_the_final_event_is_the_chat_response(configured, monkeypatch):
         "warnings",
         "figure_expected",
         "figures",
+        "report",
+        "questionnaire",
     }
     assert final["reply"] == ANSWERED.reply
     assert final["stopped_reason"] == "completed"

@@ -29,13 +29,13 @@ insert into spend_items (
     fx_rate, fx_rate_date, fx_provider, amount_usd,
     status, refusal_level, chosen_category, category_unit, category_year,
     confidence, reasoning, candidates, embedding_model, judge_model, thresholds_frozen,
-    suggestions, needs_to_know
+    suggestions, needs_to_know, document_id, document_name
 ) values (
     %(session_id)s, %(description)s, %(amount)s, %(currency)s, %(spent_on)s,
     %(fx_rate)s, %(fx_rate_date)s, %(fx_provider)s, %(amount_usd)s,
     %(status)s, %(refusal_level)s, %(chosen_category)s, %(category_unit)s, %(category_year)s,
     %(confidence)s, %(reasoning)s, %(candidates)s, %(embedding_model)s, %(judge_model)s,
-    %(thresholds_frozen)s, %(suggestions)s, %(needs_to_know)s
+    %(thresholds_frozen)s, %(suggestions)s, %(needs_to_know)s, %(document_id)s, %(document_name)s
 )
 returning id
 """
@@ -51,6 +51,8 @@ def build_row(
     spent_on: date | None = None,
     spend: ToolResult | None = None,
     confirmed: bool = False,
+    document_id: str | None = None,
+    document_name: str | None = None,
     embedding_model: str | None = None,
     judge_model: str | None = None,
 ) -> dict[str, Any]:
@@ -96,6 +98,9 @@ def build_row(
         "thresholds_frozen": None,
         "suggestions": Jsonb(suggestions) if suggestions else None,
         "needs_to_know": data.get("needs_to_know"),
+        # The ledger the row was read from; null for a spend typed in the chat.
+        "document_id": document_id,
+        "document_name": document_name,
     }
     return row
 

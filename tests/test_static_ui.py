@@ -171,3 +171,126 @@ def test_a_plain_question_shows_no_no_figure_note():
 
 def test_a_question_that_expected_a_figure_shows_the_note():
     assert "No figure was calculated" in _activity_text(_PLAIN | {"figure_expected": True})
+
+
+# --- one statement of each thing per turn ---------------------------------------------------
+
+_ANSWER_SHIM = _DOM_SHIM.replace("{ renderActivity }", "{ renderAnswer }").replace(
+    "renderActivity(final).nodes.map(text)", "renderAnswer(final).map(text)"
+)
+
+SENTENCE = "These figures are estimates and are not assured."
+TAX = "Direct (Scope 1) emissions of 2.524 tCO2e are below the threshold."
+REPORT = {
+    "company_name": "Example Cafe Pte Ltd",
+    "period_start": "2025-01-01",
+    "period_end": "2025-01-31",
+    "total_kg_co2e": "5654.289",
+    "total_tonnes_co2e": "5.654289",
+    "kg_co2e_by_scope": {"1": "2523.915", "2": "3130.374"},
+    "line_count": 3,
+    "tax_note": TAX,
+    "saved": True,
+    "report_id": 1,
+    "required_disclosures": [SENTENCE],
+    "pdf_url": "/report/sess_x.pdf",
+}
+ANSWERS = {
+    "answers": [
+        {"question_id": "scope1", "question": "Scope 1?", "status": "answered",
+         "answer": "2,523.915 kg CO2e (2.524 t); 2 lines.", "report_lines": [2, 3],
+         "peer_examples": []},
+        {"question_id": "carbon_tax", "question": "Carbon tax?", "status": "answered",
+         "answer": TAX, "report_lines": [2], "peer_examples": []},
+        {"question_id": "target", "question": "Target?", "status": "needs_input",
+         "answer": "Your company's decision.", "report_lines": [], "peer_examples": []},
+    ],
+    "needs_input": ["target"],
+    "required_disclosures": [SENTENCE],
+}  # fmt: skip
+FIGURE = {
+    "kg_co2e": "5654.289", "tonnes_co2e": "5.654289", "derivation": "d", "lines": [],
+    "scopes": [1, 2], "methods": [], "gas_bases": [], "kg_co2e_by_scope": {},
+    "document_ids": ["doc_1"], "required_disclosures": [SENTENCE],
+}  # fmt: skip
+
+
+def _answer_text(final: dict) -> str:
+    import json
+    import shutil
+    import subprocess
+
+    import pytest
+
+    from carbon_r.config import PROJECT_ROOT
+
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("needs node")
+    script = PROJECT_ROOT / "src" / "carbon_r" / "static" / "render.js"
+    result = subprocess.run(
+        [node, "--input-type=module", "-e", _ANSWER_SHIM, "--", script.as_uri(), json.dumps(final)],
+        capture_output=True, text=True, check=True,
+    )  # fmt: skip
+    return " | ".join(json.loads(result.stdout.splitlines()[-1]))
+
+
+_TURN = {"figures": [], "stopped_reason": "completed", "tool_calls": [], "reply": "",
+         "unverified_figures": [], "unverified_quotes": [], "warnings": []}  # fmt: skip
+
+
+def test_a_report_with_answers_says_the_disclosures_and_the_tax_note_once():
+    text = _answer_text(_TURN | {"report": REPORT, "questionnaire": ANSWERS})
+    assert text.count(SENTENCE) == 1  # not once in the report and again under the answers
+    assert text.count(TAX) == 1  # the questionnaire answers it; the report block does not
+    assert "Yours to fill in: Reduction target" in text
+
+
+def test_a_report_alone_shows_its_tax_note_and_disclosures():
+    text = _answer_text(_TURN | {"report": REPORT})
+    assert text.count(SENTENCE) == 1 and text.count(TAX) == 1
+    assert "5,654.289 kg CO2e in total" in text and "2025-01-01 to 2025-01-31" in text
+
+
+def test_a_report_built_from_the_figure_above_does_not_repeat_its_total():
+    text = _answer_text(_TURN | {"figures": [FIGURE], "report": REPORT, "questionnaire": ANSWERS})
+    assert text.count(SENTENCE) == 1  # the figure's; neither later block adds it
+    assert text.count("5,654.289") == 1  # the figure's headline, not the report's again
+    assert "Built from the figure above: 3 line(s)" in text
+
+
+def test_a_disclosure_only_the_report_has_is_still_shown_once():
+    """A report pools several calculations, so it can carry a sentence the one figure above
+    does not. Hiding the whole list because a figure was shown would lose it."""
+    extra = "Another calculation in this report used a non-Singapore factor."
+    report = REPORT | {"required_disclosures": [SENTENCE, extra]}
+    text = _answer_text(_TURN | {"figures": [FIGURE], "report": report})
+    assert text.count(SENTENCE) == 1 and text.count(extra) == 1
+
+
+def test_two_figures_with_the_same_caveat_say_it_once():
+    text = _answer_text(_TURN | {"figures": [FIGURE, FIGURE | {"kg_co2e": "1.0"}]})
+    assert text.count(SENTENCE) == 1
+
+
+def test_the_models_prose_is_folded_away_when_the_page_already_shows_the_record():
+    reply = "Calculated 5,654.289 kg CO2e. " + SENTENCE
+    folded = _answer_text(_TURN | {"figures": [FIGURE], "reply": reply})
+    assert "The agent's written reply" in folded  # kept, but behind a fold
+
+
+def test_a_reply_that_asks_the_user_something_stays_open():
+    reply = "Which period should the report cover?"
+    text = _answer_text(_TURN | {"figures": [FIGURE], "report": REPORT, "reply": reply})
+    assert "The agent's written reply" not in text and reply in text
+
+
+def test_a_warned_reply_stays_open():
+    final = _TURN | {"figures": [FIGURE], "reply": "Total 9 kg.", "warnings": ["unverified 9"]}
+    assert "The agent's written reply" not in _answer_text(final)
+
+
+def test_a_plain_answer_with_no_figures_is_shown_as_written():
+    text = _answer_text(_TURN | {"reply": "Scope 2 is purchased electricity."})
+    assert "Scope 2 is purchased electricity." in text
+    assert "The agent's written reply" not in text
