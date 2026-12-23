@@ -95,3 +95,15 @@ def test_no_fx_columns_when_nothing_was_converted():
 def test_a_failed_match_is_not_logged():
     result = record_spend_item("s1", "flour", error("boom"))
     assert result.status == "error"
+
+
+def test_the_ledger_a_row_came_from_is_recorded_with_its_name():
+    row = build_row(
+        "s1", "flour", CONFIRMED, document_id="doc_ledger", document_name="ledger_2025.pdf"
+    )
+    assert (row["document_id"], row["document_name"]) == ("doc_ledger", "ledger_2025.pdf")
+
+
+def test_a_spend_typed_in_the_chat_records_no_document():
+    row = build_row("s1", "flour", CONFIRMED)
+    assert row["document_id"] is None and row["document_name"] is None

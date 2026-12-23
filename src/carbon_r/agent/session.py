@@ -53,6 +53,17 @@ class Session:
     # the description, normalised). A category is accepted as the user's confirmation only if it
     # is in this list, so the agent cannot confirm a category nobody was offered.
     offered: dict[str, list[str]] = field(default_factory=dict)
+    # The `spend_items` row that categorised each spend activity (by activity handle), so a
+    # report line can point at the audit record behind its category.
+    spend_item_ids: dict[str, int] = field(default_factory=dict)
+    # The purchase ledger each spend activity was read from (by activity handle), where the
+    # row came from an uploaded document; a spend typed in the chat has none.
+    spend_documents: dict[str, str] = field(default_factory=dict)
+    # The most recent report built in this session (`build_report`), kept so it can be
+    # exported and so questionnaire answers draw their figures from it.
+    report: dict | None = None
+    # The latest questionnaire drafted from `report` (`draft_questionnaire`).
+    questionnaire: dict | None = None
 
     # Every tool result produced in this session, in order. The audit checks the model's
     # reply against the numbers in here, so it must record EVERY result, including the

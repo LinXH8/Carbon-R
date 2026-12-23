@@ -40,7 +40,9 @@ from carbon_r.agent.session import Session
 from carbon_r.agent.toolspec import (
     ARG_MODELS,
     AllocateScope3Args,
+    BuildReportArgs,
     CalculateArgs,
+    DraftQuestionnaireArgs,
     ExtractArgs,
     LookupFactorArgs,
     LookupPeerDisclosureArgs,
@@ -48,6 +50,7 @@ from carbon_r.agent.toolspec import (
     SearchMethodologyArgs,
     SearchPeerDisclosuresArgs,
 )
+from carbon_r.report_log import save_report as _save_report
 from carbon_r.spend_log import record_spend_item as _record_spend_item
 from carbon_r.tools.base import ToolResult, error, ok
 from carbon_r.tools.calculate import calculate_emissions as _calculate_emissions
@@ -60,6 +63,8 @@ from carbon_r.tools.methodology import search_methodology as _search_methodology
 from carbon_r.tools.peer import search_peer_disclosures as _search_peer_disclosures
 from carbon_r.tools.peer_figures import lookup_peer_disclosure as _lookup_peer_disclosure
 from carbon_r.tools.peer_figures import year_named_in
+from carbon_r.tools.questionnaire import draft_questionnaire as _draft_questionnaire
+from carbon_r.tools.report import build_report as _build_report
 from carbon_r.tools.spend import spend_activity as _spend_activity
 
 # The `document_id` a spend item's activity carries, so a calculation over it has a source
@@ -93,6 +98,9 @@ class Toolkit:
         spend: Callable[..., ToolResult] = _spend_activity,
         allocate: Callable[..., ToolResult] = _allocate_scope3,
         log_spend: Callable[..., ToolResult] = _record_spend_item,
+        report: Callable[..., ToolResult] = _build_report,
+        save_report: Callable[..., ToolResult] = _save_report,
+        questionnaire: Callable[..., ToolResult] = _draft_questionnaire,
     ) -> None:
         self.session = session
         self._extract = extract
@@ -106,6 +114,9 @@ class Toolkit:
         self._spend = spend
         self._allocate = allocate
         self._log_spend = log_spend
+        self._report = report
+        self._save_report = save_report
+        self._questionnaire = questionnaire
 
     # --- dispatch ----------------------------------------------------------------
 
@@ -147,6 +158,8 @@ class Toolkit:
             "lookup_peer_disclosure": self.lookup_peer_disclosure,
             "match_spend_item": self.match_spend_item,
             "allocate_scope3": self.allocate_scope3,
+            "build_report": self.build_report,
+            "draft_questionnaire": self.draft_questionnaire,
         }[name]
         return handler(args)  # type: ignore[arg-type]
 
@@ -193,7 +206,7 @@ class Toolkit:
 
         hints: list[str] = []
         if trimmed["document_kind"] == "purchase_ledger":
-            hints.append(self._ledger_hint(trimmed["normalised"]))
+            hints.append(self._ledger_hint(trimmed["normalised"], args.document_id))
         elif stored:
             # Each activity names its own year: a bill split across 31 December carries two,
             # and a single document-level year would send both halves to one factor.
@@ -217,7 +230,7 @@ class Toolkit:
         return ok(trimmed, " ".join([result.message, *hints]))
 
     @staticmethod
-    def _ledger_hint(normalised: dict) -> str:
+    def _ledger_hint(normalised: dict, document_id: str | None = None) -> str:
         """What to do with a purchase ledger's rows. They are not activities yet: each needs
         categorising by `match_spend_item`, which may put it back to the user."""
         rows = normalised.get("rows") or []
@@ -232,7 +245,8 @@ class Toolkit:
         )
         return (
             f"{len(rows)} purchase row(s): {listing}. Call match_spend_item once per row, with "
-            "the description, amount, currency and date exactly as listed here and "
+            "the description, amount, currency and date exactly as listed here, "
+            f"document_id {document_id!r} (so the report can cite this ledger) and "
             "confirmed_category left out, then show the user each row's suggested categories "
             "and let THEM choose. Only after the user has chosen do you call match_spend_item "
             "again with their choice, and then pass every confirmed row's activity_ref and "
@@ -376,6 +390,72 @@ class Toolkit:
         )
         return result.model_copy(update={"message": result.message + note}) if note else result
 
+    def _ledger_of_row(
+        self, args: MatchSpendItemArgs, amount: Decimal, spent_on: date
+    ) -> tuple[str | None, ToolResult | None]:
+        """The purchase ledger a spend row was read from, found by the rows themselves.
+
+        The report cites a spend line's ledger, so that citation cannot depend on the model
+        remembering an argument. The row (description, amount, currency, date) is looked for in
+        the ledgers this session read: found in exactly one, the code supplies it when
+        `document_id` was left out; named by the model but not holding the row, or found in
+        several with none named, it is refused. A row found in none is a spend the user typed,
+        and has no document."""
+        wanted = (
+            " ".join(args.description.split()).casefold(),
+            amount,
+            args.currency.upper(),
+            spent_on,
+        )
+        holders: list[str] = []
+        for document_id, reading in self.session.readings.items():
+            if reading.get("document_kind") != "purchase_ledger":
+                continue
+            rows = (reading.get("normalised") or {}).get("rows") or []
+            if any(self._row_key(row) == wanted for row in rows):
+                holders.append(document_id)
+
+        given = args.document_id
+        if given is not None:
+            reading = self.session.readings.get(given) or {}
+            if self.session.known_document(given) is None or (
+                reading.get("document_kind") != "purchase_ledger"
+            ):
+                return None, error(
+                    f"{given!r} is not a purchase ledger read in this session, so a spend "
+                    "cannot cite it. Pass the id of the ledger the row came from, or leave "
+                    "document_id out for a spend the user typed in the chat."
+                )
+            if given not in holders:
+                return None, error(
+                    f"No row matching this description, amount, currency and date is in "
+                    f"{given!r}, so the spend cannot cite it. Pass the row exactly as the "
+                    "ledger lists it, or leave document_id out if the user changed it or "
+                    "typed it in the chat."
+                )
+            return given, None
+        if len(holders) == 1:
+            return holders[0], None
+        if len(holders) > 1:
+            return None, error(
+                f"This row is in more than one ledger read in this session ({', '.join(holders)}). "
+                "Pass document_id with the one it came from."
+            )
+        return None, None
+
+    @staticmethod
+    def _row_key(row: dict) -> tuple | None:
+        """A ledger row in the form `_ledger_of_row` compares, or None if it cannot be read."""
+        try:
+            return (
+                " ".join(str(row["description"]).split()).casefold(),
+                Decimal(str(row["amount"])),
+                str(row["currency"]).upper(),
+                date.fromisoformat(str(row["spent_on"])),
+            )
+        except (KeyError, InvalidOperation, ValueError):
+            return None
+
     def match_spend_item(self, args: MatchSpendItemArgs) -> ToolResult:
         """One purchase, categorised by the USER. Python converts; the model never does.
 
@@ -401,6 +481,10 @@ class Toolkit:
         if amount < 0:
             return error("A spend amount cannot be negative.")
 
+        source, refused = self._ledger_of_row(args, amount, spent_on)
+        if refused is not None:
+            return refused
+
         key = " ".join(args.description.split()).casefold()
         confirmed = (args.confirmed_category or "").strip() or None
         spend = None
@@ -422,7 +506,7 @@ class Toolkit:
                 spend = self._spend(args.description, amount, args.currency, spent_on)
 
         # The log never changes the answer: a failed write is ignored here.
-        self._log_spend(
+        logged = self._log_spend(
             self.session.session_id,
             args.description,
             match,
@@ -431,6 +515,8 @@ class Toolkit:
             spent_on=spent_on,
             spend=spend,
             confirmed=confirmed is not None,
+            document_id=source,
+            document_name=self.session.documents[source].filename if source else None,
         )
 
         if match.status != "ok" or match.data is None:
@@ -446,16 +532,22 @@ class Toolkit:
             "activity_ref": activity_ref,
             "document_id": SPEND_SOURCE_ID,
         }
+        if logged.status == "ok" and logged.data:
+            self.session.spend_item_ids[activity_ref] = logged.data["spend_item_id"]
+        if source is not None:
+            self.session.spend_documents[activity_ref] = source
         data = match.data | {
             "activity_ref": activity_ref,
             "factor_ref": factor_ref,
             "activity": activity,
             "fx": spend.data["fx"],
             "amount_usd": activity["amount"],
+            "source_document_id": source,
         }
+        cited = f" Cites ledger {source}." if source else ""
         return ok(
             data,
-            f"{match.message} {spend.message} Stored as {activity_ref} and {factor_ref}; "
+            f"{match.message} {spend.message} Stored as {activity_ref} and {factor_ref};{cited} "
             "pass both to calculate_emissions.",
         )
 
@@ -490,3 +582,49 @@ class Toolkit:
             result.data | {"required_disclosures": render_disclosures(inherited)},
             result.message,
         )
+
+    def build_report(self, args: BuildReportArgs) -> ToolResult:
+        """Every calculation in this session, as one saved report. No figure crosses the model.
+
+        The report is built in Python from `session.calculations`; the arguments are labels.
+        Saving is best-effort, like the spend log: a failed write is stated in the message and
+        the report is still returned, because the user's figures do not depend on the database.
+        """
+        activity_documents = {
+            ref: activity["document_id"]
+            for ref, activity in self.session.activities.items()
+            # A spend row cites the ledger it was read from (`spend_documents`); one typed in
+            # the chat has no document, and its audit row is the source (`spend_item_ids`).
+            if activity.get("document_id") not in (None, SPEND_SOURCE_ID)
+        } | self.session.spend_documents
+        document_names = {
+            document_id: document.filename
+            for document_id, document in self.session.documents.items()
+        }
+        result = self._report(
+            self.session.calculations,
+            activity_documents=activity_documents,
+            document_names=document_names,
+            spend_item_ids=self.session.spend_item_ids,
+            company_name=args.company_name,
+            period_start=args.period_start,
+            period_end=args.period_end,
+        )
+        if result.status != "ok" or result.data is None:
+            return result
+
+        saved = self._save_report(self.session.session_id, result.data)
+        data = result.data | {
+            "saved": saved.status == "ok",
+            "report_id": (saved.data or {}).get("report_id"),
+            "required_disclosures": render_disclosures(result.data["disclosures"]),
+        }
+        self.session.report = data
+        return ok(data, f"{result.message} {saved.message}")
+
+    def draft_questionnaire(self, args: DraftQuestionnaireArgs) -> ToolResult:
+        """Questionnaire answers from the session's report. Figures are inserted by code."""
+        result = self._questionnaire(self.session.report, self.session.tool_payloads)
+        if result.status == "ok" and result.data is not None:
+            self.session.questionnaire = result.data
+        return result

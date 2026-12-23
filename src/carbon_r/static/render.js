@@ -110,6 +110,9 @@ export function renderAnswer(final) {
   const audit = auditFlags(final).length ? 'fail' : 'pass';
   for (const figure of final.figures || []) parts.push(statementFigure(figure, audit));
 
+  if (final.report) parts.push(reportBlock(final.report));
+  if (final.questionnaire) parts.push(questionnaireBlock(final.questionnaire));
+
   // A flagged reply is shown, but never without its warning directly above it: the activity
   // panel's count alone was easy to miss (Part B 2b follow-up 1).
   const warnings = final.warnings || [];
@@ -129,6 +132,40 @@ export function renderAnswer(final) {
     ]));
   }
   return parts;
+}
+
+/* A report built this turn: totals and the tax note from `report`, and the link to the PDF
+   with every line's source. Nothing here is read from the reply. */
+function reportBlock(report) {
+  const scopes = Object.entries(report.kg_co2e_by_scope).map(
+    ([scope, kg]) => h('li', { text: `Scope ${scope}: ${group(kg)} kg CO2e` }));
+  return h('section', { class: 'figure', 'aria-label': 'Report' }, [
+    h('h3', { text: report.company_name || 'Emissions report' }),
+    h('p', { text: `${group(report.total_kg_co2e)} kg CO2e in total, from ${report.line_count} line(s).` }),
+    h('ul', {}, scopes),
+    h('p', { text: report.tax_note }),
+    ...report.required_disclosures.map((sentence) => h('p', { class: 'reply-note', text: sentence })),
+    report.saved ? null : h('p', { class: 'reply-note', text: 'The report could not be saved to the database; the PDF is still available.' }),
+    h('a', { href: report.pdf_url, text: 'Download the report as PDF (every line with its source)' }),
+  ]);
+}
+
+/* Questionnaire answers drafted this turn. Each answer's figures were inserted by code from
+   the report; the ones that need the user are marked, never filled in. */
+function questionnaireBlock(questionnaire) {
+  const items = questionnaire.answers.map((a) => h('div', { class: 'qa', 'data-status': a.status }, [
+    h('h4', { text: a.question }),
+    h('p', { text: a.answer }),
+    a.status === 'needs_input' ? h('p', { class: 'reply-note', text: 'Needs your input before this can be sent.' }) : null,
+    a.report_lines.length ? h('p', { class: 'reply-note', text: `Report line(s): ${a.report_lines.join(', ')}` }) : null,
+    ...a.peer_examples.map((example) => h('p', { class: 'reply-note', text: example })),
+  ]));
+  return h('section', { class: 'figure', 'aria-label': 'Drafted questionnaire answers' }, [
+    h('h3', { text: 'Drafted questionnaire answers' }),
+    ...items,
+    ...questionnaire.required_disclosures.map((sentence) => h('p', { class: 'reply-note', text: sentence })),
+    h('p', { class: 'reply-note', text: 'A draft. Review every answer before sending it.' }),
+  ]);
 }
 
 /* The working behind the answer: the audit findings, whether a figure was produced, and

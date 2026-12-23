@@ -63,7 +63,13 @@ PEER_TOOLS = frozenset({"search_peer_disclosures", "lookup_peer_disclosure"})
 # say "No figure was calculated" when none came back. A plain question (methodology, a
 # peer's report) gets no such note: there was never a figure to calculate.
 CALCULATION_TOOLS = frozenset(
-    {"extract_from_document", "lookup_emission_factor", "calculate_emissions", "match_spend_item"}
+    {
+        "extract_from_document",
+        "lookup_emission_factor",
+        "calculate_emissions",
+        "match_spend_item",
+        "build_report",
+    }
 )
 
 
@@ -106,6 +112,11 @@ class AgentRun:
     # turns: a follow-up question would otherwise re-display the previous turn's figure as
     # though the agent had just computed it.
     figures: list[dict] = field(default_factory=list)
+
+    # The `build_report` payload produced by THIS run, if it built one.
+    report: dict | None = None
+    # The `draft_questionnaire` payload produced by THIS run, if it drafted one.
+    questionnaire: dict | None = None
 
 
 OUT_OF_STEPS = (
@@ -172,6 +183,8 @@ def run_agent(
     calls: list[ToolCallRecord] = []
     schemas = tool_schemas()
     figures: list[dict] = []
+    report: dict | None = None
+    questionnaire: dict | None = None
     turns = 0
     reply = ""
     stopped = "completed"
@@ -215,6 +228,10 @@ def run_agent(
             )
             if call.name == "calculate_emissions" and result.status == "ok" and result.data:
                 figures.append(result.data)
+            if call.name == "build_report" and result.status == "ok" and result.data:
+                report = result.data
+            if call.name == "draft_questionnaire" and result.status == "ok" and result.data:
+                questionnaire = result.data
             emit(
                 {
                     "type": "tool",
@@ -279,4 +296,6 @@ def run_agent(
         warnings=warnings,
         figure_expected=bool(session.documents) or any(c.tool in CALCULATION_TOOLS for c in calls),
         figures=figures,
+        report=report,
+        questionnaire=questionnaire,
     )

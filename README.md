@@ -74,7 +74,7 @@ layout — and is kept for the record rather than as a current description.
 
 ## What works today, and what it measures
 
-Eight tools, each returning `{status, data, message}`:
+Ten tools, each returning `{status, data, message}`:
 
 | Tool | What it does |
 |---|---|
@@ -86,6 +86,8 @@ Eight tools, each returning `{status, data, message}`:
 | `lookup_peer_disclosure` | Exact SQL (company, scope, optional method, Scope 3 category and report year) over the **hand-verified** peer figures only, never embeddings. Returns every matching row as printed (figure, unit, row label, column header, scope, method, period, PDF and printed page) with who verified it and when. Nothing is summed or converted. `no_results` says Carbon R holds no verified figure, never that the company did not disclose one, and lists what it does hold. |
 | `match_spend_item` | One purchase (description, amount, currency, date), in two steps. First a judging model ranks up to five EPA supply-chain categories from the 10 nearest (searched by category title and by Census NAICS index term) and, where the description does not settle it, says the one fact that would; the user chooses. Only then does a second call, with the user's choice, convert the amount at the spend-date Frankfurter rate and fetch the factor by exact SQL. A category nobody was offered cannot be confirmed, and nothing reaches a total unchosen. Every step is logged. |
 | `allocate_scope3` | A customer's share of a stored Scope 3 calculation, from the contract and total revenue the user states. The share is an assumption and the result says so. |
+| `build_report` | Every calculation made in the session as one saved report: totals per scope summed in Python, each line a snapshot of its inputs with document, page, factor, publisher and year, written to `reports` / `report_items` and downloadable as a PDF. Takes labels (company, period) only, never a figure. Carries a short carbon-tax note: direct (Scope 1) emissions against the 25,000 tCO2e facility threshold, which for a small business says the tax does not apply. |
+| `draft_questionnaire` | Answers to a short generic supplier questionnaire, from the built report. Each answer is assembled by code with its figures inserted from the report and names the report lines it rests on; what the report cannot answer (a reduction target, assurance, a scope with no documents) comes back as `needs_input`, never a guess or a zero. Peer examples are verified figures quoted as printed. |
 
 Rolling a year of documents up into a company total is **plain Python in
 `tools/company_year.py`** (`roll_up`, `allocate`). Only the Scope 3 allocation is an agent tool
@@ -643,6 +645,39 @@ The sweeps, the label review, the pre-registered criteria and every limit are in
 
 Every spend-based figure is labelled indicative with high uncertainty, a US (not Singapore)
 factor, in 2022 dollars with no adjustment to the spend year, and not assured.
+
+### Saved reports and questionnaire drafts (Tier 3 Block 3)
+
+`scripts/eval_report.py` (`make eval-report`) runs the 21 company-year scenarios through
+truth activities, exact-SQL factors, `calculate_emissions`, `build_report` and
+`draft_questionnaire`, with 0 model calls, and checks the result against totals computed a
+second way in exact rationals. Run `20261221T094508+0000` (a local run file, on a tree that had
+not yet been committed): **every one of 8 checks held in 21 of 21 scenarios**: report total
+and scope split exact, total equal to the sum of its lines, every line carrying publisher, year,
+factor unit, source document, URL and page, the questionnaire's Scope 1 and 2 answers carrying
+the expected figure (or `needs_input` where a scope has no documents), target and assurance
+always left to the user, and the draft's text passing the figure audit. That last check is weak
+(the payload it audits against holds the draft itself), so it adds little; the figures' accuracy
+rests on the first checks, which compare against an independent route.
+
+A second part (run `20261223T065659+0000`, also on an uncommitted tree) covers spend-based
+Scope 3: the 24 synthetic purchase ledgers, each row confirmed at the hand-labelled key's own
+category, through `match_spend_item` with **no `document_id` passed**, then `calculate_emissions`,
+`build_report` and `draft_questionnaire`, against an exact-rational total. **All 7 checks held in
+23 of 23 scored ledgers**; the 24th has no categorisable row, so it has no total and was skipped,
+not counted as a pass. With the code that fills in the citation switched off, the two
+citation checks failed on the first ledger and the five others still passed, so those two checks
+can fail. The exchange rate is read from the recorded ECB response and is shared by both routes;
+the multiplication, summing and rounding are not. The category is the key's label, so this does
+not measure the matcher's suggestions.
+
+What this does not show: that the agent calls `build_report` when asked and relays a draft
+faithfully (a model behaviour, not measured); extraction accuracy; or that a customer finds the
+answers useful. No scenario reaches the carbon-tax threshold, so the eval exercises only the
+below-threshold branch of the tax note; the above-threshold branch is covered by unit tests.
+The saved report is an audit record: the app has no accounts, so a report cannot be reopened
+later and the PDF is the copy the user keeps. Criteria, decisions and limits are in
+[TIER3_BLOCK3.md](docs/blocks/TIER3_BLOCK3.md).
 
 ### What CI runs, and what it does not
 

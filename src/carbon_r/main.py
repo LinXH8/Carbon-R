@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Annotated
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
-from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.responses import FileResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -153,6 +153,21 @@ def chat_stream(request: ChatRequest) -> StreamingResponse:
         stream_chat(session, message, context),
         media_type=SSE_MEDIA_TYPE,
         headers=SSE_HEADERS,
+    )
+
+
+@app.get("/report/{session_id}.pdf", include_in_schema=False)
+def report_pdf(session_id: str) -> Response:
+    """The session's latest report as a PDF, rendered from the saved report and not the reply."""
+    from carbon_r.report_pdf import render_pdf
+
+    session = _require_session(session_id)
+    if session.report is None:
+        raise HTTPException(status_code=404, detail="No report has been built in this session.")
+    return Response(
+        render_pdf(session.report),
+        media_type="application/pdf",
+        headers={"Content-Disposition": 'attachment; filename="carbon-r-report.pdf"'},
     )
 
 

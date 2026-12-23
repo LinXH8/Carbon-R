@@ -185,6 +185,14 @@ class MatchSpendItemArgs(BaseModel):
         description="The date the money was spent, YYYY-MM-DD. If the user gave no date, "
         "ask for it; do not assume one."
     )
+    document_id: str | None = Field(
+        default=None,
+        description="The id of the uploaded purchase ledger this row was read from, so the "
+        "report can cite it. Pass it for every ledger row, with the row exactly as the ledger "
+        "lists it. Leave null only for a spend the user typed in the chat. If the row is in "
+        "exactly one ledger read in this session the tool fills it in; if you name a ledger "
+        "that does not hold the row, the call is refused.",
+    )
     confirmed_category: str | None = Field(
         default=None,
         description="Leave null the first time: the tool then returns suggested categories "
@@ -215,6 +223,29 @@ class AllocateScope3Args(BaseModel):
         description="Where those revenue figures came from, in a few words, e.g. 'stated "
         "by the user in this conversation'."
     )
+
+
+class BuildReportArgs(BaseModel):
+    """Arguments for `build_report`. Labels only: the figures come from stored calculations."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    company_name: str | None = Field(
+        default=None,
+        description="The company the report is for, as the user stated it. Null if not given.",
+    )
+    period_start: str | None = Field(
+        default=None, description="Start of the reporting period, YYYY-MM-DD, if the user gave it."
+    )
+    period_end: str | None = Field(
+        default=None, description="End of the reporting period, YYYY-MM-DD, if the user gave it."
+    )
+
+
+class DraftQuestionnaireArgs(BaseModel):
+    """Arguments for `draft_questionnaire`: none. Everything comes from the built report."""
+
+    model_config = ConfigDict(extra="forbid")
 
 
 TOOL_DESCRIPTIONS: dict[str, str] = {
@@ -285,6 +316,22 @@ TOOL_DESCRIPTIONS: dict[str, str] = {
         "the company's revenue as the user stated them. Refuses anything that is not a Scope "
         "3 calculation. The share is an assumption, and the result says so."
     ),
+    "build_report": (
+        "Assemble a supplier emissions report from every calculation already made in this "
+        "session and save it. Totals are summed in Python; each line keeps its document, page, "
+        "factor, publisher and year. Takes only labels (company, period), never a figure. "
+        "Includes a note on whether direct (Scope 1) emissions reach the carbon-tax threshold. "
+        "Call it only when the user asks for a report; returns no_results if nothing has been "
+        "calculated."
+    ),
+    "draft_questionnaire": (
+        "Draft answers to a short generic supplier emissions questionnaire (Scope 1, 2 and 3, "
+        "method, assurance, reduction target, carbon tax, peer comparison) from the report "
+        "build_report made. Takes no arguments. Every figure is inserted by code from the "
+        "report and each answer names the report lines it rests on. A question the report "
+        "cannot answer comes back as needs_input; the user must answer those. Returns "
+        "no_results until a report has been built."
+    ),
 }
 
 ARG_MODELS: dict[str, type[BaseModel]] = {
@@ -296,6 +343,8 @@ ARG_MODELS: dict[str, type[BaseModel]] = {
     "lookup_peer_disclosure": LookupPeerDisclosureArgs,
     "match_spend_item": MatchSpendItemArgs,
     "allocate_scope3": AllocateScope3Args,
+    "build_report": BuildReportArgs,
+    "draft_questionnaire": DraftQuestionnaireArgs,
 }
 
 # Schema keywords the provider's strict mode does not accept. Stripped rather than
@@ -347,11 +396,13 @@ TOOL_NAMES = tuple(ARG_MODELS)
 __all__ = [
     "ARG_MODELS",
     "AllocateScope3Args",
+    "BuildReportArgs",
     "MatchSpendItemArgs",
     "TOOL_DESCRIPTIONS",
     "TOOL_NAMES",
     "CalculateArgs",
     "CalculatePair",
+    "DraftQuestionnaireArgs",
     "ExtractArgs",
     "LookupFactorArgs",
     "LookupPeerDisclosureArgs",

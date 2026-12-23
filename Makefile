@@ -7,7 +7,7 @@ export UV_PROJECT_ENVIRONMENT := .venv-carbon-r
 # the code, so `make docs` works in a fresh shell. Harmless on Linux/Docker.
 export DYLD_FALLBACK_LIBRARY_PATH := /opt/homebrew/lib
 
-.PHONY: help install run test lint fmt seed seed-desnz verify-desnz seed-epa verify-epa embed-epa embed-index eval-suggest eval-ledger-total spend-key eval-spend eval-ledgers ledgers docs docs-plan models db-up db-down check eval eval-block1 agent-smoke flow-10 flow-scope1 flow-block2 eval-scenarios scenarios eval-scenarios-e2e eval-holdout ingest-methodology eval-retrieval ingest-peer seed-peer hooks leak-check
+.PHONY: help install run test lint fmt seed seed-desnz verify-desnz seed-epa verify-epa embed-epa embed-index eval-suggest eval-ledger-total spend-key eval-spend eval-ledgers ledgers docs docs-plan models db-up db-down check eval eval-block1 agent-smoke flow-10 flow-scope1 flow-block2 eval-scenarios eval-report scenarios eval-scenarios-e2e eval-holdout ingest-methodology eval-retrieval ingest-peer seed-peer hooks leak-check
 
 help:
 	@grep -E '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) | sed 's/:.*## /\t/' | expand -t20
@@ -109,6 +109,10 @@ eval-block1:  ## Score the Block 1 set (data/generated/<kind>/clean), as Block 1
 # files needed - the documents are built in memory from the generator.
 eval-scenarios:  ## Score Makan Mates + 20 variations at calculation level (0 model calls)
 	uv run python scripts/eval_scenarios.py
+
+# Tier 3 Block 3: the saved report and questionnaire draft, at calculation level (0 model calls).
+eval-report:  ## Score report totals, citations, questionnaire figures and tax note on 21 scenarios
+	uv run python scripts/eval_report.py
 
 scenarios:  ## Render the 21 company-year scenarios to data/generated/scenarios/
 	uv run python scripts/generate_scenarios.py
