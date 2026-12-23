@@ -26,6 +26,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from carbon_r.tools.base import ToolResult, no_results, ok
 from carbon_r.tools.peer import PEER_CAVEAT
+from carbon_r.tools.report import factor_label
 
 TONNE_PLACES = Decimal("0.001")
 
@@ -75,7 +76,12 @@ class Answer(BaseModel):
 
 
 def _tonnes(kg: str) -> str:
-    return str((Decimal(kg) / Decimal(1000)).quantize(TONNE_PLACES, ROUND_HALF_UP))
+    return f"{(Decimal(kg) / Decimal(1000)).quantize(TONNE_PLACES, ROUND_HALF_UP):,}"
+
+
+def grouped(kg: str) -> str:
+    """A kg figure with thousands separators, for a person to read. The digits are unchanged."""
+    return f"{Decimal(kg):,}"
 
 
 def _scope_answer(question: Question, scope: int, report: dict) -> Answer:
@@ -87,43 +93,34 @@ def _scope_answer(question: Question, scope: int, report: dict) -> Answer:
             question=question.text,
             status="needs_input",
             answer=(
-                f"No Scope {scope} activity was calculated in this report. That is not a "
-                f"statement that Scope {scope} emissions were zero; it means no document "
-                f"covering them has been processed. Provide the relevant documents, or state "
-                f"the figure and its basis yourself."
+                f"Nothing was calculated for Scope {scope}. That is not the same as zero: no "
+                "document covering it has been processed. Add the documents, or state the "
+                "figure and its basis yourself."
             ),
         )
     methods = sorted({i["method"] for i in lines if i["method"]})
-    method_text = f" ({', '.join(methods)})" if methods else ""
-    extra = ""
-    if scope == 3:
-        extra = (
-            " Spend-based Scope 3 figures are indicative with high uncertainty: they apply "
-            "industry-average factors to money spent."
-        )
+    method_text = f", {', '.join(methods)}" if methods else ""
+    extra = " Spend-based, so indicative, with high uncertainty." if scope == 3 else ""
+    count = f"{len(lines)} line" + ("" if len(lines) == 1 else "s")
     return Answer(
         question_id=question.id,
         question=question.text,
         status="answered",
-        answer=(
-            f"{kg} kg CO2e ({_tonnes(kg)} tonnes CO2e){method_text}, from "
-            f"{len(lines)} calculated line(s).{extra}"
-        ),
+        answer=f"{grouped(kg)} kg CO2e ({_tonnes(kg)} t){method_text}; {count}.{extra}",
         report_lines=[i["line_no"] for i in lines],
     )
 
 
 def _method_answer(question: Question, report: dict) -> Answer:
-    seen: dict[tuple[str, int, str], int] = {}
+    seen: dict[tuple[str, int, str], tuple[int, dict]] = {}
     for item in report["items"]:
         factor = item["factor"]
-        key = (factor["publisher"], factor["year_used"], factor["category"])
-        seen.setdefault(key, item["line_no"])
-    parts = [f"{category} ({publisher}, {year})" for (publisher, year, category) in sorted(seen)]
+        key = (factor_label(factor), factor["year_used"], factor["publisher"])
+        seen.setdefault(key, (item["line_no"], factor))
+    parts = [f"{label} ({publisher}, {year})" for (label, year, publisher) in sorted(seen)]
     non_sg = sorted({i["factor"]["jurisdiction"] for i in report["items"]} - {"SG"})
     jurisdiction = (
-        f" Factors from outside Singapore were used ({', '.join(non_sg)}) and are labelled as "
-        "such in the report."
+        f" Factors for {', '.join(non_sg)}, not Singapore, were used where the report says so."
         if non_sg
         else ""
     )
@@ -132,13 +129,10 @@ def _method_answer(question: Question, report: dict) -> Answer:
         question=question.text,
         status="answered",
         answer=(
-            "Each figure is a quantity read from a source document multiplied by a published "
-            "emission factor, with the arithmetic done in code. Factors used: "
-            + "; ".join(parts)
-            + "."
-            + jurisdiction
+            "Each figure is a quantity read from a source document times a published emission "
+            "factor, calculated in code. Factors: " + "; ".join(parts) + "." + jurisdiction
         ),
-        report_lines=sorted(seen.values()),
+        report_lines=sorted(line for line, _ in seen.values()),
     )
 
 
@@ -148,9 +142,8 @@ def _assurance_answer(question: Question) -> Answer:
         question=question.text,
         status="needs_input",
         answer=(
-            "These figures are estimates calculated from the documents provided and have not "
-            "been independently assured. Whether your company has had its emissions assured "
-            "by someone else is for you to state."
+            "These are estimates from the documents provided and are not independently "
+            "assured. Whether your company has had its emissions assured is for you to state."
         ),
     )
 
@@ -161,8 +154,8 @@ def _target_answer(question: Question) -> Answer:
         question=question.text,
         status="needs_input",
         answer=(
-            "A reduction target is your company's decision and is not in any document "
-            "processed here. State it yourself, or say that none has been set."
+            "A reduction target is your company's decision and is in no document processed "
+            "here. State it, or say none has been set."
         ),
     )
 
@@ -204,9 +197,8 @@ def _peer_answer(question: Question, examples: list[str]) -> Answer:
             status="needs_input",
             answer=(
                 "No verified peer figure has been looked up in this session. Ask for a "
-                "specific peer's disclosure (for example a company and scope) and it can be "
-                "added here as printed. Carbon R does not rank companies or compute a "
-                "comparison."
+                "specific peer's disclosure and it can be added as printed. Carbon R does not "
+                "rank companies or compute a comparison."
             ),
         )
     return Answer(

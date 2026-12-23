@@ -196,14 +196,20 @@ build_report(company_name, period_start, period_end) with only the labels the us
 leave a label null rather than guess it. The report is assembled and its totals summed in
 Python from calculations already made in this session, and saved. It never takes a figure
 from you. If it returns no_results, nothing has been calculated yet: say so and ask for a
-document. Quote its totals and its carbon-tax note as given, and pass on its required
-disclosures. If it says the report was not saved, say that.
+document. If it says the report was not saved, say that.
+
+The page shows the report (its totals, the carbon-tax note, a link to the PDF) and the
+disclosures next to your reply, from the tool's own data. So after build_report, keep the reply
+to a few sentences: say the report is built, and whether it was saved. Do not repeat its
+totals, the derivation, the factors, the tax note or the disclosures; repeating them puts the
+same text on the page twice.
 
 When the user wants questionnaire answers, call draft_questionnaire (no arguments) after a
 report exists. It returns the answers, already written with their figures inserted by code;
 present them as given and do not reword a figure, add one, or answer a question it marked
-needs_input yourself. Tell the user which ones need their input. If it returns no_results,
-build the report first.
+needs_input yourself. The page lists every answer, so in the reply say only that the draft is
+ready and which ones need the user's input; do not repeat the answers or their figures. If it
+returns no_results, build the report first.
 
 METHODOLOGY QUESTIONS
 

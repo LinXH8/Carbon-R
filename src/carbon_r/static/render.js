@@ -108,10 +108,19 @@ export function renderAnswer(final) {
   // The audit sentence on a figure states what the audit found. app.js printed the pass
   // sentence unconditionally, under a red notice saying the opposite.
   const audit = auditFlags(final).length ? 'fail' : 'pass';
-  for (const figure of final.figures || []) parts.push(statementFigure(figure, audit));
+  const figures = final.figures || [];
 
-  if (final.report) parts.push(reportBlock(final.report));
-  if (final.questionnaire) parts.push(questionnaireBlock(final.questionnaire));
+  // A sentence is printed once per turn, wherever it first appears: the blocks below filter
+  // against what the ones above already said, so no mix of figures, report and questionnaire
+  // can put the same disclosure on the page twice.
+  const seen = new Set();
+  for (const figure of figures) parts.push(statementFigure(figure, audit, seen));
+  if (final.report) {
+    parts.push(reportBlock(final.report, {
+      figures, seen, taxInAnswers: Boolean(final.questionnaire),
+    }));
+  }
+  if (final.questionnaire) parts.push(questionnaireBlock(final.questionnaire, { seen }));
 
   // A flagged reply is shown, but never without its warning directly above it: the activity
   // panel's count alone was easy to miss (Part B 2b follow-up 1).
@@ -124,46 +133,86 @@ export function renderAnswer(final) {
   }
 
   if (final.reply?.trim()) {
-    parts.push(h('section', { class: 'reply', 'aria-label': "The agent's reply" }, [
+    const structured = figures.length > 0 || Boolean(final.report) || Boolean(final.questionnaire);
+    const body = [
       ...prose(final.reply),
-      final.figures?.length
+      structured
         ? h('p', { class: 'reply-note', text: 'Prose from the model. The figures above are the record; nothing is taken from this text.' })
         : null,
-    ]));
+    ];
+    // When the figures, report or answers are on the page, the model's prose about them can
+    // only repeat them, whatever it wrote. It is kept, folded away, so the page says each
+    // thing once. It stays open when it asks the user something or carries a warning, since
+    // folding either would hide it.
+    const fold = structured && !warnings.length && !final.reply.includes('?');
+    parts.push(fold
+      ? h('details', { class: 'reply', 'aria-label': "The agent's reply" }, [
+        h('summary', { text: "The agent's written reply" }),
+        ...body,
+      ])
+      : h('section', { class: 'reply', 'aria-label': "The agent's reply" }, body));
   }
   return parts;
 }
 
-/* A report built this turn: totals and the tax note from `report`, and the link to the PDF
-   with every line's source. Nothing here is read from the reply. */
-function reportBlock(report) {
-  const scopes = Object.entries(report.kg_co2e_by_scope).map(
-    ([scope, kg]) => h('li', { text: `Scope ${scope}: ${group(kg)} kg CO2e` }));
+/* The sentences not already printed on this page, remembered as printed. */
+function unseen(sentences, seen) {
+  return sentences.filter((sentence) => !seen.has(sentence) && seen.add(sentence));
+}
+
+/* A report built this turn: the totals and the link to the PDF with every line's source.
+   Nothing here is read from the reply. What another block on the page already says is not
+   said again: the total when a figure above is this report's total, the tax note when the
+   questionnaire answers it, the disclosures when a block above shows them. */
+function reportBlock(report, { figures, seen, taxInAnswers }) {
+  const period = [report.period_start, report.period_end].filter(Boolean).join(' to ');
+  const sameAsFigure = figures.some((f) => f.kg_co2e === report.total_kg_co2e);
+  const total = sameAsFigure
+    ? [h('p', { text: `Built from the figure above: ${report.line_count} line(s).` })]
+    : [
+      h('p', { text: `${group(report.total_kg_co2e)} kg CO2e in total, from ${report.line_count} line(s).` }),
+      h('ul', {}, Object.entries(report.kg_co2e_by_scope).map(
+        ([scope, kg]) => h('li', { text: `Scope ${scope}: ${group(kg)} kg CO2e` }))),
+    ];
   return h('section', { class: 'figure', 'aria-label': 'Report' }, [
     h('h3', { text: report.company_name || 'Emissions report' }),
-    h('p', { text: `${group(report.total_kg_co2e)} kg CO2e in total, from ${report.line_count} line(s).` }),
-    h('ul', {}, scopes),
-    h('p', { text: report.tax_note }),
-    ...report.required_disclosures.map((sentence) => h('p', { class: 'reply-note', text: sentence })),
+    period ? h('p', { class: 'reply-note', text: period }) : null,
+    ...total,
+    taxInAnswers ? null : h('p', { text: report.tax_note }),
+    ...unseen(report.required_disclosures, seen).map((sentence) => h('p', { class: 'reply-note', text: sentence })),
     report.saved ? null : h('p', { class: 'reply-note', text: 'The report could not be saved to the database; the PDF is still available.' }),
     h('a', { href: report.pdf_url, text: 'Download the report as PDF (every line with its source)' }),
   ]);
 }
 
+const QUESTION_NAMES = {
+  scope1: 'Scope 1', scope2: 'Scope 2', scope3: 'Scope 3', method: 'Method',
+  assurance: 'Assurance', target: 'Reduction target', carbon_tax: 'Carbon tax', peers: 'Peers',
+};
+
 /* Questionnaire answers drafted this turn. Each answer's figures were inserted by code from
    the report; the ones that need the user are marked, never filled in. */
-function questionnaireBlock(questionnaire) {
-  const items = questionnaire.answers.map((a) => h('div', { class: 'qa', 'data-status': a.status }, [
-    h('h4', { text: a.question }),
+function questionnaireBlock(questionnaire, { seen }) {
+  const answers = questionnaire.answers;
+  const open = answers.filter((a) => a.status === 'needs_input');
+  const items = answers.map((a) => h('div', { class: 'qa', 'data-status': a.status }, [
+    h('h4', {}, [
+      document.createTextNode(a.question),
+      a.status === 'needs_input' ? h('span', { class: 'badge', text: 'Needs your input' }) : null,
+    ]),
     h('p', { text: a.answer }),
-    a.status === 'needs_input' ? h('p', { class: 'reply-note', text: 'Needs your input before this can be sent.' }) : null,
     a.report_lines.length ? h('p', { class: 'reply-note', text: `Report line(s): ${a.report_lines.join(', ')}` }) : null,
     ...a.peer_examples.map((example) => h('p', { class: 'reply-note', text: example })),
   ]));
   return h('section', { class: 'figure', 'aria-label': 'Drafted questionnaire answers' }, [
     h('h3', { text: 'Drafted questionnaire answers' }),
+    h('p', {
+      text: open.length
+        ? `${answers.length - open.length} of ${answers.length} drafted from the report. Yours to fill in: ${open.map((a) => QUESTION_NAMES[a.question_id] || a.question_id).join(', ')}.`
+        : `All ${answers.length} drafted from the report.`,
+    }),
     ...items,
-    ...questionnaire.required_disclosures.map((sentence) => h('p', { class: 'reply-note', text: sentence })),
+    ...unseen(questionnaire.required_disclosures, seen).map((sentence) => h('p', { class: 'reply-note', text: sentence })),
     h('p', { class: 'reply-note', text: 'A draft. Review every answer before sending it.' }),
   ]);
 }
@@ -304,12 +353,12 @@ function scopeSplit(figure) {
 
 /* --- statement: the total, then its caveats, then its working and citations ---------- */
 
-function statementFigure(figure, audit) {
+function statementFigure(figure, audit, seen = new Set()) {
   const lines = figure.lines || [];
   const single = lines.length === 1;
   const kinds = lines.map((l) => l.kind).join(' + ');
   const scopes = (figure.scopes || []).map((n) => `Scope ${n}`).join(' + ');
-  const caveats = caveatsFor(figure);
+  const caveats = unseen(caveatsFor(figure), seen);
 
   return h('article', { class: 'figure', 'data-audit': audit }, [
     h('header', { class: 'figure-head' }, [

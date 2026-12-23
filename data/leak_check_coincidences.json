@@ -378,6 +378,34 @@
       "reason": "A section number of the Carbon Pricing Act ('s 16', the carbon tax section) in the carbon-tax entry. Equals a peer figure by coincidence, is not one",
       "reviewed_by": "Lin Xiang Hong",
       "reviewed_on": "2026-12-21"
+    },
+    {
+      "path": "src/carbon_r/report_pdf.py",
+      "figure": "1.5",
+      "reason": "CSS table-cell padding (1.5mm) in the report PDF stylesheet; not a peer figure",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-23"
+    },
+    {
+      "path": "src/carbon_r/tools/report.py",
+      "figure": "0.01",
+      "reason": "NOTE_SGD_PLACES, the one-cent rounding step for the carbon-tax note; not a peer figure",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-23"
+    },
+    {
+      "path": "tests/test_questionnaire.py",
+      "figure": "10",
+      "reason": "a page number in an invented example citation ('p. 10'); not a peer figure",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-23"
+    },
+    {
+      "path": "tests/test_questionnaire.py",
+      "figure": "0.5",
+      "reason": "an invented spend factor (0.5 kg CO2e per USD) used to build a test report; not a peer figure",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-23"
     }
   ]
 }

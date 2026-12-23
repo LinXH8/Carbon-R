@@ -124,7 +124,7 @@ def test_the_pdf_page_shows_every_lines_source_and_escapes_values(toolkit):
     assert "A &lt;b&gt;&amp;&lt;/b&gt; Co" in html and "<b>&</b>" not in html
     assert "elec_001.pdf, page 1" in html
     assert "Energy Market Authority (EMA), 2024 (asked for 2025)" in html
-    assert "56119.200" in html
+    assert "56,119.200 kg CO2e" in html  # grouped for a reader
     assert "does not apply" in html
 
 

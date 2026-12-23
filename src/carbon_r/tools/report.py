@@ -30,7 +30,7 @@ from carbon_r.tools.calculate import KG_PLACES, TONNE_PLACES
 
 # Tonnes in the tax note are for a person to read, not to be summed.
 NOTE_TONNE_PLACES = Decimal("0.001")
-NOTE_SGD_PLACES = Decimal("0.01")
+NOTE_SGD_PLACES = Decimal(1) / 100
 
 # Carbon Pricing Act 2018: Second Schedule (threshold) and Third Schedule (rate, 2026).
 # Re-read from the statute 21 Dec 2026; docs/SOURCES.md section 5.
@@ -40,6 +40,41 @@ CARBON_TAX_RATE_YEAR = 2026
 CARBON_TAX_SOURCE = (
     "Carbon Pricing Act 2018, Second and Third Schedules (Singapore Statutes Online)"
 )
+
+# What a person calls each factor category. The category is a database key; a customer reading
+# a report or a questionnaire should see the name, never the key.
+FACTOR_NAMES = {
+    "electricity_grid_sg": "Singapore grid electricity",
+    "fuel_diesel": "diesel",
+    "fuel_lpg": "LPG",
+    "fuel_petrol": "petrol",
+}
+
+
+def factor_label(factor: Mapping[str, Any]) -> str:
+    """A factor's name for a reader. A spend category (a NAICS code) takes the title its notes
+    begin with ("Flour Milling. Spend-based factor ..."); anything else loses its underscores."""
+    category = str(factor.get("category") or "")
+    if category in FACTOR_NAMES:
+        return FACTOR_NAMES[category]
+    title = str(factor.get("notes") or "").split(". ")[0].strip()
+    if category.startswith("naics_") and title and len(title) <= 80:
+        return title
+    return category.replace("_", " ")
+
+
+def join_source(document: str, page: str | None) -> str:
+    """A factor's source document with the page or table it came from, saying each once.
+
+    The page often begins by repeating the end of the document's name ("... sheet 'Fuels'" and
+    "sheet 'Fuels', row 35, column D"); printing both side by side reads as a stutter."""
+    if not page or page in document:
+        return document
+    head, separator, rest = page.partition(", ")
+    if separator and document.endswith(head):
+        return f"{document}, {rest}"
+    return f"{document}; {page}"
+
 
 # Uploaded documents are read as one page (`extract_from_document`), so the page a
 # quantity came from is the first and only page of that document.

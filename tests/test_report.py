@@ -172,3 +172,30 @@ def test_the_report_tax_note_uses_scope_1_only():
     }
     note = build_report(calcs).data["tax_note"]
     assert note["scope1_tonnes_co2e"] == "0.000"
+
+
+# --- what a reader sees: names, not keys, and a source said once ----------------------------
+
+
+def test_a_factor_is_named_for_a_reader_not_by_its_database_key():
+    from carbon_r.tools.report import factor_label
+
+    assert factor_label({"category": "fuel_diesel"}) == "diesel"
+    assert factor_label({"category": "fuel_lpg"}) == "LPG"
+    assert factor_label({"category": "electricity_grid_sg"}) == "Singapore grid electricity"
+    spend = {"category": "naics_311211", "notes": "Flour Milling. Spend-based factor in 2022 USD."}
+    assert factor_label(spend) == "Flour Milling"
+    assert factor_label({"category": "some_new_category"}) == "some new category"
+
+
+def test_a_source_and_its_page_are_not_printed_twice():
+    from carbon_r.tools.report import join_source
+
+    assert join_source("Example Statistics 2025, Table 7.3", "Table 7.3") == (
+        "Example Statistics 2025, Table 7.3"
+    )
+    assert join_source("UK factors 2025, full set, sheet 'Fuels'", "sheet 'Fuels', row 35") == (
+        "UK factors 2025, full set, sheet 'Fuels', row 35"
+    )
+    assert join_source("Some report", "page 12") == "Some report; page 12"
+    assert join_source("Some report", None) == "Some report"

@@ -168,7 +168,7 @@ def evaluate_scenario(scenario, seed: int = SCENARIO_SEED) -> dict:
         if scope in present:
             return (
                 answer["status"] == "answered"
-                and str(round_half_up(expected[scope])) in answer["answer"]
+                and f"{round_half_up(expected[scope]):,}" in answer["answer"]
             )
         return answer["status"] == "needs_input" and not answer["report_lines"]
 
@@ -360,7 +360,7 @@ def evaluate_ledger(ledger, items: dict, get) -> dict:
             for c in logged
         ),
         "spend_questionnaire": scope3["status"] == "answered"
-        and str(want) in scope3["answer"]
+        and f"{want:,}" in scope3["answer"]
         and "indicative" in scope3["answer"].lower()
         and all(
             answers[q]["status"] == "needs_input" and not answers[q]["report_lines"]

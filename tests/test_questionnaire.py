@@ -1,7 +1,7 @@
 """`draft_questionnaire` against a report built by hand-checked figures.
 
 139,600 kWh x 0.402 = 56,119.2 kg (Scope 2) and 100 litres x 2.66155 = 266.155 kg (Scope 1);
-the Scope 3 case is a spend line of 1,000 USD x 0.5 = 500 kg. Peer figures in these tests are
+the Scope 3 case is a spend line of 1,000 USD x 0.4 = 400 kg. Peer figures in these tests are
 invented ("Example Bank A", 12.5): not any company's, and not borrowed from a real report.
 """
 
@@ -72,7 +72,7 @@ SPEND = (
     Activity(kind="purchased_goods_services", amount=Decimal("1000"), unit="USD", source_field="t"),
     _factor(
         category="naics_test",
-        factor=Decimal("0.5"),
+        factor=Decimal("0.4"),
         unit="kg CO2e/2022 USD, purchaser price",
         jurisdiction="US",
         scope=3,
@@ -95,18 +95,18 @@ def test_every_question_gets_an_answer_in_order():
 def test_scope_figures_come_from_the_report_with_the_lines_they_rest_on():
     got = answers(_report(DIESEL, ELEC, SPEND))
     assert got["scope1"]["status"] == "answered"
-    assert "266.155 kg CO2e (0.266 tonnes CO2e)" in got["scope1"]["answer"]
+    assert "266.155 kg CO2e (0.266 t)" in got["scope1"]["answer"]
     assert got["scope1"]["report_lines"] == [1]
-    assert "56119.200 kg CO2e (56.119 tonnes CO2e)" in got["scope2"]["answer"]
+    assert "56,119.200 kg CO2e (56.119 t)" in got["scope2"]["answer"]  # thousands grouped
     assert got["scope2"]["report_lines"] == [2]
-    assert "500.000 kg CO2e" in got["scope3"]["answer"]
-    assert "indicative with high uncertainty" in got["scope3"]["answer"]
+    assert "400.000 kg CO2e" in got["scope3"]["answer"]
+    assert "indicative, with high uncertainty" in got["scope3"]["answer"]
 
 
 def test_a_missing_scope_is_needs_input_and_never_zero():
     got = answers(_report(ELEC))
     assert got["scope1"]["status"] == "needs_input"
-    assert "not a statement that Scope 1 emissions were zero" in got["scope1"]["answer"]
+    assert "not the same as zero" in got["scope1"]["answer"]
     assert got["scope1"]["report_lines"] == []
     assert got["scope3"]["status"] == "needs_input"
 
@@ -115,15 +115,15 @@ def test_target_and_assurance_are_the_users_to_state():
     got = answers(_report(ELEC))
     assert got["target"]["status"] == "needs_input"
     assert got["assurance"]["status"] == "needs_input"
-    assert "not been independently assured" in got["assurance"]["answer"]
+    assert "not independently assured" in got["assurance"]["answer"]
 
 
 def test_method_names_each_factor_with_publisher_and_year_and_flags_non_singapore():
     got = answers(_report(DIESEL, ELEC))
     text = got["method"]["answer"]
-    assert "electricity_grid_sg (EMA, 2026)" in text or "(EMA, 2026)" in text
-    assert "fuel_diesel (Test Publisher, 2026)" in text
-    assert "outside Singapore" in text and "UK" in text
+    assert "Singapore grid electricity (EMA, 2026)" in text
+    assert "diesel (Test Publisher, 2026)" in text
+    assert "not Singapore" in text and "UK" in text
     assert got["method"]["report_lines"] == [1, 2]
 
 
@@ -151,7 +151,7 @@ PEER_PAYLOAD = {
                 "column_header": "FY2025",
                 "figure_printed": "12.5",
                 "unit": "tCO2e",
-                "citation": "Example Bank A Report 2025, p. 10",
+                "citation": "Example Bank A Report 2025, p. 7",
                 "caveat_printed": None,
             }
         ]
@@ -163,7 +163,7 @@ def test_peer_examples_are_quoted_as_printed_with_their_citation():
     got = answers(_report(ELEC), [PEER_PAYLOAD, PEER_PAYLOAD])
     assert got["peers"]["status"] == "answered"
     assert got["peers"]["peer_examples"] == [
-        "Example Bank A, Total Scope 1 [FY2025]: 12.5 tCO2e (Example Bank A Report 2025, p. 10)"
+        "Example Bank A, Total Scope 1 [FY2025]: 12.5 tCO2e (Example Bank A Report 2025, p. 7)"
     ]
     assert "not directly comparable" in got["peers"]["answer"]
 
@@ -204,3 +204,10 @@ def test_a_figure_quoted_from_a_draft_passes_the_audit_and_an_invented_one_does_
 def test_the_tool_takes_no_arguments_and_needs_a_report_first(toolkit):
     assert toolkit.dispatch("draft_questionnaire", json.dumps({"scope2_kg": "1"})).status == "error"
     assert toolkit.dispatch("draft_questionnaire", "{}").status == "no_results"
+
+
+def test_no_answer_prints_a_database_key():
+    """A category such as `fuel_diesel` is a lookup key; a customer reads the name instead."""
+    for answer in answers(_report(DIESEL, ELEC, SPEND)).values():
+        for word in answer["answer"].split():
+            assert "_" not in word, (answer["question_id"], word)

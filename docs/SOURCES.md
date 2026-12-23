@@ -220,8 +220,30 @@ now confirmed, and who pays is established.**
      Schedule, Part 2 ($25 for credits bought in 2025 or 2026, $45 from 2027).
    - **The 5% offset cap is not in the Act.** s 17(3A) lets an eligible international carbon credit
      be surrendered in place of a fixed-price one, "subject to section 33B", and s 33B(1) says the
-     total "must not exceed the prescribed limit". 5% therefore rests on the NCCS page, not on the
-     statute; the regulation that prescribes the limit has not been read.
+     total "must not exceed the prescribed limit". 5% is therefore not in the Act itself; it
+     is in the regulation that prescribes the limit, read on 2026-12-23 (next bullet).
+   - **2026-12-23: the 5% cap read in the regulation itself.** Saved from Singapore Statutes Online
+     as `docs/Carbon Pricing (Carbon Tax, Carbon Credits and Reg.pdf` (12 pages; "Carbon Pricing
+     (Carbon Tax, Carbon Credits and Registries) Regulations 2020", 2024 Revised Edition,
+     "Current version as at 23 Dec 2026"; the user saved it, since automated fetches of the site
+     return HTTP 403). Legislative history printed in it: S 330/2020 (in force 1 May 2020);
+     S 661/2023 (1 January 2024); 2024 Revised Edition (18 December 2024); S 714/2026 (1 October
+     2026). **Regulation 9, "Prescribed limit under section 33B(1) of Act"**, verbatim: "For the
+     purpose of section 33B(1) of the Act, the prescribed limit of eligible international carbon
+     credits that may be surrendered to pay tax chargeable for any emissions year (as defined in
+     section 16(1) of the Act) is 5/100 x A, rounded down to the nearest whole number, where A is
+     the numerical value of the carbon dioxide equivalence of the total amount of the reckonable
+     GHG emissions in that emissions year, rounded up to the nearest metric tonne." (The fraction
+     is typeset as an equation; read from the page image, not the text layer, which drops it.)
+     **Regulation 2A**: for s 17(3A), "subject to section 33B of the Act, one eligible
+     international carbon credit may be surrendered in place of one fixed-price carbon credit in
+     respect of any tax for an emissions year ... that is 2024 or a subsequent year." So the cap
+     is 5% of the reckonable emissions for the year, as a number of credits, from emissions year
+     2024. Regulation 9 carries no S 714/2026 amendment marker (reg 3 does). NCCS ("up to 5% of
+     their taxable emissions from 2024") and MSE's written reply of 26 February 2026 ("ICCs are
+     capped at 5% of taxable emissions at the facility-level") agree; the MSE reply adds
+     "facility-level", which regulation 9 does not itself say (the tax is charged per taxable
+     facility, s 16(1)). NEA's carbon-tax page returned HTTP 404 and was not read.
    - **The 2026 amendment** (Act 28 of 2026, Statutes (Miscellaneous Amendments) (No. 2) Act 2026,
      in force 1 October 2026): the only change this consolidation marks is one deleted definition
      (shown as "[Deleted by Act 28 of 2026 wef 01/10/2026]", its text not shown). It does not touch
@@ -231,8 +253,10 @@ now confirmed, and who pays is established.**
 and by the Act's text for later years until amended (Third Schedule Part 1, with NCCS and the
 Minister's written answer). Who pays: a taxable facility whose reckonable direct emissions reach
 25,000 tCO2e in a year (ss 16(1)-(2), Second Schedule Part 1, NCCS). Direct emissions only (s 2(1)).
-The offset cap, 5% from 2024, is verified from NCCS only; the statute defers it to a prescribed
-limit, whose regulation is unread.
+The offset cap, 5% of reckonable emissions from emissions year 2024, is **verified from primary**:
+Regulation 9 of the Carbon Pricing (Carbon Tax, Carbon Credits and Registries) Regulations 2020
+(above), with NCCS and MSE agreeing. Carbon R's tax note does not mention it, because it matters
+only to a facility that pays the tax.
 
 **What this means for the Tier 3 insight line.** A Singapore SME is not a carbon taxpayer: the tax is
 charged on large direct emitters, and reaches an ordinary business only through electricity

@@ -69,8 +69,9 @@ business says it is far below and the tax does not apply on these figures. Scope
 taxed under the Act; the checklist's earlier example, "Scope 2 tonnes x S$45", was wrong and is
 corrected there. A cost figure appears only if the threshold is reached, and is labelled
 indicative: the threshold is tested per facility, and a company total can span several. The 5%
-offset cap rests on NCCS only (the regulation behind the Act's section 33B was not read), so the
-note does not state it.
+offset cap is read in Regulation 9 of the Carbon Pricing (Carbon Tax, Carbon Credits and
+Registries) Regulations 2020 (SOURCES.md section 5, 23 Dec 2026), but it matters only to a
+facility that pays the tax, so the note does not mention it.
 
 ## Not done
 
@@ -140,6 +141,12 @@ categorisable row would have no total to check and is reported as skipped, not p
 What this does **not** measure: whether the matcher suggests the right category (the user
 confirms it here at the key's own label), reading a ledger from its PDF, or whether the real
 agent passes `document_id` (the eval leaves it out on purpose, to test the code's guard).
+
+**Change after the first run, 23 Dec 2026 (a display change, not a tuning of the checks).** The
+questionnaire answers now print kg figures with thousands separators ("2,523.915", where they
+printed "2523.915") so they read like the report block. The two checks that look for the
+expected figure in an answer (`questionnaire_figures`, `spend_questionnaire`) compare the grouped
+form; the digits and the rule are unchanged, and no check was loosened.
 
 ## Result
 
@@ -217,8 +224,57 @@ row-level-security lock test covers both new tables.
   typed in the chat, and for rows logged earlier); applied twice with no change on the second
   run. The eval still does not cover spend lines.
 
+## One agent run, end to end (23 Dec 2026)
+
+`scripts/flow_report.py`: three Makan Mates 2025 documents (`elec_001`, `lpg_001`, `fuel_001`)
+uploaded to one session, one request ("calculate, build a report for Makan Mates Pte Ltd, draft
+the questionnaire answers"), the real model through the app's own routes. **One run, three
+documents: it says what happened once, not how often.** Not an accuracy measurement.
+
+- The agent called the tools in the order the job needs (3 extractions, 3 factor lookups,
+  `calculate_emissions`, `build_report`, `draft_questionnaire`) and stopped in 6 turns.
+- The report total, 5,654.289 kg, equals the total the answer keys imply, to the gram; `unverified_figures` was empty; the report was saved, the PDF route returned 200, and the check's own
+  rows were removed afterwards.
+- The reply relayed the totals, the tax note, the disclosures and the questionnaire status
+  without a figure the tools did not produce.
+- Two earlier attempts of the same script crashed after the agent had finished, on a bug in the
+  script (it read lines the page data does not carry); each left a saved test report, removed
+  by hand, and the script now keeps the raw answer first and deletes its report on exit.
+
+What looking at the page and the PDF showed, and what was done about it the same day:
+
+- **The disclosure sentences appeared on the page three times in a row** (the figure card, the
+  report block, the questionnaire block), and again in the model's reply. Now a block shows
+  them only if none above it does (`renderAnswer`), and the report block leaves out a total the
+  figure above already shows and a tax note the questionnaire answers. Tested by running the
+  page's own renderer in Node (`tests/test_static_ui.py`), and checked to fail when the rule is
+  removed.
+- **The method answer printed internal category ids** (`fuel_diesel`) in text meant for a
+  customer. Now a name ("diesel", "LPG", "Singapore grid electricity"; a spend category takes
+  the title its notes begin with), from one function used by the answers and the PDF.
+- **The PDF repeated part of the factor source** (the table name twice, and "sheet 'Fuels';
+  sheet 'Fuels', row 35"). Now each is said once (`join_source`).
+- **Figures had no thousands separators** in the questionnaire answers and the PDF totals, and
+  the questionnaire's wording was long. Both tightened; the digits are unchanged (see the note
+  on the eval above).
+- **The reply after `build_report` and `draft_questionnaire`** used to restate the report, the
+  tax note and every answer. The prompt now asks for two sentences there. A second agent run
+  (same three documents) gave exactly that for the report and the questionnaire, with the same
+  total, 5,654.289 kg, matching the key. One run, so a look and not a rate.
+- **The model's own prose can repeat the page whatever it is told.** The prompt change above is
+  a request; it cannot guarantee anything. So the page enforces it: a sentence is printed once
+  per turn, wherever it first appears (blocks filter against what the ones above printed, which
+  also keeps a disclosure that only the report carries, since a report pools several
+  calculations), and when figures, a report or answers are on the page the reply is kept but
+  folded away ("The agent's written reply"). It stays open when it asks the user something (it
+  contains a question mark) or carries an audit warning, because folding either would hide it.
+  The general prompt rule "always state the disclosures" is unchanged, so the reply text and the
+  API still carry them. Tested in Node, and checked to fail when the rule is removed.
+- **The report's period is typed by the model.** `build_report` takes `period_start` and
+  `period_end` as labels; here the agent chose 2025-01-01 to 2025-01-31 (the documents' month),
+  and nothing checks it against the activity dates. Not changed.
+
 ## Open items
 
 - Reopening a saved report needs an access model.
 - The questionnaire is generic; a real customer's form would need its own question mapping.
-- The 5% offset cap: read the regulation behind the Act's section 33B before stating it.
