@@ -72,6 +72,9 @@ reasons, the defects and what caught them, and the evidence behind every number:
 [SYNTHGEN_V0.md](docs/synthgen/SYNTHGEN_V0.md) describes the **superseded v0** generator — 18 bills, one
 layout — and is kept for the record rather than as a current description.
 
+The MCP server, the deployment and the rate limits are recorded in
+[TIER3_BLOCK4.md](docs/blocks/TIER3_BLOCK4.md).
+
 ## What works today, and what it measures
 
 Eight tools, each returning `{status, data, message}`:
@@ -844,6 +847,73 @@ make seed-desnz    # UK DESNZ fuel combustion factors (Scope 1)
 Both are idempotent: re-running changes nothing. `make verify-desnz` re-reads the DESNZ
 workbooks and diffs them against the values the loader carries, so the transcription is
 checkable rather than trusted once — it needs the git-ignored spreadsheets present.
+
+### MCP server
+
+The same tools the agent uses are available to any MCP client, over stdio:
+
+```bash
+make mcp          # uv run python -m carbon_r.mcp_server
+```
+
+For Claude Desktop, add this to `claude_desktop_config.json`, with the absolute path to your
+checkout. The server reads `DATABASE_URL`, `OPENAI_API_KEY` and the model names from the
+checkout's `.env`, so no key goes in this file:
+
+```json
+{
+  "mcpServers": {
+    "carbon-r": {
+      "command": "uv",
+      "args": ["run", "--directory", "/ABSOLUTE/PATH/TO/Carbon-R",
+               "python", "-m", "carbon_r.mcp_server"],
+      "env": {"UV_PROJECT_ENVIRONMENT": ".venv-carbon-r"}
+    }
+  }
+}
+```
+
+The tool list is read from the agent's own registry, so it is always the agent's tools plus one:
+`register_document(path)`, which makes a local PDF, PNG or JPEG available to
+`extract_from_document`. Every result keeps the `{status, data, message}` envelope, with the
+factor, unit, publisher, year, document and page that rule 2 requires.
+
+**What this transport does not give you.** The agent loop checks its own reply: a number that no
+tool produced, or a quote that no tool returned, is flagged. Over MCP the reply is written by
+the client's model, and nothing here checks it. The server states the rules in its
+`instructions`, and every figure it returns was computed in Python, but a client's model can
+still do arithmetic of its own. Treat any number that is not copied from a tool result as
+unchecked.
+
+### Deploying
+
+`render.yaml` is a Render Blueprint: one Docker web service on a paid plan, one instance, with
+`/health` as the health check. Sessions and the rate limiter are in memory, so it must stay one
+instance, and a plan that sleeps when idle would lose every session. Set `DATABASE_URL`,
+`OPENAI_API_KEY`, `OPENAI_MODEL` and `OPENAI_EMBEDDING_MODEL` in the Render dashboard; none of
+them is in the file.
+
+The container's entrypoint applies the migrations and loads the factors that are committed (the
+EMA and DESNZ factors and the verified peer figures). The data that needs the git-ignored
+documents or an OpenAI key is loaded once, from a checkout, against the hosted `DATABASE_URL`:
+
+```bash
+make seed-epa embed-epa embed-index ingest-methodology ingest-peer
+```
+
+Until that has been run, `search_methodology` and `search_peer_disclosures` say nothing is
+ingested, and spend-based Scope 3 has no categories to suggest. Uploaded files are not kept
+across a restart, which matches the sessions they belong to.
+
+`POST /chat`, `POST /chat/stream` and `POST /upload` are rate-limited per client
+(`RATE_LIMIT_PER_MINUTE`, default 10), and `/chat` and `/chat/stream` share a whole-app daily
+cap on model calls (`DAILY_MODEL_CALL_CAP`, default 500). Over a limit the answer is a 429 with
+`Retry-After`. The defaults are a guard against spending someone else's API budget, not a
+measured capacity.
+
+Tracing is optional: with the `tracing` extra installed (`uv sync --extra tracing`) and
+`LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY` and `LANGFUSE_HOST` set, each agent run is one
+Langfuse trace. Inputs and outputs are not sent unless `LANGFUSE_CAPTURE_CONTENT=true`.
 
 ### Generating documents and scoring them
 

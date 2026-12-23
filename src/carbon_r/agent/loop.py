@@ -48,9 +48,10 @@ from carbon_r.llm import openai_client
 from carbon_r.models.peer_caveat import attached_caveats
 from carbon_r.tools.peer import PEER_CAVEAT
 from carbon_r.tools.peer_figures import differing_periods_note
+from carbon_r.tracing import traced_dispatch, traced_run
 
 # One line per tool call, keyed by the run, so a reply on screen can be matched to the calls
-# that produced it in the server log. The same id is the trace id if tracing is enabled.
+# that produced it in the server log. The same id is in the trace's metadata if tracing is enabled.
 log = logging.getLogger("carbon_r.agent")
 
 # Any turn that used a peer tool ends with PEER_CAVEAT, attached here rather than left to the
@@ -136,6 +137,7 @@ def _unfinished_reply(session: Session, used: int, allowed: int) -> str:
     return OUT_OF_STEPS.format(used=used, allowed=allowed) + "\n" + lines
 
 
+@traced_run
 def run_agent(
     session: Session,
     message: str,
@@ -203,7 +205,7 @@ def run_agent(
             break
 
         for call in requested:
-            result = toolkit.dispatch(call.name, call.arguments)
+            result = traced_dispatch(toolkit, call.name, call.arguments)
             log.info("run_id=%s tool=%s status=%s", run_id, call.name, result.status)
             calls.append(
                 ToolCallRecord(

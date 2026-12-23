@@ -24,6 +24,7 @@ from carbon_r.api.stream import SSE_HEADERS, SSE_MEDIA_TYPE, stream_chat
 from carbon_r.api.uploads import UploadRejected, save_upload
 from carbon_r.config import get_settings
 from carbon_r.db import check_connection
+from carbon_r.ratelimit import RateLimiter, RateLimitMiddleware
 
 # Carbon R's own loggers at INFO (the per-tool `run_id=` lines), and nothing else: the root
 # logger is left alone, so libraries keep their defaults. The HTTP clients are pinned at
@@ -50,6 +51,18 @@ app = FastAPI(
     title="Carbon R",
     version=__version__,
     summary="Cited, deterministic GHG accounting from uploaded documents",
+)
+
+# Limits on /chat, /chat/stream and /upload (carbon_r.ratelimit). In-process, which is right
+# because sessions are in memory too: the app runs as one instance.
+rate_limiter = RateLimiter(
+    per_minute=get_settings().rate_limit_per_minute,
+    daily_model_calls=get_settings().daily_model_call_cap,
+)
+app.add_middleware(
+    RateLimitMiddleware,
+    limiter=rate_limiter,
+    trusted_hops=get_settings().trusted_proxy_hops,
 )
 
 STATIC_DIR = Path(__file__).parent / "static"

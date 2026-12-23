@@ -1,0 +1,38 @@
+# Render Blueprint for Carbon R: one Docker web service, from the same Dockerfile as
+# `docker compose up`. See "Deploying" in README.md and docs/blocks/TIER3_BLOCK4.md.
+#
+# Single instance, on purpose: sessions are in memory (agent/session.py) and so is the rate
+# limiter (ratelimit.py). A second instance would split a conversation across two processes.
+# A paid plan, on purpose: a free web service sleeps when idle, and sleeping loses every session.
+#
+# The database is the existing Supabase project, not a Render database. Every secret is
+# `sync: false`: it is set in the Render dashboard and never written here.
+
+services:
+  - type: web
+    name: carbon-r
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    numInstances: 1
+    healthCheckPath: /health
+    autoDeploy: false
+    envVars:
+      # The image's entrypoint binds 8000. Render's default is 10000 unless PORT says otherwise.
+      - key: PORT
+        value: "8000"
+      - key: DATABASE_URL
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        sync: false
+      - key: OPENAI_EMBEDDING_MODEL
+        sync: false
+      # Render's load balancer appends the client address to X-Forwarded-For: one trusted hop.
+      - key: TRUSTED_PROXY_HOPS
+        value: "1"
+      - key: RATE_LIMIT_PER_MINUTE
+        value: "10"
+      - key: DAILY_MODEL_CALL_CAP
+        value: "500"

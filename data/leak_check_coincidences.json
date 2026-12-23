@@ -378,6 +378,41 @@
       "reason": "A section number of the Carbon Pricing Act ('s 16', the carbon tax section) in the carbon-tax entry. Equals a peer figure by coincidence, is not one",
       "reviewed_by": "Lin Xiang Hong",
       "reviewed_on": "2026-12-21"
+    },
+    {
+      "path": "uv.lock",
+      "figure": "552",
+      "reason": "Digits inside a package hash, a files.pythonhosted.org URL or a byte size in the lock entries added for mcp and langfuse (Tier 3 Block 4). Equals a peer figure by coincidence, is not one",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-23"
+    },
+    {
+      "path": "uv.lock",
+      "figure": "878",
+      "reason": "Digits inside a package hash, a files.pythonhosted.org URL or a byte size in the lock entries added for mcp and langfuse (Tier 3 Block 4). Equals a peer figure by coincidence, is not one",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-23"
+    },
+    {
+      "path": "uv.lock",
+      "figure": "338",
+      "reason": "Digits inside a package hash, a files.pythonhosted.org URL or a byte size in the lock entries added for mcp and langfuse (Tier 3 Block 4). Equals a peer figure by coincidence, is not one",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-23"
+    },
+    {
+      "path": "uv.lock",
+      "figure": "118",
+      "reason": "Digits inside a package hash, a files.pythonhosted.org URL or a byte size in the lock entries added for mcp and langfuse (Tier 3 Block 4). Equals a peer figure by coincidence, is not one",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-23"
+    },
+    {
+      "path": "uv.lock",
+      "figure": "154",
+      "reason": "Digits inside a package hash, a files.pythonhosted.org URL or a byte size in the lock entries added for mcp and langfuse (Tier 3 Block 4). Equals a peer figure by coincidence, is not one",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-23"
     }
   ]
 }

@@ -35,6 +35,26 @@ class Settings(BaseSettings):
     # the extraction sanity check cannot drift apart; re-check if IRAS ever changes it.
     gst_rate: float = 0.09
 
+    # Rate limits (carbon_r.ratelimit). 0 turns a limit off. The defaults are a guard against
+    # a public deployment spending someone else's API budget, not a measured capacity.
+    rate_limit_per_minute: int = 10
+    daily_model_call_cap: int = 500
+    # Proxies in front of the app whose X-Forwarded-For entry can be trusted: 1 behind a
+    # platform's load balancer, 0 when reached directly.
+    trusted_proxy_hops: int = 1
+
+    # Optional tracing (carbon_r.tracing). All three must be set, and the `tracing` extra
+    # installed, for it to turn on. Content (inputs and outputs) is withheld unless
+    # LANGFUSE_CAPTURE_CONTENT is true: a trace is a copy held by a third party.
+    langfuse_public_key: str = ""
+    langfuse_secret_key: str = ""
+    langfuse_host: str = ""
+    langfuse_capture_content: bool = False
+
+    @property
+    def langfuse_configured(self) -> bool:
+        return bool(self.langfuse_public_key and self.langfuse_secret_key and self.langfuse_host)
+
     @property
     def database_configured(self) -> bool:
         """True only for a usable URL — the .env template ships a <PASSWORD> placeholder."""

@@ -206,6 +206,19 @@ def _clean_sessions():
     reset_sessions()
 
 
+@pytest.fixture(autouse=True)
+def _no_rate_limit(monkeypatch):
+    """The app's limiter is process-wide; the API tests must not count against each other.
+
+    tests/test_ratelimit.py turns it back on where it is the thing under test.
+    """
+    from carbon_r import main
+
+    monkeypatch.setattr(main.rate_limiter, "per_minute", 0)
+    monkeypatch.setattr(main.rate_limiter, "daily_model_calls", 0)
+    main.rate_limiter.reset()
+
+
 @pytest.fixture
 def session(tmp_path: Path) -> Session:
     """A session with one uploaded document. The file exists but is never read."""
