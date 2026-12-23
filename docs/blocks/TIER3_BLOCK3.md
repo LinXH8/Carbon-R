@@ -150,9 +150,12 @@ scenario); the smallest 12 (a year with Scope 2 only).
 
 Limits of that result:
 
-- **Not a clean-tree measurement.** The code and this document were uncommitted when the eval
-  ran, so the criteria above were written before the run but git cannot show it. The run file
-  records the dirty tree.
+- **The first run was not a clean-tree measurement.** The code and this document were
+  uncommitted when the eval ran, so git could not show the criteria were written before it. The
+  run file records the dirty tree. The block was then committed (`f0f2622`) and the eval re-run
+  on the clean tree (`20261223T073039+0000`): the same result, every check 21 of 21 for the
+  scenarios and 23 of 23 scored ledgers for the spend part. The criteria were not changed
+  between the runs.
 - **The tax note's above-threshold branch is not exercised.** The largest Scope 1 total in the
   set is far below 25,000 t, so the eval only checks "does not apply". The other branch is
   covered by unit tests (`tests/test_report.py`).

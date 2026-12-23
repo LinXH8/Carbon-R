@@ -660,7 +660,8 @@ always left to the user, and the draft's text passing the figure audit. That las
 (the payload it audits against holds the draft itself), so it adds little; the figures' accuracy
 rests on the first checks, which compare against an independent route.
 
-A second part (run `20261223T065659+0000`, also on an uncommitted tree) covers spend-based
+Re-run on the committed tree (`f0f2622`, run `20261223T073039+0000`) the result was the same.
+A second part (first run `20261223T065659+0000`) covers spend-based
 Scope 3: the 24 synthetic purchase ledgers, each row confirmed at the hand-labelled key's own
 category, through `match_spend_item` with **no `document_id` passed**, then `calculate_emissions`,
 `build_report` and `draft_questionnaire`, against an exact-rational total. **All 7 checks held in
