@@ -35,6 +35,7 @@ from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from carbon_r import tracing
 from carbon_r.agent.session import Session, create_session
 from carbon_r.agent.tools import Toolkit
 from carbon_r.agent.toolspec import ARG_MODELS, TOOL_DESCRIPTIONS
@@ -124,7 +125,8 @@ class McpToolkit:
             result = self._register_document(arguments)
             self.session.record(name, result)
             return result
-        return self.toolkit.dispatch(name, json.dumps(arguments))
+        with tracing.session_scope(self.session.session_id):
+            return tracing.traced_dispatch(self.toolkit, name, json.dumps(arguments))
 
     def _register_document(self, arguments: dict) -> ToolResult:
         try:
@@ -224,7 +226,10 @@ def main() -> None:
     log.addHandler(handler)
     log.setLevel(logging.INFO)
     log.propagate = False
-    anyio.run(serve_stdio)
+    try:
+        anyio.run(serve_stdio)
+    finally:
+        tracing.flush()  # the process is about to exit; send what is buffered
 
 
 if __name__ == "__main__":

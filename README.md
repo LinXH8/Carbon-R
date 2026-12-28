@@ -958,9 +958,13 @@ cap on model calls (`DAILY_MODEL_CALL_CAP`, default 500). Over a limit the answe
 `Retry-After`. The defaults are a guard against spending someone else's API budget, not a
 measured capacity.
 
-Tracing is optional: with the `tracing` extra installed (`uv sync --extra tracing`) and
-`LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY` and `LANGFUSE_HOST` set, each agent run is one
-Langfuse trace. Inputs and outputs are not sent unless `LANGFUSE_CAPTURE_CONTENT=true`.
+Tracing is optional: with the `tracing` extra installed (`uv sync --extra tracing`; the Docker
+image has it) and `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY` and `LANGFUSE_HOST` set, each agent
+run is one Langfuse trace (`run-agent`), with each model call as a generation and each tool call
+as a span, typed `retriever` for a lookup or search and `tool` otherwise. Each MCP tool call is
+its own trace, grouped by connection. `LANGFUSE_HOST` may also be given as `LANGFUSE_BASE_URL`. `LANGFUSE_ENVIRONMENT` names the deployment and the
+release is the package version. Inputs and outputs are not sent unless
+`LANGFUSE_CAPTURE_CONTENT=true`.
 
 ### Generating documents and scoring them
 

@@ -8,6 +8,8 @@ and is tested without a server.
 """
 
 import logging
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Annotated
 
@@ -16,7 +18,7 @@ from fastapi.responses import FileResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from carbon_r import __version__
+from carbon_r import __version__, tracing
 from carbon_r.agent.loop import run_agent
 from carbon_r.agent.session import Session, get_or_create_session, get_session
 from carbon_r.api.models import ChatRequest, ChatResponse, UploadResponse
@@ -47,7 +49,15 @@ def _configure_logging() -> None:
 
 _configure_logging()
 
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
+    yield
+    tracing.flush()  # a stopping instance sends what tracing has buffered; a no-op when off
+
+
 app = FastAPI(
+    lifespan=lifespan,
     title="Carbon R",
     version=__version__,
     summary="Cited, deterministic GHG accounting from uploaded documents",

@@ -207,6 +207,23 @@ def _clean_sessions():
 
 
 @pytest.fixture(autouse=True)
+def _tracing_off(monkeypatch):
+    """Whatever keys the developer's .env holds, a test never opens a real Langfuse client.
+
+    tests/test_tracing.py sets them itself where tracing is the thing under test.
+    """
+    from carbon_r import tracing
+    from carbon_r.config import get_settings
+
+    settings = get_settings()
+    for name in ("langfuse_public_key", "langfuse_secret_key", "langfuse_host"):
+        monkeypatch.setattr(settings, name, "")
+    tracing.reset()
+    yield
+    tracing.reset()
+
+
+@pytest.fixture(autouse=True)
 def _no_rate_limit(monkeypatch):
     """The app's limiter is process-wide; the API tests must not count against each other.
 

@@ -8,6 +8,7 @@ setup path debuggable for someone who has cloned the repo and not yet filled in 
 from functools import lru_cache
 from pathlib import Path
 
+from pydantic import AliasChoices, Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -48,7 +49,13 @@ class Settings(BaseSettings):
     # LANGFUSE_CAPTURE_CONTENT is true: a trace is a copy held by a third party.
     langfuse_public_key: str = ""
     langfuse_secret_key: str = ""
-    langfuse_host: str = ""
+    # Langfuse's docs now call this LANGFUSE_BASE_URL; either name works.
+    langfuse_host: str = Field(
+        "", validation_alias=AliasChoices("langfuse_host", "LANGFUSE_HOST", "LANGFUSE_BASE_URL")
+    )
+    # Names the deployment in every trace ("production", "development") so a test run does not
+    # pollute the production dashboards. Left empty, Langfuse files traces under "default".
+    langfuse_environment: str = ""
     langfuse_capture_content: bool = False
 
     @property

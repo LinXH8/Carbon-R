@@ -31,6 +31,15 @@ services:
       - key: OPENAI_EMBEDDING_MODEL
         sync: false
       # Render's load balancer appends the client address to X-Forwarded-For: one trusted hop.
+      # Tracing is off until all three Langfuse values are set (the image has the SDK).
+      - key: LANGFUSE_PUBLIC_KEY
+        sync: false
+      - key: LANGFUSE_SECRET_KEY
+        sync: false
+      - key: LANGFUSE_HOST
+        sync: false
+      - key: LANGFUSE_ENVIRONMENT
+        value: production
       - key: TRUSTED_PROXY_HOPS
         value: "1"
       - key: RATE_LIMIT_PER_MINUTE

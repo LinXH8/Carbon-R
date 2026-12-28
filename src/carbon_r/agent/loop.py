@@ -48,7 +48,7 @@ from carbon_r.llm import openai_client
 from carbon_r.models.peer_caveat import attached_caveats
 from carbon_r.tools.peer import PEER_CAVEAT
 from carbon_r.tools.peer_figures import differing_periods_note
-from carbon_r.tracing import traced_dispatch, traced_run
+from carbon_r.tracing import generation_name, traced_dispatch, traced_run
 
 # One line per tool call, keyed by the run, so a reply on screen can be matched to the calls
 # that produced it in the server log. The same id is in the trace's metadata if tracing is enabled.
@@ -200,6 +200,7 @@ def run_agent(
                 instructions=SYSTEM_PROMPT,
                 input=conversation,
                 tools=schemas,
+                **generation_name("decide-next-step"),
             )
         except OpenAIError as exc:
             stopped = "provider_error"

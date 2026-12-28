@@ -7,9 +7,15 @@ did before this module existed.
 
 When on, one agent run is one trace, and its metadata carries the `run_id` the loop logs:
 
-    agent_run                     the run, with its turns and stop reason
+    run-agent                     the run, with its turns and stop reason
       generation (each provider call, by the OpenAI instrumentation: model, tokens, latency)
-      tool:<name>                 each tool call, with its status and latency
+      <tool name>                 each tool call, with its status and latency; a retrieval
+                                  or lookup is typed `retriever`, the rest `tool`
+
+Names are verb-first and carry no per-run value, because dashboards and evaluators match on
+them; the run's own values (`run_id`, turns, stop reason) are metadata. The environment and
+release (the package version) are set on the client. Over MCP each tool call is its own trace,
+grouped by the connection's session id.
 
 **What is NOT sent by default is the content.** A trace is a copy of the run held by a third
 party, and a run handles a customer's bill: the extracted readings, the model's questions and
@@ -24,17 +30,31 @@ own page before it is entered, or report tokens and say that cost was not priced
 
 from __future__ import annotations
 
+import contextlib
 import functools
 import logging
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from typing import Any
 
+from carbon_r import __version__
 from carbon_r.config import get_settings
 from carbon_r.tools.base import ToolResult
 
 log = logging.getLogger("carbon_r.tracing")
 
 OMITTED = "[content not captured]"
+
+# Tools that fetch something (a factor row, a passage, a candidate category) are retrievers in
+# Langfuse's own vocabulary; the rest compute or read a document and stay plain tools.
+RETRIEVERS = frozenset(
+    {
+        "lookup_emission_factor",
+        "search_methodology",
+        "search_peer_disclosures",
+        "lookup_peer_disclosure",
+        "match_spend_item",
+    }
+)
 
 # One client for the process; `_tried` stops a failed start being retried on every request.
 _client: Any = None
@@ -73,6 +93,8 @@ def client() -> Any:
             secret_key=settings.langfuse_secret_key,
             host=settings.langfuse_host,
             mask=_mask,
+            environment=settings.langfuse_environment or None,
+            release=__version__,
         )
     except ImportError:
         log.warning("LANGFUSE_* is set but the tracing extra is not installed; tracing is off.")
@@ -94,7 +116,7 @@ def traced_run(run: Callable[..., Any]) -> Callable[..., Any]:
         with (
             propagate_attributes(session_id=session.session_id),
             lf.start_as_current_observation(
-                name="agent_run", as_type="agent", input=message
+                name="run-agent", as_type="agent", input=message
             ) as span,
         ):
             result = run(session, message, *args, **kwargs)
@@ -121,7 +143,7 @@ def traced_dispatch(toolkit, name: str, arguments: str) -> ToolResult:
     if lf is None:
         return toolkit.dispatch(name, arguments)
     with lf.start_as_current_observation(
-        name=f"tool:{name}", as_type="tool", input=arguments
+        name=name, as_type="retriever" if name in RETRIEVERS else "tool", input=arguments
     ) as span:
         result = toolkit.dispatch(name, arguments)
         try:
@@ -133,6 +155,30 @@ def traced_dispatch(toolkit, name: str, arguments: str) -> ToolResult:
         except Exception:
             log.exception("could not annotate the span for %s", name)
         return result
+
+
+def generation_name(name: str) -> dict[str, str]:
+    """`{"name": ...}` for a model call, so its generation is not just "OpenAI-generation".
+
+    Only the Langfuse-patched client accepts a `name` argument; with tracing off the plain
+    OpenAI client would reject it, so this is empty then.
+    """
+    return {"name": name} if client() is not None else {}
+
+
+@contextlib.contextmanager
+def session_scope(session_id: str) -> Iterator[None]:
+    """Group the traces made inside under one session id. A no-op when tracing is off.
+
+    The agent loop sets this per run; MCP has no run, so each connection is the session.
+    """
+    if client() is None:
+        yield
+        return
+    from langfuse import propagate_attributes
+
+    with propagate_attributes(session_id=session_id):
+        yield
 
 
 def flush() -> None:

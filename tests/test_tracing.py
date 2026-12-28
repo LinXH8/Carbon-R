@@ -118,7 +118,7 @@ def test_a_tool_call_is_a_span_with_its_status(toolkit, monkeypatch):
     )
     assert result.status == "ok"
     (span,) = lf.spans
-    assert span["name"] == "tool:extract_from_document"
+    assert span["name"] == "extract_from_document"
     assert span["as_type"] == "tool"
     assert span["updates"][0]["metadata"] == {"status": "ok"}
     assert span["closed"]
@@ -153,7 +153,7 @@ def test_a_run_is_one_agent_span_carrying_the_run_id(session, monkeypatch):
     monkeypatch.setattr(tracing, "client", lambda: lf)
     run = run_agent(session, "hello", client=fake_client([]))
     agent = lf.spans[0]
-    assert agent["name"] == "agent_run"
+    assert agent["name"] == "run-agent"
     assert agent["as_type"] == "agent"
     assert agent["updates"][-1]["metadata"]["run_id"] == run.run_id
     assert agent["updates"][-1]["metadata"]["stopped_reason"] == "completed"
@@ -169,9 +169,95 @@ def test_the_loops_tool_calls_become_spans_inside_the_run(session, toolkit, monk
         [],
     )
     run_agent(session, "read it", client=client, toolkit=toolkit)
-    assert [s["name"] for s in lf.spans] == ["agent_run", "tool:extract_from_document"]
+    assert [s["name"] for s in lf.spans] == ["run-agent", "extract_from_document"]
 
 
 def test_the_result_type_is_unchanged_by_the_wrapper():
     assert ok({}, "m").status == "ok"
     assert run_agent.__name__ == "run_agent"  # functools.wraps keeps the name for logs and docs
+
+
+def test_a_lookup_is_a_retriever_and_a_calculation_stays_a_tool(toolkit, monkeypatch):
+    lf = FakeLangfuse()
+    monkeypatch.setattr(tracing, "client", lambda: lf)
+    for name in ("lookup_emission_factor", "search_methodology", "calculate_emissions"):
+        tracing.traced_dispatch(toolkit, name, "{}")
+    assert [s["as_type"] for s in lf.spans] == ["retriever", "retriever", "tool"]
+
+
+def test_every_retriever_is_a_real_tool():
+    from carbon_r.agent.toolspec import ARG_MODELS
+
+    assert set(ARG_MODELS) >= tracing.RETRIEVERS
+
+
+def test_span_names_are_the_tool_names_with_no_per_call_value(toolkit, monkeypatch):
+    lf = FakeLangfuse()
+    monkeypatch.setattr(tracing, "client", lambda: lf)
+    tracing.traced_dispatch(toolkit, "extract_from_document", '{"document_id": "doc_1"}')
+    tracing.traced_dispatch(toolkit, "extract_from_document", '{"document_id": "doc_2"}')
+    assert {s["name"] for s in lf.spans} == {"extract_from_document"}
+
+
+def test_the_client_is_told_its_environment_and_release(configured, monkeypatch):
+    seen = {}
+
+    class Recorder:
+        def __init__(self, **kwargs):
+            seen.update(kwargs)
+
+    langfuse = pytest.importorskip("langfuse")
+    monkeypatch.setattr(langfuse, "Langfuse", Recorder)
+    monkeypatch.setattr(get_settings(), "langfuse_environment", "production")
+    assert tracing.client() is not None
+    from carbon_r import __version__
+
+    assert seen["environment"] == "production"
+    assert seen["release"] == __version__
+
+
+def test_session_scope_is_a_no_op_when_tracing_is_off():
+    with tracing.session_scope("sess_1"):
+        pass
+
+
+def test_mcp_tool_calls_are_traced_when_tracing_is_on(monkeypatch):
+    from carbon_r.mcp_server import McpToolkit
+
+    lf = FakeLangfuse()
+    monkeypatch.setattr(tracing, "client", lambda: lf)
+    monkeypatch.setattr(
+        tracing, "session_scope", lambda _id: __import__("contextlib").nullcontext()
+    )
+    result = McpToolkit().call("no_such_tool", {})
+    assert result.status == "error"
+    assert [s["name"] for s in lf.spans] == ["no_such_tool"]
+
+
+def test_the_app_flushes_tracing_when_it_stops(monkeypatch):
+    from fastapi.testclient import TestClient
+
+    from carbon_r.main import app
+
+    flushed = []
+    monkeypatch.setattr(tracing, "flush", lambda: flushed.append(True))
+    with TestClient(app):
+        assert flushed == []
+    assert flushed == [True]
+
+
+@pytest.mark.parametrize("name", ["LANGFUSE_HOST", "LANGFUSE_BASE_URL"])
+def test_the_host_can_be_given_under_either_of_langfuses_names(monkeypatch, name):
+    from carbon_r.config import Settings
+
+    monkeypatch.delenv("LANGFUSE_HOST", raising=False)
+    monkeypatch.delenv("LANGFUSE_BASE_URL", raising=False)
+    monkeypatch.setenv(name, "https://langfuse.invalid")
+    assert Settings(_env_file=None).langfuse_host == "https://langfuse.invalid"
+
+
+def test_a_model_call_is_named_only_when_tracing_is_on(monkeypatch):
+    monkeypatch.setattr(tracing, "client", lambda: None)
+    assert tracing.generation_name("decide-next-step") == {}
+    monkeypatch.setattr(tracing, "client", lambda: object())
+    assert tracing.generation_name("decide-next-step") == {"name": "decide-next-step"}

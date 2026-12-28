@@ -174,9 +174,9 @@ All from this branch, 21 Dec 2026, on a laptop with no database and no keys:
    search say nothing is ingested, and spend-based Scope 3 has no categories.
 3. ~~Not tried in Claude Desktop.~~ **Tried once by hand, 28 Dec 2026** (see "Claude Desktop, one
    manual session" below).
-4. **Langfuse never connected to a real project.** The wrappers are tested against a fake
-   client; the real client's behaviour (the OpenAI instrumentation, the mask hook, flushing at
-   shutdown) is unobserved. `tracing.flush()` exists but nothing calls it at shutdown yet.
+4. ~~Langfuse never connected to a real project.~~ **Connected and read back, 28 Dec 2026** (see
+   "Tracing audit" below), on the `development` environment. The hosted app's tracing is not
+   yet observed: it needs the three Langfuse values set in Render and a redeploy.
 5. **No cost or latency numbers**, and dollar cost needs a verified price first (above).
 6. **No tag.** `v0.3-tier3` waits for Block 3.
 7. **The leak check failed on the new `uv.lock` lines, and is cleared (23 Dec 2026).** Five short
@@ -191,7 +191,8 @@ All from this branch, 21 Dec 2026, on a laptop with no database and no keys:
 
 - The MCP transport does not run the answer audit (above).
 - Rate-limit state and sessions are lost on restart, and a second instance would break both.
-- MCP calls are not traced: each would be a separate trace with no run around it.
+- An MCP call is its own trace (no run around it), grouped with its connection's other calls by
+  session id. Content is masked there too.
 
 ## Claude Desktop, one manual session (28 Dec 2026)
 
@@ -221,6 +222,53 @@ model's reply over this transport, so each figure was compared with the tool res
    demand, and one call was made before that; the server returned `error` naming the three
    missing fields, and the client loaded the schema and called again. The server handled it
    correctly; this is the client's behaviour.
+
+## Tracing audit (28 Dec 2026)
+
+Checked `tracing.py` against the Langfuse skill's baseline and the best-practices page read that
+day. Offline only: no keys, so no trace was sent and none was read back.
+
+Changed: the host may be given as `LANGFUSE_HOST` or Langfuse's current `LANGFUSE_BASE_URL`;
+the agent loop's model call is named `decide-next-step` (the default was `OpenAI-generation` for
+every call); names are verb-first and carry no per-run value (`run-agent`, and the tool's own name
+in place of `tool:<name>`); lookups and searches are typed `retriever`, the rest `tool`;
+`environment` (`LANGFUSE_ENVIRONMENT`) and `release` (the package version) are set on the
+client; tracing is flushed when the server stops and when the MCP process exits; MCP tool calls
+are traced. **The Dockerfile did not install the `tracing` extra, so a deployed image could
+never have traced; it does now.**
+
+Kept on purpose: inputs and outputs are masked by default (rule: a trace is a third-party copy
+of a customer's bill), which departs from the page's advice to give the root observation a
+readable input and output. Switch `LANGFUSE_CAPTURE_CONTENT` on only where the data is
+synthetic. Not done: `user_id` (the app has no accounts), prompt linking (prompts are not in
+Langfuse), thinking capture (the model's reasoning is not requested).
+
+**Read back from Langfuse** (one request through the app's own route, run twice, `development`
+environment, read with `@langfuse/cli api observations list`; the older traces endpoint now
+answers 410). One trace of 7 observations, session set, release set, nested as intended:
+
+```
+AGENT      run-agent
+  GENERATION decide-next-step         model + input/output/total tokens
+  RETRIEVER  lookup_emission_factor
+  RETRIEVER  search_methodology
+    EMBEDDING  OpenAI-embedding       model + tokens
+    GENERATION OpenAI-generation      the relevance judge, model + tokens
+  GENERATION decide-next-step
+```
+
+Every input and output read `[content not captured]`: the mask works against the real client.
+The app's shutdown flush delivered the spans.
+
+**Found by doing it.** With real keys in `.env`, the test suite opened a live client (two tests
+failed, and any test that ran the agent could have sent a trace to the project). `conftest.py`
+now blanks the Langfuse settings for every test.
+
+**Langfuse prices generations itself** (`costDetails`) from its own model-price table. That
+table is unverified here, so those dollar figures are not quoted anywhere: rule 5 still applies
+to a price.
+
+Not done: names for the other model calls (the judge, extraction), still `OpenAI-generation`.
 
 ## After the merge with Block 3
 
