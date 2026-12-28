@@ -448,6 +448,13 @@
       "reason": "The block record, in commit a4a0e03 only, listed the five digit runs from uv.lock hashes that it was recording as coincidences; the working-tree text no longer lists them. Equals a peer figure by coincidence, is not one",
       "reviewed_by": "Lin Xiang Hong",
       "reviewed_on": "2026-12-23"
+    },
+    {
+      "path": "docs/SOURCES.md",
+      "figure": "0.02",
+      "reason": "text-embedding-3-small price, USD per 1M tokens, from OpenAI's model page (read 2026-12-29)",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-29"
     }
   ]
 }
