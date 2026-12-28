@@ -31,7 +31,7 @@ Source texts are stored only in the private database: the Supabase public API is
 | 17 | [Straits Times Index constituents](https://www.sgx.com/indices/products/sti) | SGX | That the 12 peer companies are STI constituents | 2026-11-10 | **verified from primary** (all 12 listed) |
 | 18 | [Supply Chain GHG Emission Factors v1.3 by NAICS-6](https://doi.org/10.23719/1531143) (CO2e file) | US EPA ORD | Spend-based Scope 3 factors (`jurisdiction='US'`) | 2026-12-14 | **verified from primary** (file and documentation read; values not yet loaded) |
 | 19 | [Frankfurter exchange-rate API](https://frankfurter.dev) (ECB reference rates, `providers=ecb`) | Frankfurter (rates: European Central Bank) | `convert_currency`: spend-date SGD to USD | 2026-12-15 | **verified from primary: Frankfurter's licence page and the ECB's own disclaimer and copyright page read (2026-12-21)** |
-| 20 | [2017 NAICS Index File](https://www.census.gov/naics/) (`2017_NAICS_Index_File.xlsx`) | US Census Bureau | Category suggestion for spend-based Scope 3: plain-language terms mapped to 2017 NAICS codes | 2026-12-17 | **file read; the Census Bureau's own public-use statement read (2026-12-21); the NAICS downloadable-files page seen (2026-12-29): no usage note on the part captured** |
+| 20 | [2017 NAICS Index File](https://www.census.gov/naics/) (`2017_NAICS_Index_File.xlsx`) | US Census Bureau | Category suggestion for spend-based Scope 3: plain-language terms mapped to 2017 NAICS codes | 2026-12-17 | **file read; the Census Bureau's own public-use statement read (2026-12-21); the NAICS downloadable-files page seen top to bottom (2026-12-29): no usage note on it** |
 | 21 | OpenAI API pricing: [pricing page](https://developers.openai.com/api/docs/pricing?latest-pricing-expanded=true) (`gpt-5.4-mini`) and [`text-embedding-3-small` model page](https://developers.openai.com/api/docs/models/text-embedding-3-small) | OpenAI | Cost per run in the README: tokens recorded by the runs times these prices | 2026-12-29 | **verified from primary: both pages read as screenshots (2026-12-29); standard speed, short context, per 1M tokens. The table lists `gpt-5.4-mini` without the date suffix of the model run (`-2026-03-17`); the same price is assumed** |
 
 ---
@@ -541,19 +541,22 @@ statement written for this file. It is not a named licence. The saved PDF shows 
 section headings, not the example citations under them (for instance "Data Files and Geographic
 Products from Census.gov"), so the exact example format was not seen. Whether the NAICS page the
 file came from carries its own note: see the next paragraph. The status is therefore: **verified
-from primary for the Bureau's public-use statement; the NAICS downloadable-files page seen, with
-no usage note in the part captured.** No required
-wording beyond citing the source was found, and no restriction on this use was stated. **2026-12-29: the NAICS page itself was looked at.** A browser capture of
-`census.gov/naics/?48967` ("Downloadable Files", saved as
-`data/raw/census_naics_downloadable_files_page_2026-12-29.png`, git-ignored; page footer reads
-"Last Revised: 12/29/2026") shows the lower part of the page: the file lists by year (2022, 2017,
-2012, 2007, 2002), the 2022 NAICS Manual, Reference Files and Announcements boxes, a "Contact Us"
-block (naics@census.gov), a note on PDF and Excel formats and on links to non-government sites,
-and the site footer (Information Quality, Data Protection and Privacy Policy, and others). **No
-licence, copyright, usage or citation note appears in what was captured.** Not seen: the top of the
-page above the file tables, and the 2017 "NAICS Index File" row itself (cut off at the top of the
-capture). A capture of the 2017 sector page (`census.gov/naics/?58967?yearbck=2017`) also shows
-no such note. So nothing on these pages adds to or restricts what the public-use statement says.
+from primary for the Bureau's public-use statement; the NAICS downloadable-files page seen top to
+bottom, with no usage note on it.** No required
+wording beyond citing the source was found, and no restriction on this use was stated. **2026-12-29: the NAICS page itself was looked at.** Two browser captures of
+`census.gov/naics/?48967` ("Downloadable Files"; saved as
+`data/raw/census_naics_downloadable_files_page_top_2026-12-29.png` and
+`..._bottom_2026-12-29.png`, git-ignored; the footer reads "Last Revised: 12/29/2026") overlap and
+together cover the page from the header to the footer. They show: the file lists by year (2022,
+2017, 2012, 2007, 2002), among them "2017 NAICS Index File [XLSX, 498KB]"; the 2022 NAICS Manual,
+Reference Files and Announcements boxes; a "Contact Us" block (naics@census.gov); a note on PDF and
+Excel formats and on links to non-government sites; and the site footer (Information Quality, Data
+Protection and Privacy Policy, and others). **No licence, copyright, usage or citation note appears
+anywhere on the page.** (The local file is 509,235 bytes, which is 498KB in the page's rounding of
+1,024-byte units; that is consistent with the page's file, not proof it is the same one.) A capture
+of the 2017 sector page (`census.gov/naics/?58967?yearbck=2017`) shows no such note either. So
+nothing on the NAICS pages adds to or restricts what the public-use statement says. What was not
+read: any page behind the footer links.
 The terms are classification labels, not numeric or regulatory values; nothing from
 the file reaches a figure except by pointing at a category whose factor comes from section 18.
 
