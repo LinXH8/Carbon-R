@@ -32,6 +32,7 @@ Source texts are stored only in the private database: the Supabase public API is
 | 18 | [Supply Chain GHG Emission Factors v1.3 by NAICS-6](https://doi.org/10.23719/1531143) (CO2e file) | US EPA ORD | Spend-based Scope 3 factors (`jurisdiction='US'`) | 2026-12-14 | **verified from primary** (file and documentation read; values not yet loaded) |
 | 19 | [Frankfurter exchange-rate API](https://frankfurter.dev) (ECB reference rates, `providers=ecb`) | Frankfurter (rates: European Central Bank) | `convert_currency`: spend-date SGD to USD | 2026-12-15 | **verified from primary: Frankfurter's licence page and the ECB's own disclaimer and copyright page read (2026-12-21)** |
 | 20 | [2017 NAICS Index File](https://www.census.gov/naics/) (`2017_NAICS_Index_File.xlsx`) | US Census Bureau | Category suggestion for spend-based Scope 3: plain-language terms mapped to 2017 NAICS codes | 2026-12-17 | **file read; the Census Bureau's own public-use statement read (2026-12-21); the NAICS page's own note not seen** |
+| 21 | OpenAI API pricing: [pricing page](https://developers.openai.com/api/docs/pricing?latest-pricing-expanded=true) (`gpt-5.4-mini`) and [`text-embedding-3-small` model page](https://developers.openai.com/api/docs/models/text-embedding-3-small) | OpenAI | Cost per run in the README: tokens recorded by the runs times these prices | 2026-12-29 | **verified from primary: both pages read as screenshots (2026-12-29); standard speed, short context, per 1M tokens. The table lists `gpt-5.4-mini` without the date suffix of the model run (`-2026-03-17`); the same price is assumed** |
 
 ---
 
@@ -704,3 +705,18 @@ rate is applied to anything. It must still be read from IRAS before any claim is
 the invoice layout is realistic.
 
 Described, with what the page shows, in [QUIRKS.md](synthgen/QUIRKS.md) under `usd_invoice`.
+
+
+## 21. OpenAI API pricing — read from the publisher's pages
+
+Read on 29 Dec 2026 from the screenshots kept in git-ignored `data/raw/pricing/`
+(`openai_pricing_text-models_standard_2026-12-29.png`,
+`openai_pricing_text-embedding-3-small_2026-12-29.png`). Prices are USD per 1M tokens.
+
+| Model | Input | Cached input | Output |
+|---|---|---|---|
+| `gpt-5.4-mini` (standard speed, short context) | $0.75 | $0.075 | $4.50 |
+| `text-embedding-3-small` (batch price off) | $0.02 | n/a | n/a |
+
+Prices change. A cost figure in the README says which date's prices it used, and Langfuse's own
+price table is not used for any figure quoted (it is unverified here).
