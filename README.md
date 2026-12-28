@@ -75,6 +75,33 @@ layout — and is kept for the record rather than as a current description.
 The MCP server, the deployment and the rate limits are recorded in
 [TIER3_BLOCK4.md](docs/blocks/TIER3_BLOCK4.md).
 
+## Why this project
+
+A small business asked for its emissions by a customer or a lender gets a spreadsheet and a
+factor copied from somewhere. The figure cannot be checked, and a language model that is asked
+for it will give a confident one that is also unchecked. Carbon R is an attempt to build the
+other thing: a figure that can be re-derived by hand from the document it came from, with the
+factor's publisher, year and page beside it, and an eval that says how often the reading of the
+document is wrong. The test set is synthetic, so the accuracy numbers below measure the system
+on documents whose answers are known, not on the bills a business will actually upload.
+
+## Where I used retrieval, and where I deliberately did not
+
+| Question | Method | Why |
+|---|---|---|
+| What is the emission factor for this fuel, in this unit, in this year? | **Exact SQL** on `category`, `unit`, `year` | A factor is a value, not a passage. The nearest embedding to "diesel 2020" can be diesel 2021, and a near miss that looks right is the worst failure here. A missing factor is a `no_results`, never a neighbour. |
+| What does the GHG Protocol say about X? | **Similarity search** (`search_methodology`), then a judge, then verbatim quotes | The standards are prose and the questions are phrased by people, so meaning matters more than keywords. The judging model must quote the passages, and a quote that is not found verbatim in them is dropped. |
+| How do peers draw boundaries or set targets? | **Hybrid search** (vector and keyword, fused), filtered by company and year | Reports are long and use different words for the same idea. Quotes only, never figures. |
+| What did a peer report for a given scope? | **Exact SQL** over hand-verified rows | A figure read through a PDF text layer can be garbled. Only rows checked against the printed page are used. |
+| Which EPA category does "office furniture" belong to? | **Similarity search** to propose up to five candidates, a model to rank them, **the user to choose**, then exact SQL | Matching words to a category is a retrieval problem. The value is still fetched by exact SQL, and nothing reaches a total unchosen. |
+| What is 6 × 50 kg × a factor? | **Neither**: plain Python in `calculate_emissions` | Arithmetic is not something to retrieve or to ask a model for. |
+
+The rule behind the table: retrieval may find a passage or propose a category, and it may not
+supply a number. Methodology retrieval is scored on 48 questions written from the standards
+(on the test split the right page was in the top 5 passages for 14 of 18 answerable
+questions), and the measured limits are in [Methodology
+retrieval](#methodology-retrieval-tier-2-block-4).
+
 ## What works today, and what it measures
 
 Ten tools, each returning `{status, data, message}`:
