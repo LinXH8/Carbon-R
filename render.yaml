@@ -3,7 +3,9 @@
 #
 # Single instance, on purpose: sessions are in memory (agent/session.py) and so is the rate
 # limiter (ratelimit.py). A second instance would split a conversation across two processes.
-# A paid plan, on purpose: a free web service sleeps when idle, and sleeping loses every session.
+# The free plan, chosen to cost nothing: a free web service sleeps when idle and wakes slowly on
+# the next request, and every sleep loses every session (they are in memory). Fine for a demo;
+# a service people rely on needs a plan that stays up.
 #
 # The database is the existing Supabase project, not a Render database. Every secret is
 # `sync: false`: it is set in the Render dashboard and never written here.
@@ -13,8 +15,7 @@ services:
     name: carbon-r
     runtime: docker
     dockerfilePath: ./Dockerfile
-    plan: starter
-    numInstances: 1
+    plan: free
     healthCheckPath: /health
     autoDeploy: false
     envVars:

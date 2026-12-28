@@ -123,8 +123,9 @@ cost was not priced.
 
 ### Deployment on Render, as a Blueprint
 
-One Docker web service from the existing `Dockerfile`, one instance, a paid plan (a free service
-sleeps, and sleeping loses every session), `/health` as the check, secrets `sync: false`. No
+One Docker web service from the existing `Dockerfile`, one instance, the free plan (changed from a
+paid plan on 28 Dec 2026 to cost nothing: a free service sleeps when idle and loses every
+session, which a demo can accept), `/health` as the check, secrets `sync: false`. No
 persistent disk: the image runs as a non-root user and a mounted disk's ownership is a known
 trap, uploads belong to sessions that do not survive a restart anyway, and so the cost of
 skipping it is nothing the app promises. The database stays the Supabase project the migrations

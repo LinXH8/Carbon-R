@@ -933,9 +933,10 @@ unchecked.
 
 ### Deploying
 
-`render.yaml` is a Render Blueprint: one Docker web service on a paid plan, one instance, with
+`render.yaml` is a Render Blueprint: one Docker web service on Render's free plan, one instance, with
 `/health` as the health check. Sessions and the rate limiter are in memory, so it must stay one
-instance, and a plan that sleeps when idle would lose every session. Set `DATABASE_URL`,
+instance. The free plan sleeps when idle, wakes slowly on the next request, and loses every
+session each time, which is acceptable for a demo and not for a service people rely on. Set `DATABASE_URL`,
 `OPENAI_API_KEY`, `OPENAI_MODEL` and `OPENAI_EMBEDDING_MODEL` in the Render dashboard; none of
 them is in the file.
 
