@@ -166,9 +166,11 @@ All from this branch, 21 Dec 2026, on a laptop with no database and no keys:
 1. **Deployed on Render's free plan (28 Dec 2026); see "Rate limit behind Render" below.** `PORT=8000`
    routes correctly (health, `/` and `/app` answer). The `TRUSTED_PROXY_HOPS=1` assumption was
    **wrong**.
-2. **Hosted data not loaded.** `make seed-epa embed-epa embed-index ingest-methodology
-   ingest-peer` has to be run once against the hosted database; until then methodology and peer
-   search say nothing is ingested, and spend-based Scope 3 has no categories.
+2. ~~Hosted data not loaded.~~ **Already loaded (checked 28 Dec 2026).** The five loaders were
+   run against the database `DATABASE_URL` names and changed nothing (1,016 EPA rows, 19,723
+   index terms, 768 methodology chunks, 2,884 peer chunks, 0 embedding tokens). The hosted app
+   answered a methodology question with verbatim quotes and a spend question with five
+   candidate categories.
 3. ~~Not tried in Claude Desktop.~~ **Tried once by hand, 28 Dec 2026** (see "Claude Desktop, one
    manual session" below).
 4. ~~Langfuse never connected to a real project.~~ **Connected and read back, 28 Dec 2026** (see
@@ -292,7 +294,16 @@ now blanks the Langfuse settings for every test.
 table is unverified here, so those dollar figures are not quoted anywhere: rule 5 still applies
 to a price.
 
-Not done: names for the other model calls (the judge, extraction), still `OpenAI-generation`.
+Every other model call is now named too (`extract-fields`, `judge-answerability`,
+`match-category`, `rank-categories`, and `embed` for the embedder), and the limiter logs one
+warning when `X-Forwarded-For` has fewer entries than `TRUSTED_PROXY_HOPS`.
+
+Read back from the `production` environment after the redeploy (28 Dec 2026): one `/chat`
+methodology question gave `run-agent` > `decide-next-step`, the `search_methodology` retriever
+(with `embed` and `judge-answerability` inside it), then a second `decide-next-step`. The
+generations carry token counts (for example the judge: 2,476 in, 110 out); content reads
+`[content not captured]`, as intended with `LANGFUSE_CAPTURE_CONTENT` unset on Render. A trace
+from before the redeploy still shows `OpenAI-generation`, which is the old naming.
 
 ## After the merge with Block 3
 
