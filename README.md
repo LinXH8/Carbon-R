@@ -1016,6 +1016,13 @@ its own trace, grouped by connection. `LANGFUSE_HOST` may also be given as `LANG
 release is the package version. Inputs and outputs are not sent unless
 `LANGFUSE_CAPTURE_CONTENT=true`.
 
+![One agent run in Langfuse: run-agent, two decide-next-step generations, the emission-factor lookup and the methodology search with its embedding and judge calls](docs/images/langfuse-trace.png)
+
+One run of a local session with content capture on (synthetic question, no customer data): the tree
+is the agent run, its model calls and its tool calls. The dollar amounts Langfuse shows come from
+its own price table and are not used anywhere in this README; the cost figures here are computed
+from OpenAI's published prices ([SOURCES.md](docs/SOURCES.md), row 21).
+
 ### Generating documents and scoring them
 
 ```bash
