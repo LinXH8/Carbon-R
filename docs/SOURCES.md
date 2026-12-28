@@ -22,7 +22,7 @@ Source texts are stored only in the private database: the Supabase public API is
 | 8 | Singapore postal sector ↔ area mapping (first two digits) | — | Constraining `synthgen` addresses | 2026-10-16 | **secondary only — VERIFY** |
 | 9 | [UK GHG Conversion Factors 2026](https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026) | DESNZ | Scope 1 LPG, diesel, petrol factors | 2026-10-18 | **verified from primary** |
 | 10 | [UK GHG Conversion Factors 2025](https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025) | DESNZ | Scope 1 factors, prior publication year | 2026-10-18 | **verified from primary** |
-| 11 | Whether Singapore pump fuel is blended with biofuel (NEA specification) | — | Mineral vs average-blend DESNZ rows | — | **assumption — VERIFY** |
+| 11 | Whether Singapore pump fuel is blended with biofuel ([NEA news release, 24 Jul 2018](https://www.nea.gov.sg/media/news/news/index/singapore-to-introduce-limits-on-additives-in-petrol-and-diesel); Environmental Protection and Management (Vehicular Emissions) Regulations, Part IIIA) | NEA; Singapore Statutes Online | Mineral vs average-blend DESNZ rows | 2026-12-29 | **partly verified from primary; the assumption stays** (see section 9: the Eighth Schedule read, version current at 29 Dec 2026: FAME capped at 7 vol% in diesel, so pump diesel may be B0 to B7; the regulations contain no blending requirement; the fuel actually sold is not established) |
 | 12 | GST treatment of Singapore pump prices and fuel-card statements | — | `synthgen` fuel-card money lines | — | **secondary only — VERIFY** |
 | 13 | Common Singapore LPG cylinder sizes and pricing basis | — | `synthgen` LPG invoice shape | — | **secondary only — VERIFY** |
 | 14 | How Singapore bills show credits, balances brought forward and GST-inclusive headlines; LPG per-delivery billing | — | `synthgen` v1 quirk shapes | — | **not claimed — fictional** |
@@ -640,8 +640,26 @@ biofuel content.
 > content in pump petrol and diesel since 1 July 2019, so the mineral rows are the closer
 > match for Singapore pump fuel.
 
-**This is a documented assumption, not a verified fact: NEA's own fuel specification has
-not been read.** It is row 11 in the table above and must not be presented as established.
+**This is still a documented assumption, though it is now checked against the primary text
+(29 Dec 2026).** Read from Singapore Statutes Online, the Environmental Protection and Management
+(Vehicular Emissions) Regulations, "Current version as at 29 Dec 2026", 49 pages (saved as
+`data/raw/sso_vehicular_emissions_regulations_2026-12-29.pdf`, git-ignored). Regulation 11A:
+every vehicle driven in Singapore "must only use diesel or petrol that conforms to the standards
+... specified in the Eighth Schedule"; 11B makes selling non-conforming fuel an offence.
+**Eighth Schedule, Part 1 (diesel):** fatty acid methyl esters content, max 7 vol%; sulphur 10 ppm;
+the FAME must meet BS EN 14214:2012 Table 1. **Part 2 (petrol):** oxygen content, max 3.7 wt%;
+oxygenates (ethers of 5 or more carbons), max 22 vol%; methanol, max 3 vol%; manganese 0.002 g/L;
+phosphorus 0. Both parts date from S 322/2019, in force 1 July 2019. NEA's release of 24 July 2018
+(archived page) gives the same FAME, methanol and manganese caps. **What this establishes:** the
+law sets **limits, not a requirement**. The 49 pages contain no word on a biofuel, ethanol,
+biodiesel or blending obligation (the only hit for any of those is the methanol cap). **What it does
+not establish:** which fuel is actually sold. Pump diesel may carry up to 7 vol% FAME, so "100%
+mineral" is not proven; petrol's 3.7 wt% oxygen limit leaves room for an ethanol blend, and the
+schedule never says whether one is sold. Only these regulations were read, not every Singapore
+law, so "no mandate" is limited to them. A secondary model answer that also claimed an "E10
+ceiling" and a renewable-diesel product at one retailer is a lead only: the 3.7% limit is in the
+schedule, the E10 reading of it is that answer's own, and the product is unread. It is row 11 in
+the table above and must not be presented as established.
 Choosing the blend would additionally pull in DESNZ's `Outside of scopes` requirement to
 report the biogenic portion separately — an obligation attached to a blend these documents
 do not claim to contain.
