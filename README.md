@@ -710,6 +710,29 @@ The saved report is an audit record: the app has no accounts, so a report cannot
 later and the PDF is the copy the user keeps. Criteria, decisions and limits are in
 [TIER3_BLOCK3.md](docs/blocks/TIER3_BLOCK3.md).
 
+### Cost and latency of one report session (29 Dec 2026)
+
+One session of the report flow (`scripts/flow_report.py`'s request: three synthetic documents, one
+electricity bill, one LPG invoice and one fuel-card statement, then "calculate, build the report
+and draft the questionnaire"), run **3 times** against the real model, `gpt-5.4-mini-2026-03-17`.
+Each run made 12 model calls (6 agent turns, and a classification and a reading for each of the 3
+documents) and no embedding call. Token counts are those the API reports.
+
+| Run | Input tokens (of which cached) | Output tokens | Wall time | Cost |
+|---|---|---|---|---|
+| 1 | 83,057 (47,488) | 2,017 | 46.3 s | $0.039 |
+| 2 | 82,822 (61,696) | 2,230 | 49.2 s | $0.031 |
+| 3 | 82,949 (67,456) | 2,133 | 45.8 s | $0.026 |
+
+Cost is computed from OpenAI's published prices ($0.75 per 1M uncached input tokens, $0.075 cached,
+$4.50 output; read from the publisher's page on 29 Dec 2026, see [SOURCES.md](docs/SOURCES.md) row
+21), treating the cached tokens as part of the input count. The spread comes from how much of the
+prompt OpenAI served from its cache, which differed between runs. Three runs of one session shape
+over synthetic documents is a small sample: it is a rough size of the cost, about 3 to 4 US cents
+for this session, not a per-document price, and a different mix of documents or a longer
+conversation will differ. These runs were not traced and used the local app, so network time to a
+hosted copy is not included.
+
 ### What CI runs, and what it does not
 
 CI runs lint and the offline tests — the chunker on hand-written text fixtures, the refusal

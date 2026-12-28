@@ -312,3 +312,18 @@ Expect conflicts only in `pyproject.toml`, `uv.lock` (regenerate with `uv lock`)
 registry test covers a tool added to `ARG_MODELS`, but not Block 3's wiring, so run
 `McpToolkit.tools()` once and read it), re-run the offline suite, deploy, measure cost and
 latency over the agent cases that include the questionnaire, and tag.
+
+## Cost and latency, measured (29 Dec 2026)
+
+Method: a throwaway script (not committed) patched the OpenAI SDK to record each call's reported
+usage and wall time, then ran the `flow_report.py` session (elec_001, lpg_001, fuel_001 of
+`makan_mates_2025`, report plus questionnaire) three times with tracing off. The README table has
+the counts. Prices are the ones in SOURCES row 21; Langfuse's own price table was not used.
+
+Findings: 12 calls per session (6 agent turns, plus a classification and a reading per document,
+so extraction is two calls per document); uploads make no model call; cached input ranged
+47,488 to 67,456 of about 83,000 tokens, which moves the cost between $0.026 and $0.039. Assumption:
+the API's `input_tokens` includes the cached ones (the usage detail lists them as a part of it).
+Not measured: a spend-matching or peer-search session (they add embedding and judge calls), and a
+hosted run.
+
