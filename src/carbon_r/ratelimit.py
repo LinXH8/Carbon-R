@@ -165,6 +165,7 @@ class RateLimitMiddleware:
         self.debug = debug
         self.limiter = limiter
         self.trusted_hops = trusted_hops
+        self._warned_short = False
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         if (
@@ -177,6 +178,20 @@ class RateLimitMiddleware:
 
         peer = scope["client"][0] if scope.get("client") else None
         key = client_key(Headers(scope=scope), peer, self.trusted_hops)
+        if self.trusted_hops > 0 and not self._warned_short:
+            entries = [
+                p for p in Headers(scope=scope).get("x-forwarded-for", "").split(",") if p.strip()
+            ]
+            if len(entries) < self.trusted_hops:
+                # Once per process: a setting larger than the real proxy chain means every
+                # visitor shares the peer's window, and nothing else would say so.
+                self._warned_short = True
+                log.warning(
+                    "X-Forwarded-For has %d entries but TRUSTED_PROXY_HOPS=%d; keying on the "
+                    "socket peer. If the app is behind a proxy, the setting is too high.",
+                    len(entries),
+                    self.trusted_hops,
+                )
         if self.debug:
             log.info("client %s", describe_client(Headers(scope=scope), peer, self.trusted_hops))
         decision = self.limiter.check(key, scope["path"])

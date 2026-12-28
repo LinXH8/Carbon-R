@@ -85,6 +85,7 @@ from carbon_r.models.extraction_lpg import (
     normalise_lpg,
 )
 from carbon_r.tools.base import ToolResult, error, no_results, ok
+from carbon_r.tracing import generation_name
 
 CLASSIFY_INSTRUCTION = """Say what kind of document this page is. Do not transcribe it.
 
@@ -381,6 +382,7 @@ def _parse(
             }
         ],
         text_format=schema,
+        **generation_name("extract-fields"),
     )
     if usage is not None and getattr(response, "usage", None) is not None:
         usage.append(response.usage.model_dump())

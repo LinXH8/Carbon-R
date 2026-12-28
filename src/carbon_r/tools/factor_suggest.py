@@ -46,6 +46,7 @@ from carbon_r.db import DatabaseNotConfiguredError, connect
 from carbon_r.rag.embed import EmbeddingNotConfiguredError, configured_model, to_pgvector
 from carbon_r.tools.base import ToolResult, error, no_results, ok
 from carbon_r.tools.factors import lookup_emission_factor
+from carbon_r.tracing import generation_name
 
 TOP_K = 10
 SUGGESTIONS_SHOWN = 5
@@ -201,6 +202,7 @@ def openai_ranker(usage: list[dict] | None = None) -> Ranker:
             model=settings.openai_model,
             input=JUDGE_INSTRUCTION.format(description=description, candidates=listing),
             text_format=CategoryRanking,
+            **generation_name("rank-categories"),
         )
         if usage is not None and getattr(response, "usage", None) is not None:
             usage.append(response.usage.model_dump())

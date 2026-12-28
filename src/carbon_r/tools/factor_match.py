@@ -45,6 +45,7 @@ from carbon_r.db import DatabaseNotConfiguredError, connect
 from carbon_r.rag.embed import EmbeddingNotConfiguredError, configured_model, to_pgvector
 from carbon_r.tools.base import ToolResult, error, no_results, ok
 from carbon_r.tools.factors import lookup_emission_factor
+from carbon_r.tracing import generation_name
 
 # Candidates shown to the judge. 10, not 5: on dev the author's label was among the top 5 for
 # 15 of 24 categorisable items and among the top 10 for 20.
@@ -256,6 +257,7 @@ def openai_judge(usage: list[dict] | None = None) -> Judge:
             model=settings.openai_model,
             input=JUDGE_INSTRUCTION.format(description=description, candidates=listing),
             text_format=CategoryChoice,
+            **generation_name("match-category"),
         )
         if usage is not None and getattr(response, "usage", None) is not None:
             usage.append(response.usage.model_dump())

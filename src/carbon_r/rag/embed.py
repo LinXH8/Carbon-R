@@ -12,6 +12,7 @@ from collections.abc import Callable, Sequence
 
 from carbon_r.config import get_settings
 from carbon_r.llm import openai_client
+from carbon_r.tracing import generation_name
 
 # The width of `document_chunks.embedding`. A model returning anything else is refused
 # rather than truncated or padded.
@@ -49,7 +50,9 @@ def openai_embedder(model: str | None = None, usage: list[dict] | None = None) -
         vectors: list[list[float]] = []
         for start in range(0, len(texts), BATCH_SIZE):
             batch = list(texts[start : start + BATCH_SIZE])
-            response = client.embeddings.create(model=model, input=batch)
+            response = client.embeddings.create(
+                model=model, input=batch, **generation_name("embed")
+            )
             if usage is not None and getattr(response, "usage", None) is not None:
                 usage.append(response.usage.model_dump())
             ordered = sorted(response.data, key=lambda item: item.index)

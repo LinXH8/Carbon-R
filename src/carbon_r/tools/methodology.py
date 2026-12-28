@@ -40,6 +40,7 @@ from carbon_r.db import DatabaseNotConfiguredError, connect
 from carbon_r.rag.chunking import CHUNKER_VERSION, normalise
 from carbon_r.rag.embed import EmbeddingNotConfiguredError, configured_model, to_pgvector
 from carbon_r.tools.base import ToolResult, error, no_results, ok
+from carbon_r.tracing import generation_name
 
 # Passages retrieved per question.
 TOP_K = 5
@@ -300,6 +301,7 @@ def openai_judge(usage: list[dict] | None = None, corpus: str = METHODOLOGY_CORP
             model=settings.openai_model,
             input=JUDGE_INSTRUCTION.format(corpus=corpus, question=question, passages=listing),
             text_format=AnswerabilityJudgement,
+            **generation_name("judge-answerability"),
         )
         if usage is not None and getattr(response, "usage", None) is not None:
             usage.append(response.usage.model_dump())

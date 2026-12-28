@@ -248,3 +248,20 @@ def test_a_debug_line_masks_every_address_and_shows_the_key():
     assert "xff_entries=3" in line
     assert "key=203.0.113.x" in line
     assert "77" not in line and "198.51.100.5" not in line
+
+
+def test_a_header_shorter_than_the_trusted_hops_is_warned_about_once(caplog):
+    client = app_with(RateLimiter(per_minute=0, daily_model_calls=0), hops=3)
+    with caplog.at_level("WARNING", logger="carbon_r.ratelimit"):
+        client.post("/chat", headers={"x-forwarded-for": "203.0.113.5"})
+        client.post("/chat", headers={"x-forwarded-for": "203.0.113.5"})
+    warnings = [r for r in caplog.records if "TRUSTED_PROXY_HOPS=3" in r.getMessage()]
+    assert len(warnings) == 1
+    assert "203.0.113.5" not in warnings[0].getMessage()
+
+
+def test_a_full_header_is_not_warned_about(caplog):
+    client = app_with(RateLimiter(per_minute=0, daily_model_calls=0), hops=2)
+    with caplog.at_level("WARNING", logger="carbon_r.ratelimit"):
+        client.post("/chat", headers={"x-forwarded-for": "203.0.113.5, 192.0.2.9"})
+    assert not [r for r in caplog.records if "TRUSTED_PROXY_HOPS" in r.getMessage()]
