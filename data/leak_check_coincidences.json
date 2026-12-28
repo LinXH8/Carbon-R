@@ -455,6 +455,13 @@
       "reason": "text-embedding-3-small price, USD per 1M tokens, from OpenAI's model page (read 2026-12-29)",
       "reviewed_by": "Lin Xiang Hong",
       "reviewed_on": "2026-12-29"
+    },
+    {
+      "path": "docs/images/langfuse-trace.png",
+      "figure": "1.9",
+      "reason": "PNG bytes read as text; the characters happen to match, the image holds no figure",
+      "reviewed_by": "Lin Xiang Hong",
+      "reviewed_on": "2026-12-29"
     }
   ]
 }
