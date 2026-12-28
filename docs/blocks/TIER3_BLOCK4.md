@@ -163,12 +163,9 @@ All from this branch, 21 Dec 2026, on a laptop with no database and no keys:
 
 **Open (needs the live app or Block 3):**
 
-1. **Not deployed.** Nothing about Render has been tried. Two things in `render.yaml` are
-   assumptions to check on the first deploy: that `PORT=8000` makes Render route to the
-   entrypoint's port, and that Render's proxy appends the client address as the LAST entry of
-   `X-Forwarded-For` (so `TRUSTED_PROXY_HOPS=1` is right). The second is checked by sending a
-   burst from one machine with two different spoofed first entries and confirming the second
-   still gets a 429.
+1. **Deployed on Render's free plan (28 Dec 2026); see "Rate limit behind Render" below.** `PORT=8000`
+   routes correctly (health, `/` and `/app` answer). The `TRUSTED_PROXY_HOPS=1` assumption was
+   **wrong**.
 2. **Hosted data not loaded.** `make seed-epa embed-epa embed-index ingest-methodology
    ingest-peer` has to be run once against the hosted database; until then methodology and peer
    search say nothing is ingested, and spend-based Scope 3 has no categories.
@@ -193,6 +190,27 @@ All from this branch, 21 Dec 2026, on a laptop with no database and no keys:
 - Rate-limit state and sessions are lost on restart, and a second instance would break both.
 - An MCP call is its own trace (no run around it), grouped with its connection's other calls by
   session id. Content is masked there too.
+
+## Rate limit behind Render (28 Dec 2026)
+
+The first deploy assumed Render appends the client as the last `X-Forwarded-For` entry
+(`TRUSTED_PROXY_HOPS=1`). A burst of 14 uploads, each with a different spoofed address, never
+got a 429; 14 with no header got one only at the 13th; 14 with one repeated spoofed address
+alternated 415, 429, 415, 429. With 2 hops nothing was limited at all.
+
+`RATE_LIMIT_DEBUG=true` (masked addresses in the log) showed why. A plain request arrives with
+three entries, a spoofed one with four, the spoof first:
+
+```
+[ spoofed ]  client | cloudflare edge | render load balancer
+```
+
+The free service is behind Cloudflare as well as Render's own balancer, and both vary from
+request to request (several `172.68.x` and `10.x` addresses), so keying on the last or the
+second-last entry splits one visitor over several windows and shares a window between visitors.
+The visitor is third from the right: `TRUSTED_PROXY_HOPS=3`, and the spoofed entry sits fourth,
+out of reach. The value is specific to this platform's chain: a change of plan or of Render's
+network could change it, so it is re-checked with the debug flag after any such change.
 
 ## Claude Desktop, one manual session (28 Dec 2026)
 

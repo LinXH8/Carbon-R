@@ -30,7 +30,10 @@ services:
         sync: false
       - key: OPENAI_EMBEDDING_MODEL
         sync: false
-      # Render's load balancer appends the client address to X-Forwarded-For: one trusted hop.
+      # On Render the free service sits behind Cloudflare AND Render's own load balancer, so the
+      # header reads  [anything the caller sent] client, cloudflare-edge, render-lb  and the
+      # visitor is third from the right: three trusted hops (read from the app's own logs, 28 Dec
+      # 2026). One hop keys on Render's balancer, two on a Cloudflare edge: neither is the visitor.
       # Tracing is off until all three Langfuse values are set (the image has the SDK).
       - key: LANGFUSE_PUBLIC_KEY
         sync: false
@@ -41,7 +44,7 @@ services:
       - key: LANGFUSE_ENVIRONMENT
         value: production
       - key: TRUSTED_PROXY_HOPS
-        value: "1"
+        value: "3"
       - key: RATE_LIMIT_PER_MINUTE
         value: "10"
       - key: DAILY_MODEL_CALL_CAP
