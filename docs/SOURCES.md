@@ -673,11 +673,41 @@ mineral" is not proven; petrol's 3.7 wt% oxygen limit leaves room for an ethanol
 schedule never says whether one is sold. Only these regulations were read, not every Singapore
 law, so "no mandate" is limited to them. A secondary model answer that also claimed an "E10
 ceiling" and a renewable-diesel product at one retailer is a lead only: the 3.7% limit is in the
-schedule, the E10 reading of it is that answer's own, and the product is unread. It is row 11 in
+schedule, the E10 reading of it is that answer's own, and the product itself is now read, below. It is row 11 in
 the table above and must not be presented as established.
 Choosing the blend would additionally pull in DESNZ's `Outside of scopes` requirement to
 report the biogenic portion separately — an obligation attached to a blend these documents
 do not claim to contain.
+
+**Opt-in renewable diesel exists (read from the publisher's pages, 29 Dec 2026).** Esso's own
+product page (esso.com.sg, no page date shown) says Esso Renewable Diesel R20 "is made with
+minimum 20% renewable content - hydrotreated vegetable oil (HVO) refined from waste oils", that
+"The blend component for the renewable fuels is not made from fatty acid methyl ester (FAME)",
+that it is "available at selected stations islandwide" with Synergy Diesel still sold, and that
+"bulk delivery to your in-yard tank is also available" for commercial users. ExxonMobil's
+newsroom (13 Jan 2025): "In Singapore, we are offering renewable diesel R20 at select Esso service
+stations and to commercial customers." So a user can buy a diesel that is not the mineral row. The
+diesel factor here does not describe it, and a bill that names R20 should not be calculated with
+`fuel_diesel`. Not read: how many stations sell it now (the station network is changing hands).
+Singapore Customs (page "last updated 26 October 2026") licenses companies that make "dutiable
+petroleum products and biodiesel blends"; the page sets no blending requirement and does not
+define a blend.
+
+**How much the blend choice would matter (computed from the two workbooks, 29 Dec 2026).** DESNZ
+also publishes "average biofuel blend" rows. Per litre, kg CO2e, total of the three gases:
+
+| Fuel | Publication | 100% mineral (loaded) | Average blend | Blend lower by |
+|---|---|---|---|---|
+| Diesel | 2025 | 2.66155 | 2.57082 | 3.4% |
+| Diesel | 2026 | 2.66155 | 2.58354 | 2.9% |
+| Petrol | 2025 | 2.33984 | 2.06916 | 11.6% |
+| Petrol | 2026 | 2.35372 | 2.07500 | 11.8% |
+
+So if Singapore pump fuel carried the UK's average biofuel share, the mineral rows would overstate
+by about 3% for diesel and about 12% for petrol. That is the size of the assumption, in the
+direction of a higher figure. It is **not** an estimate for Singapore: the UK average share is
+set by UK rules and was not read here, and what Singapore pump fuel contains is not established.
+The blend rows also come with DESNZ's separate "outside of scopes" biogenic line. Not loaded.
 
 **No back series.** A DESNZ publication is a standalone set for its own publication year,
 not a history. The table therefore holds 2025–2026 and nothing earlier, and an activity
