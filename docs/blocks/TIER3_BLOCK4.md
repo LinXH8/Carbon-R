@@ -3,8 +3,8 @@
 Written for someone who was not there. It records what was built, why it is shaped as it is, and
 what has and has not been checked.
 
-**Status (21 Dec 2026): built and tested offline on branch `tier3-b4-deploy`; not deployed, not
-tried in Claude Desktop, no cost or latency measured.** It was built before Tier 3 Block 3
+**Status (28 Dec 2026): built and tested offline; tried once by hand in Claude Desktop (below);
+not deployed, no cost or latency measured.** It was built before Tier 3 Block 3
 (reports, questionnaire, carbon-tax insight), which another branch is building, so that the
 two can be merged afterwards. Nothing in this record is a measured claim about the live app,
 because there is no live app yet.
@@ -171,7 +171,8 @@ All from this branch, 21 Dec 2026, on a laptop with no database and no keys:
 2. **Hosted data not loaded.** `make seed-epa embed-epa embed-index ingest-methodology
    ingest-peer` has to be run once against the hosted database; until then methodology and peer
    search say nothing is ingested, and spend-based Scope 3 has no categories.
-3. **Not tried in Claude Desktop.** The stdio path was exercised by a script client only.
+3. ~~Not tried in Claude Desktop.~~ **Tried once by hand, 28 Dec 2026** (see "Claude Desktop, one
+   manual session" below).
 4. **Langfuse never connected to a real project.** The wrappers are tested against a fake
    client; the real client's behaviour (the OpenAI instrumentation, the mask hook, flushing at
    shutdown) is unobserved. `tracing.flush()` exists but nothing calls it at shutdown yet.
@@ -190,6 +191,35 @@ All from this branch, 21 Dec 2026, on a laptop with no database and no keys:
 - The MCP transport does not run the answer audit (above).
 - Rate-limit state and sessions are lost on restart, and a second instance would break both.
 - MCP calls are not traced: each would be a separate trace with no run around it.
+
+## Claude Desktop, one manual session (28 Dec 2026)
+
+One person, one session, five prompts, over stdio with the config in the README. **This says what
+happened once, not how often.** It is not an accuracy measurement, and nothing audits the client
+model's reply over this transport, so each figure was compared with the tool result by eye.
+
+- The server connected and `tools/list` returned the agent's tools plus `register_document`.
+- Grid factor for 2024: 0.402 kg CO2/kWh, EMA SES 2025 Table 2.4, no year substituted.
+- Diesel for 2020: `no_results`; the client said so and did not use the 2025 figure.
+- Methodology search: a quotation with document and page.
+- `register_document`, `extract_from_document`, `lookup_emission_factor`,
+  `calculate_emissions` on one synthetic LPG invoice: 6 x 50 kg = 0.3 t x 2939.36095 =
+  881.808 kg CO2e, with the UK-factor and not-assured disclosures.
+- `build_report` and `draft_questionnaire`: a saved report whose total matched the calculation,
+  3 of 8 answers drafted, 5 marked as needing input. The saved test report was deleted afterwards.
+
+**Two things it showed.**
+
+1. **The client could not discover valid factor names.** `lookup_emission_factor` described one
+   example category and unit, so for diesel and LPG the client's model read the factor table
+   through a separate database connector it happened to have. The answers were right, but only
+   because of that connector. The tool description now lists every loaded category and unit
+   pair, and a test compares the list with the loaders' own constants. Re-tried after the
+   change: the client went straight to the tool.
+2. **A first call can arrive with empty arguments.** Claude Desktop loads a tool's schema on
+   demand, and one call was made before that; the server returned `error` naming the three
+   missing fields, and the client loaded the schema and called again. The server handled it
+   correctly; this is the client's behaviour.
 
 ## After the merge with Block 3
 

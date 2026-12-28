@@ -265,7 +265,11 @@ TOOL_DESCRIPTIONS: dict[str, str] = {
         "the latest published year at or before it is used and the substitution is "
         "stated; past a 2-year gap, or with nothing published at or before the year, this "
         "returns no_results rather than a figure. Returns a factor_ref handle for "
-        "calculate_emissions. One call per activity: different fuels need different rows."
+        "calculate_emissions. One call per activity: different fuels need different rows. "
+        "Category and unit are matched exactly, so use one of these pairs: "
+        "'electricity_grid_sg' with 'kg CO2 / kWh' (2005-2024); "
+        "'fuel_lpg' with 'kg CO2e / tonnes'; 'fuel_diesel' and 'fuel_petrol' with "
+        "'kg CO2e / litres' (all three 2025-2026). A fuel in another unit has no factor here."
     ),
     "calculate_emissions": (
         "Multiply each activity read from a document by the emission factor that applies "

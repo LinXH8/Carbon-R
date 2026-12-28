@@ -892,22 +892,32 @@ The same tools the agent uses are available to any MCP client, over stdio:
 make mcp          # uv run python -m carbon_r.mcp_server
 ```
 
-For Claude Desktop, add this to `claude_desktop_config.json`, with the absolute path to your
-checkout. The server reads `DATABASE_URL`, `OPENAI_API_KEY` and the model names from the
-checkout's `.env`, so no key goes in this file:
+For Claude Desktop, add this to `claude_desktop_config.json` (Settings, Developer, Edit Config),
+with the absolute path to your checkout and the absolute path to `uv` (`which uv`; Desktop starts
+with a minimal PATH, so a bare `uv` may not be found). The server reads `DATABASE_URL`,
+`OPENAI_API_KEY` and the model names from the checkout's `.env`, so no key goes in this file.
+`DYLD_FALLBACK_LIBRARY_PATH` is for macOS with Homebrew, where WeasyPrint (the report PDF)
+needs it; leave it out elsewhere. Quit Desktop fully and reopen it after saving.
 
 ```json
 {
   "mcpServers": {
     "carbon-r": {
-      "command": "uv",
+      "command": "/ABSOLUTE/PATH/TO/uv",
       "args": ["run", "--directory", "/ABSOLUTE/PATH/TO/Carbon-R",
                "python", "-m", "carbon_r.mcp_server"],
-      "env": {"UV_PROJECT_ENVIRONMENT": ".venv-carbon-r"}
+      "env": {
+        "UV_PROJECT_ENVIRONMENT": ".venv-carbon-r",
+        "DYLD_FALLBACK_LIBRARY_PATH": "/opt/homebrew/lib"
+      }
     }
   }
 }
 ```
+
+Tried once by hand in Claude Desktop (28 Dec 2026): factor lookup, a refused lookup, methodology
+search, an LPG invoice through to a calculation, and a saved report with a drafted
+questionnaire. One session, not a measured rate; see `docs/blocks/TIER3_BLOCK4.md`.
 
 The tool list is read from the agent's own registry, so it is always the agent's tools plus one:
 `register_document(path)`, which makes a local PDF, PNG or JPEG available to

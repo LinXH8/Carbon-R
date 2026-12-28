@@ -95,3 +95,15 @@ def test_year_is_an_integer():
     assert (
         LookupFactorArgs.model_validate({"category": "c", "unit": "u", "year": "2025"}).year == 2025
     )
+
+
+def test_factor_lookup_description_lists_the_loaded_category_and_unit_pairs():
+    """The description is all an MCP client sees; a stale pair would send it to a no_results."""
+    from load_desnz_factors import FUEL_FACTORS
+    from seed_factors import EMA_SOURCE as FACTOR
+
+    text = TOOL_DESCRIPTIONS["lookup_emission_factor"]
+    assert f"'{FACTOR['category']}' with '{FACTOR['unit']}'" in text
+    for category, spec in FUEL_FACTORS.items():
+        assert f"'{category}'" in text
+        assert f"'{spec['unit']}'" in text
