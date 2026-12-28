@@ -172,8 +172,9 @@ All from this branch, 21 Dec 2026, on a laptop with no database and no keys:
 3. ~~Not tried in Claude Desktop.~~ **Tried once by hand, 28 Dec 2026** (see "Claude Desktop, one
    manual session" below).
 4. ~~Langfuse never connected to a real project.~~ **Connected and read back, 28 Dec 2026** (see
-   "Tracing audit" below), on the `development` environment. The hosted app's tracing is not
-   yet observed: it needs the three Langfuse values set in Render and a redeploy.
+   "Tracing audit" below), on the `development` environment. **The hosted app too, 28 Dec 2026:**
+   one `/chat` request to the Render URL gave a `run-agent` trace in the `production`
+   environment (two `decide-next-step` generations and a `lookup_emission_factor` retriever).
 5. **No cost or latency numbers**, and dollar cost needs a verified price first (above).
 6. **No tag.** `v0.3-tier3` waits for Block 3.
 7. **The leak check failed on the new `uv.lock` lines, and is cleared (23 Dec 2026).** Five short
@@ -209,7 +210,12 @@ The free service is behind Cloudflare as well as Render's own balancer, and both
 request to request (several `172.68.x` and `10.x` addresses), so keying on the last or the
 second-last entry splits one visitor over several windows and shares a window between visitors.
 The visitor is third from the right: `TRUSTED_PROXY_HOPS=3`, and the spoofed entry sits fourth,
-out of reach. The value is specific to this platform's chain: a change of plan or of Render's
+out of reach. **Verified on the live app with `TRUSTED_PROXY_HOPS=3`** (14 invalid uploads per run, limit 10 a
+minute, all from one machine): a different spoofed address each time, one repeated spoofed
+address, and no header at all each gave 10 accepted then 4 rejected with 429. The earlier runs
+that failed had the service set to 4 by mistake: with 4 the key was the spoofed entry for
+spoofed requests and a rotating balancer address for plain ones, which the debug log showed.
+The value is specific to this platform's chain: a change of plan or of Render's
 network could change it, so it is re-checked with the debug flag after any such change.
 
 ## Claude Desktop, one manual session (28 Dec 2026)
