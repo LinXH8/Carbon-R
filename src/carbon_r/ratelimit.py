@@ -21,6 +21,7 @@ answered with a 429.
 from __future__ import annotations
 
 import json
+import logging
 import time
 from collections import deque
 from collections.abc import Callable
@@ -28,6 +29,8 @@ from dataclasses import dataclass
 
 from starlette.datastructures import Headers
 from starlette.types import ASGIApp, Receive, Scope, Send
+
+log = logging.getLogger("carbon_r.ratelimit")
 
 WINDOW_SECONDS = 60.0
 DAY_SECONDS = 86_400.0
@@ -134,11 +137,32 @@ def client_key(headers: Headers, peer: str | None, trusted_hops: int) -> str:
     return peer or "unknown"
 
 
+def mask_address(address: str) -> str:
+    """Hide the last part of an address for a log line: `203.0.113.77` -> `203.0.113.x`."""
+    if "." in address:
+        return address.rsplit(".", 1)[0] + ".x"
+    return address.rsplit(":", 1)[0] + ":x" if ":" in address else "?"
+
+
+def describe_client(headers: Headers, peer: str | None, trusted_hops: int) -> str:
+    """What the key was built from, masked. For RATE_LIMIT_DEBUG only."""
+    parts = [p.strip() for p in headers.get("x-forwarded-for", "").split(",") if p.strip()]
+    shown = " | ".join(mask_address(p) for p in parts) or "(none)"
+    key = client_key(headers, peer, trusted_hops)
+    return (
+        f"xff_entries={len(parts)} [{shown}] peer={mask_address(peer or '')} "
+        f"hops={trusted_hops} key={mask_address(key)}"
+    )
+
+
 class RateLimitMiddleware:
     """Pure ASGI, so a streamed response is never buffered or wrapped."""
 
-    def __init__(self, app: ASGIApp, limiter: RateLimiter, trusted_hops: int = 1) -> None:
+    def __init__(
+        self, app: ASGIApp, limiter: RateLimiter, trusted_hops: int = 1, debug: bool = False
+    ) -> None:
         self.app = app
+        self.debug = debug
         self.limiter = limiter
         self.trusted_hops = trusted_hops
 
@@ -153,6 +177,8 @@ class RateLimitMiddleware:
 
         peer = scope["client"][0] if scope.get("client") else None
         key = client_key(Headers(scope=scope), peer, self.trusted_hops)
+        if self.debug:
+            log.info("client %s", describe_client(Headers(scope=scope), peer, self.trusted_hops))
         decision = self.limiter.check(key, scope["path"])
         if decision.allowed:
             await self.app(scope, receive, send)

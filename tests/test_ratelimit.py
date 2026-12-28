@@ -234,3 +234,17 @@ def test_the_app_has_the_limiter_installed_and_health_is_exempt(monkeypatch):
         assert client.get("/health").status_code == 200
     finally:
         main.rate_limiter.reset()
+
+
+def test_a_debug_line_masks_every_address_and_shows_the_key():
+    from starlette.datastructures import Headers
+
+    from carbon_r.ratelimit import describe_client, mask_address
+
+    assert mask_address("203.0.113.77") == "203.0.113.x"
+    assert mask_address("2001:db8::7") == "2001:db8::x"
+    headers = Headers({"x-forwarded-for": "198.51.100.5, 203.0.113.77, 192.0.2.9"})
+    line = describe_client(headers, "10.0.0.4", 2)
+    assert "xff_entries=3" in line
+    assert "key=203.0.113.x" in line
+    assert "77" not in line and "198.51.100.5" not in line

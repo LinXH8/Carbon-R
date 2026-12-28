@@ -43,6 +43,9 @@ class Settings(BaseSettings):
     # Proxies in front of the app whose X-Forwarded-For entry can be trusted: 1 behind a
     # platform's load balancer, 0 when reached directly.
     trusted_proxy_hops: int = 1
+    # Logs, for each limited request, how many X-Forwarded-For entries arrived and the key built
+    # from them, addresses masked. For finding the right hop count behind a platform proxy.
+    rate_limit_debug: bool = False
 
     # Optional tracing (carbon_r.tracing). All three must be set, and the `tracing` extra
     # installed, for it to turn on. Content (inputs and outputs) is withheld unless

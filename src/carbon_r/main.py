@@ -73,6 +73,7 @@ app.add_middleware(
     RateLimitMiddleware,
     limiter=rate_limiter,
     trusted_hops=get_settings().trusted_proxy_hops,
+    debug=get_settings().rate_limit_debug,
 )
 
 STATIC_DIR = Path(__file__).parent / "static"
